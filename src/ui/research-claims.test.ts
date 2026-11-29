@@ -19,10 +19,16 @@ describe('primary-source claim boundaries', () => {
   });
 
   it('qualifies uniform signature samples by the message-distribution assumption', () => {
-    const copy = [read('README.md'), read('index.html'), read('src/ui/act5.ts')].join('\n');
+    const copy = [
+      read('README.md'),
+      read('index.html'),
+      read('src/ui/act4.ts'),
+      read('src/ui/act5.ts'),
+    ].join('\n');
 
     expect(copy).not.toContain('Every deterministic Babai signature is a uniform sample');
     expect(copy).not.toContain('drawn uniformly from the parallelepiped');
+    expect(copy).not.toContain('Round-off signing fills it uniformly');
     expect(copy).toContain('idealized message-distribution assumption');
     expect(copy).toContain('approximately uniform');
     expect(copy).toContain('sufficiently wide');
