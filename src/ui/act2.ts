@@ -34,7 +34,8 @@ export type BasisChoice = 'private' | 'public';
 
 /** What the most recent run of each basis produced, so the pair can be compared. */
 interface CellState {
-  ok: boolean;
+  messageOk: boolean;
+  residualOk: boolean;
   bound: number;
   predicted: boolean;
   wrongCoords: number;
@@ -143,19 +144,19 @@ export function renderBound(ct: Ciphertext, Rinv: Mat, Binv: Mat): void {
 
 function renderCell(which: BasisChoice, state: CellState, n: number): HTMLElement {
   const box = document.createElement('div');
-  box.className = `result-cell ${state.ok ? 'verdict-ok' : 'verdict-bad'}`;
+  box.className = `result-cell ${state.messageOk ? 'verdict-ok' : 'verdict-bad'}`;
   box.id = `result-${which}`;
-  box.dataset.outcome = state.ok ? 'pass' : 'fail';
+  box.dataset.outcome = state.messageOk ? 'pass' : 'fail';
 
   const head = document.createElement('p');
   head.className = 'result-head';
   const icon = document.createElement('span');
   icon.className = 'verdict-icon';
   icon.setAttribute('aria-hidden', 'true');
-  icon.textContent = state.ok ? 'OK' : '!!';
+  icon.textContent = state.messageOk ? 'OK' : '!!';
   const label = document.createElement('span');
   label.className = 'verdict-label';
-  label.textContent = state.ok ? 'DECRYPTED' : 'WRONG MESSAGE';
+  label.textContent = state.messageOk ? 'DECRYPTED' : 'WRONG MESSAGE';
   const basis = document.createElement('span');
   basis.className = 'result-basis';
   basis.textContent = which === 'private' ? ' with the private basis R' : ' with the public basis B';
@@ -170,16 +171,26 @@ function renderCell(which: BasisChoice, state: CellState, n: number): HTMLElemen
   // rather than assumed. If the bound ever disagreed with the real decryption
   // that would be a genuine finding about invariant I2, so the page must be able
   // to say so instead of quietly printing "as predicted" either way.
-  const agreed = state.predicted === state.ok;
+  const agreed = state.predicted === state.messageOk;
   const predictionPhrase = agreed
     ? `as the bound predicted`
     : `WHICH THE BOUND DID NOT PREDICT -- the bound said it would ` +
       `${state.predicted ? 'decrypt' : 'fail'}`;
-  detail.textContent = state.ok
-    ? `Deciding number ${fx(state.bound)}, under the 0.5 threshold, ${predictionPhrase}. ` +
-      `Re-encryption confirms it: c minus m*B is a legal error vector with every entry +-${SIGMA}.`
-    : `Deciding number ${fx(state.bound)}, over the 0.5 threshold, ${predictionPhrase}. ` +
-      `Re-encryption rejects it, and ${state.wrongCoords} of ${n} message coordinates are wrong.`;
+  if (state.messageOk && state.residualOk) {
+    detail.textContent =
+      `Deciding number ${fx(state.bound)}, under the 0.5 threshold, ${predictionPhrase}. ` +
+      `Re-encryption confirms it: c minus m*B is a legal error vector with every entry +-${SIGMA}.`;
+  } else if (state.messageOk) {
+    detail.textContent =
+      `Deciding number ${fx(state.bound)}, under the 0.5 threshold, ${predictionPhrase}. ` +
+      `Ground-truth comparison confirms all ${n} message coordinates. The separate default ` +
+      `+/-${SIGMA} re-encryption policy rejects this alternative-noise ciphertext; that is not a decryption failure.`;
+  } else {
+    detail.textContent =
+      `Deciding number ${fx(state.bound)}, over the 0.5 threshold, ${predictionPhrase}. ` +
+      `${state.residualOk ? 'The default re-encryption policy accepts the residual, but' : 'Re-encryption rejects it, and'} ` +
+      `${state.wrongCoords} of ${n} message coordinates are wrong.`;
+  }
   box.appendChild(detail);
   return box;
 }
@@ -187,9 +198,11 @@ function renderCell(which: BasisChoice, state: CellState, n: number): HTMLElemen
 /**
  * Run Babai round-off with one basis and report the result.
  *
- * The verdict is decided by the re-encryption check -- the one an attacker or a
- * recipient could actually run -- not by comparing against the message we happen
- * to know, which would make the exhibit unfalsifiable.
+ * This teaching exhibit knows the sampled message, so its decryption verdict is
+ * decided by exact recovered-message equality. The default +/-sigma
+ * re-encryption rule remains visible as separate evidence: it is valid for the
+ * default GGH error distribution but must not relabel a correctly recovered
+ * alternative-noise ciphertext as a decryption failure.
  */
 export function runDecrypt(
   ct: Ciphertext,
@@ -208,7 +221,8 @@ export function runDecrypt(
   let wrongCoords = 0;
   for (let i = 0; i < recovered.length; i++) if (recovered[i] !== ct.m[i]) wrongCoords++;
   cells[which] = {
-    ok: check.ok,
+    messageOk: wrongCoords === 0,
+    residualOk: check.ok,
     bound: bound.actual,
     predicted: bound.predictsSuccess,
     wrongCoords,
@@ -218,7 +232,7 @@ export function runDecrypt(
   target.innerHTML = '';
   // data-verdict follows the decryption just performed, so there is still one
   // unambiguous machine-readable outcome even though two results are on screen.
-  target.dataset.verdict = check.ok ? 'pass' : 'fail';
+  target.dataset.verdict = wrongCoords === 0 ? 'pass' : 'fail';
 
   for (const side of ['private', 'public'] as const) {
     const state = cells[side];
@@ -232,7 +246,7 @@ export function runDecrypt(
     const compare = document.createElement('p');
     compare.className = 'result-compare';
     compare.textContent =
-      priv.ok && !pub.ok
+      priv.messageOk && !pub.messageOk
         ? `Same ciphertext, same algorithm, same three lines of arithmetic. Only the basis changed: ` +
           `${fx(priv.bound)} with R against ${fx(pub.bound)} with B, against a threshold of 0.5. ` +
           `That gap is the entire trapdoor.`

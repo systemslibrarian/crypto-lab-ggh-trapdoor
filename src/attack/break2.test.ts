@@ -38,7 +38,7 @@ import {
 const n = 8;
 
 /**
- * GGH's own diagonal shift, k = round(sqrt(n)*l), not this lab's larger
+ * GGH's own diagonal shift, k = l * ceil(sqrt(n)), not this lab's larger
  * `gghK`.
  *
  * The lab raises k so that Babai round-off DECRYPTION is guaranteed (invariant

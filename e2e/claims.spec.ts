@@ -502,6 +502,25 @@ test('Act 2: both decryptions of the same ciphertext stay visible together', asy
   expect(nums[0], 'the private bound must be the smaller one').toBeLessThan(nums[1]);
 });
 
+test('Act 2: alternative noise can decrypt even when the default residual policy rejects it', async ({
+  page,
+}) => {
+  await open(page);
+  await page.selectOption(SELECTORS.sigma, 'uniform');
+  await page.click(SELECTORS.encrypt);
+  await page.click(SELECTORS.decryptPrivate);
+
+  const result = page.locator('#result-private');
+  await expect(result).toHaveAttribute('data-outcome', 'pass');
+  await expect(page.locator(SELECTORS.verdictDecrypt)).toHaveAttribute('data-verdict', 'pass');
+  const text = await result.innerText();
+  expect(text).toMatch(/DECRYPTED/);
+  expect(text).not.toMatch(/WRONG MESSAGE/);
+  expect(text).toMatch(/Ground-truth comparison confirms all/);
+  expect(text).toMatch(/default \+\/-3 re-encryption policy rejects/i);
+  expect(text).toMatch(/not a decryption failure/i);
+});
+
 test('Act 2: the reverse click order also leaves both results visible', async ({ page }) => {
   await open(page);
   await page.click(SELECTORS.encrypt);

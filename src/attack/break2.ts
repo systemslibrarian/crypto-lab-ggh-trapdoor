@@ -38,7 +38,7 @@
  * AND THE COST DEPENDS ON k, WHICH THIS LAB CHANGED. The lift threshold that
  * round(u*L) has to beat is the absolute number 1/2, while ||L|| ~ ||R|| grows
  * with the diagonal shift k, so the signature requirement scales as k^2. The
- * table above is at GGH's own k = round(sqrt(n)*l), which is what `paperK`
+ * table above is at GGH's own k = l * ceil(sqrt(n)), which is what `paperK`
  * returns. This lab's DEFAULT `gghK` is about 3.5x larger at n=8 (39 against 11)
  * because it is chosen to guarantee round-off DECRYPTION (invariant I2), and
  * measured on four keys per dimension it costs Break 2 roughly 16x more

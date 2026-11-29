@@ -9,7 +9,7 @@
  * scales as k^2. Measured at n=8: 4000-16000 signatures with the 1997 paper's k,
  * against 64000-128000 with the decryption k.
  *
- * So this act keys with the paper's `k = round(sqrt(n)*l)` -- GGH's own rule,
+ * So this act keys with the paper's `k = l * ceil(sqrt(n))` -- GGH's own rule,
  * and the right one for a signature key. That is stated on the page rather than
  * done quietly, because using a different key here than in Acts 1-3 is exactly
  * the sort of thing a demo could use to flatter its own attack.
@@ -155,7 +155,7 @@ export function initBreak2(key: GghKey, seed: number): void {
   retire(byId('verdict-break2'));
   byId('break2-note').textContent =
     caveat ??
-    `Signing key uses GGH's own k = round(sqrt(n)*l), the right rule for a signature key. ` +
+    `Signing key uses GGH's own k = l * ceil(sqrt(n)), the right rule for a signature key. ` +
       `Dimension ${key.n}. The attack reports the signatures it actually consumed; nothing here ` +
       `is a stated constant.`;
   previewCloud(key, 'roundoff', seed);

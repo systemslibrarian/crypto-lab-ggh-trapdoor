@@ -33,4 +33,12 @@ describe('primary-source claim boundaries', () => {
     expect(copy).toContain('approximately uniform');
     expect(copy).toContain('sufficiently wide');
   });
+
+  it('states the implemented GGH signature-key multiplier exactly', () => {
+    const copy = [read('README.md'), read('src/ui/act4.ts'), read('src/ui/act5.ts')].join('\n');
+
+    expect(copy).not.toContain('round(sqrt(n)*l)');
+    expect(copy).toContain('l * ceil(sqrt(n))');
+    expect(copy).toContain('k = 4&middot;&lceil;&radic;n&rceil;');
+  });
 });
