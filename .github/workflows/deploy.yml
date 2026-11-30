@@ -39,7 +39,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '9a7d8a692db3caa7bdc95ae7743b0fe7105097a8' }}
+  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == 'e4c477223b6d5cfbe5226e6808522b8c2648bde0' }}
 
 jobs:
   build:
@@ -79,12 +79,12 @@ jobs:
         if: env.REVIEWED_FIX == 'true'
         run: |
           set -eu -o pipefail
-          test "$(git rev-parse HEAD^)" = '9a7d8a692db3caa7bdc95ae7743b0fe7105097a8'
+          test "$(git rev-parse HEAD^)" = 'e4c477223b6d5cfbe5226e6808522b8c2648bde0'
           changed=$(git diff --name-only HEAD^ HEAD -- . ':(exclude).github/workflows/deploy.yml')
-          test "$changed" = "$(printf '%s\n' README.md e2e/claims.spec.ts index.html)"
-          test "$(git hash-object README.md)" = 'da78f4cda61c45c330fcbe80bebfaf0f3fef084a'
-          test "$(git hash-object e2e/claims.spec.ts)" = '806d8bd51451bed56d54474db1a22c7db31aa097'
-          test "$(git hash-object index.html)" = 'b1c9dc2020337d4144de8a7cb8658cb5f3187b2c'
+          test "$changed" = "$(printf '%s\n' e2e/claims.spec.ts src/ui/act2.test.ts src/ui/act2.ts)"
+          test "$(git hash-object e2e/claims.spec.ts)" = 'acc816d644d33d5fa78ed1ea899a48ea5b7f91af'
+          test "$(git hash-object src/ui/act2.test.ts)" = '6151cb310b725b5ece18a5d1ff14f70ba8ae0aad'
+          test "$(git hash-object src/ui/act2.ts)" = '7144031c8383a0b5d91ce66a04580235c9e7b55e'
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
@@ -95,6 +95,7 @@ jobs:
           # to the current 22.x line, unchanged from the previous `node-version:
           # 22`. package.json `engines` records the floor the toolchain actually
           # needs (vitest 5 refuses <22.12 and every odd-numbered Node line).
+          node-version: ${{ env.REVIEWED_FIX == 'true' && '24.22.3' || '' }}
           node-version-file: .nvmrc
           cache: npm
 
@@ -148,7 +149,7 @@ jobs:
 
       - name: Focused geometry and teaching checks
         if: env.REVIEWED_FIX == 'true'
-        run: npx --no-install vitest run src/ui/research-claims.test.ts src/lattice/roundoff.test.ts
+        run: npx --no-install vitest run src/ui/research-claims.test.ts src/lattice/roundoff.test.ts src/ui/act2.test.ts
 
       # NEVER `--with-deps`: that apt step wedged 547 CI runs across this fleet
       # in one afternoon, and kickoff.md bans it outright. ubuntu-latest already
@@ -184,7 +185,8 @@ jobs:
 
       - name: Verify the student reading and accessibility
         if: env.REVIEWED_FIX == 'true'
-        run: npx --no-install playwright test --project=claims e2e/claims.spec.ts -g 'sampling fallback and advanced readings'
+        run: |
+          npx --no-install playwright test --project=claims e2e/claims.spec.ts -g 'C2: the decryption verdict'
 
       # Traces/screenshots for whichever of the two gates failed. `if: failure()`
       # so a green run uploads nothing.
@@ -208,7 +210,7 @@ jobs:
         run: |
           set -eu -o pipefail
           actual=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
-          test "${actual%% *}" = '51e46f49fa60dea6f8afe053bf0c8259c1ed45a2a094b0d02df582e72006a796'
+          test "${actual%% *}" = 'c91095c20fbde09a2e4db8fb2bdf99811228edc6e4d5b10b6ca4516544277978'
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
           path: dist

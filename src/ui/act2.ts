@@ -37,7 +37,6 @@ interface CellState {
   messageOk: boolean;
   residualOk: boolean;
   bound: number;
-  predicted: boolean;
   wrongCoords: number;
 }
 
@@ -92,21 +91,43 @@ export function renderCiphertext(ct: Ciphertext, sigma = SIGMA): void {
     : `Top row is c = m*B + e; bottom row is e. ${odd} of ${ct.e.length} coordinates are not +-${sigma} (outlined), so the mod-${2 * sigma} congruence Break 1 depends on no longer holds.`;
 }
 
+/** The strict bound cannot predict decryption at an exact half. */
+export function boundPresentation(bound: number): {
+  outcome: 'decrypt' | 'fail' | 'tie';
+  threshold: string;
+  label: string;
+  tone?: 'good' | 'bad';
+} {
+  if (bound < 0.5) {
+    return { outcome: 'decrypt', threshold: 'under the 0.5 threshold', label: 'will decrypt', tone: 'good' };
+  }
+  if (bound > 0.5) {
+    return { outcome: 'fail', threshold: 'over the 0.5 threshold', label: 'will fail', tone: 'bad' };
+  }
+  return {
+    outcome: 'tie',
+    threshold: 'exactly at the 0.5 threshold',
+    label: 'tie-dependent; the strict bound makes no prediction',
+  };
+}
+
 /** Report invariant I2 for this ciphertext under both bases, side by side. */
 export function renderBound(ct: Ciphertext, Rinv: Mat, Binv: Mat): void {
   const withR = decryptBound(ct.e, Rinv);
   const withB = decryptBound(ct.e, Binv);
+  const privateOutcome = boundPresentation(withR.actual);
+  const publicOutcome = boundPresentation(withB.actual);
   kvList(byId('i2-bound'), [
     { k: 'threshold', v: '0.5' },
     {
       k: 'max |e * R inverse|  (private)',
       v: fx(withR.actual),
-      tone: withR.predictsSuccess ? 'good' : 'bad',
+      tone: privateOutcome.tone,
     },
     {
       k: 'max |e * B inverse|  (public)',
       v: fx(withB.actual),
-      tone: withB.predictsSuccess ? 'good' : 'bad',
+      tone: publicOutcome.tone,
     },
     { k: 'headroom with R', v: `${fx(withR.margin, 2)}x`, tone: 'good' },
     { k: 'headroom with B', v: `${fx(withB.margin, 2)}x`, tone: 'bad' },
@@ -131,13 +152,13 @@ export function renderBound(ct: Ciphertext, Rinv: Mat, Binv: Mat): void {
     // outcome to match what this row said it would be.
     {
       k: 'predicted outcome with R',
-      v: withR.predictsSuccess ? 'will decrypt' : 'will fail',
-      tone: withR.predictsSuccess ? 'good' : 'bad',
+      v: privateOutcome.label,
+      tone: privateOutcome.tone,
     },
     {
       k: 'predicted outcome with B',
-      v: withB.predictsSuccess ? 'will decrypt' : 'will fail',
-      tone: withB.predictsSuccess ? 'good' : 'bad',
+      v: publicOutcome.label,
+      tone: publicOutcome.tone,
     },
   ]);
 }
@@ -171,22 +192,12 @@ function renderCell(which: BasisChoice, state: CellState, n: number): HTMLElemen
   // rather than assumed. If the bound ever disagreed with the real decryption
   // that would be a genuine finding about invariant I2, so the page must be able
   // to say so instead of quietly printing "as predicted" either way.
-  // The comparison has to come from the number, not from the outcome. The
-  // criterion is an iff everywhere except at exactly 1/2, where roundoff.ts
-  // documents the result as tie-dependent and roundoff.test.ts builds one tie
-  // that succeeds and one that fails. Reading it off messageOk therefore
-  // printed "under the 0.5 threshold" for a successful tie and "over" for a
-  // failing one -- in both cases asserting a strict inequality about a number
-  // that is exactly 0.5.
-  const thresholdPhrase =
-    state.bound < 0.5 ? 'under the 0.5 threshold'
-    : state.bound > 0.5 ? 'over the 0.5 threshold'
-    : 'exactly at the 0.5 threshold, where the tie rule decides';
-  const agreed = state.predicted === state.messageOk;
-  const predictionPhrase = agreed
-    ? `as the bound predicted`
-    : `WHICH THE BOUND DID NOT PREDICT -- the bound said it would ` +
-      `${state.predicted ? 'decrypt' : 'fail'}`;
+  const { outcome, threshold: thresholdPhrase } = boundPresentation(state.bound);
+  const predictionPhrase = outcome === 'tie'
+    ? 'where the tie rule decides; the strict bound makes no prediction'
+    : (outcome === 'decrypt') === state.messageOk
+      ? 'as the bound predicted'
+      : `contrary to the bound's prediction — the bound says this ciphertext should ${outcome}`;
   if (state.messageOk && state.residualOk) {
     detail.textContent =
       `Deciding number ${fx(state.bound)}, ${thresholdPhrase}, ${predictionPhrase}. ` +
@@ -235,7 +246,6 @@ export function runDecrypt(
     messageOk: wrongCoords === 0,
     residualOk: check.ok,
     bound: bound.actual,
-    predicted: bound.predictsSuccess,
     wrongCoords,
   };
 

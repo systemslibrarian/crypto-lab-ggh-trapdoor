@@ -187,6 +187,8 @@ test('C2: the decryption verdict is exactly what the printed bound predicts', as
   const text = await page.locator(SELECTORS.verdictDecrypt).innerText();
   expect(text).toContain('public basis B');
   expect(text).toMatch(/only the basis changed/i);
+  expect(text).toContain('under the 0.5 threshold');
+  expect(text).toContain('over the 0.5 threshold');
 
   // Parts-sum-to-whole, of the kind this construction offers: the worst case
   // over EVERY error must bound the one actually drawn.
@@ -194,6 +196,10 @@ test('C2: the decryption verdict is exactly what the printed bound predicts', as
   expect(worstR).toBeGreaterThanOrEqual(withR);
   expect(worstR, 'the shipped parameters must make decryption unconditional').toBeLessThan(0.5);
   expect(await kv(page, SELECTORS.i2, 'decryption guaranteed with R?')).toMatch(/yes/i);
+
+  const scan = await new AxeBuilder({ page }).include('#i2-bound').include('#verdict-decrypt')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
 
   expect(errors).toEqual([]);
 });
