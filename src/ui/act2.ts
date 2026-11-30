@@ -171,6 +171,17 @@ function renderCell(which: BasisChoice, state: CellState, n: number): HTMLElemen
   // rather than assumed. If the bound ever disagreed with the real decryption
   // that would be a genuine finding about invariant I2, so the page must be able
   // to say so instead of quietly printing "as predicted" either way.
+  // The comparison has to come from the number, not from the outcome. The
+  // criterion is an iff everywhere except at exactly 1/2, where roundoff.ts
+  // documents the result as tie-dependent and roundoff.test.ts builds one tie
+  // that succeeds and one that fails. Reading it off messageOk therefore
+  // printed "under the 0.5 threshold" for a successful tie and "over" for a
+  // failing one -- in both cases asserting a strict inequality about a number
+  // that is exactly 0.5.
+  const thresholdPhrase =
+    state.bound < 0.5 ? 'under the 0.5 threshold'
+    : state.bound > 0.5 ? 'over the 0.5 threshold'
+    : 'exactly at the 0.5 threshold, where the tie rule decides';
   const agreed = state.predicted === state.messageOk;
   const predictionPhrase = agreed
     ? `as the bound predicted`
@@ -178,16 +189,16 @@ function renderCell(which: BasisChoice, state: CellState, n: number): HTMLElemen
       `${state.predicted ? 'decrypt' : 'fail'}`;
   if (state.messageOk && state.residualOk) {
     detail.textContent =
-      `Deciding number ${fx(state.bound)}, under the 0.5 threshold, ${predictionPhrase}. ` +
+      `Deciding number ${fx(state.bound)}, ${thresholdPhrase}, ${predictionPhrase}. ` +
       `Re-encryption confirms it: c minus m*B is a legal error vector with every entry +-${SIGMA}.`;
   } else if (state.messageOk) {
     detail.textContent =
-      `Deciding number ${fx(state.bound)}, under the 0.5 threshold, ${predictionPhrase}. ` +
+      `Deciding number ${fx(state.bound)}, ${thresholdPhrase}, ${predictionPhrase}. ` +
       `Ground-truth comparison confirms all ${n} message coordinates. The separate default ` +
       `+/-${SIGMA} re-encryption policy rejects this alternative-noise ciphertext; that is not a decryption failure.`;
   } else {
     detail.textContent =
-      `Deciding number ${fx(state.bound)}, over the 0.5 threshold, ${predictionPhrase}. ` +
+      `Deciding number ${fx(state.bound)}, ${thresholdPhrase}, ${predictionPhrase}. ` +
       `${state.residualOk ? 'The default re-encryption policy accepts the residual, but' : 'Re-encryption rejects it, and'} ` +
       `${state.wrongCoords} of ${n} message coordinates are wrong.`;
   }
