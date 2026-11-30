@@ -903,13 +903,20 @@ test('the scope note names what the lab does not do, unprompted', async ({ page 
   expect(intro).toMatch(/broken at every dimension/i);
 });
 
-test('sampling fallback and threshold reading state their assumptions', async ({ browser, baseURL, page }) => {
+test('sampling fallback and advanced readings state their assumptions', async ({ browser, baseURL, page }) => {
   const fallback = await browser.newContext({ javaScriptEnabled: false });
   try {
     const staticPage = await fallback.newPage();
     await staticPage.goto(baseURL!);
     await expect(staticPage.locator('#cloud-hint')).toContainText('sufficiently wide, random hashed messages');
     await expect(staticPage.locator('#cloud-hint')).toContainText('approximately uniformly');
+    const history = staticPage.locator('#drs-history');
+    await expect(history).not.toHaveAttribute('open', '');
+    await history.locator('summary').press('Enter');
+    await expect(history).toHaveAttribute('open', '');
+    await expect(history).toContainText('probabilities inside that region could still depend on the secret key');
+    await expect(history).toContainText('specific to the first submitted parameter set');
+    await expect(history.getByRole('link')).toHaveAttribute('href', /10\.1007\/978-3-030-03329-3_18$/);
   } finally {
     await fallback.close();
   }
@@ -921,7 +928,8 @@ test('sampling fallback and threshold reading state their assumptions', async ({
   await expect(note).toContainText('interactive offline precomputation');
   await expect(note).toContainText('verifiable secret sharing');
   await expect(note.getByRole('link')).toHaveAttribute('href', /threshtrap.pdf$/);
-  const scan = await new AxeBuilder({ page }).include('#threshold-trapdoor')
+  await page.locator('#drs-history summary').press('Enter');
+  const scan = await new AxeBuilder({ page }).include('#threshold-trapdoor').include('#drs-history')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(scan.violations).toEqual([]);
 });

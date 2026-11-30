@@ -39,7 +39,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '119333e73b4ebe615224c6ee0e4de19d7325224c' }}
+  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '9a7d8a692db3caa7bdc95ae7743b0fe7105097a8' }}
 
 jobs:
   build:
@@ -79,12 +79,12 @@ jobs:
         if: env.REVIEWED_FIX == 'true'
         run: |
           set -eu -o pipefail
-          test "$(git rev-parse HEAD^)" = '119333e73b4ebe615224c6ee0e4de19d7325224c'
+          test "$(git rev-parse HEAD^)" = '9a7d8a692db3caa7bdc95ae7743b0fe7105097a8'
           changed=$(git diff --name-only HEAD^ HEAD -- . ':(exclude).github/workflows/deploy.yml')
           test "$changed" = "$(printf '%s\n' README.md e2e/claims.spec.ts index.html)"
-          test "$(git hash-object README.md)" = '857901faa38dc8e65ee1846143750e6379323e9f'
-          test "$(git hash-object e2e/claims.spec.ts)" = '11ab86de37ee289198d49c48b24773927ccd373a'
-          test "$(git hash-object index.html)" = '0ea9dd3625843dcb325c93e98c4d5d3a98ca4c78'
+          test "$(git hash-object README.md)" = 'da78f4cda61c45c330fcbe80bebfaf0f3fef084a'
+          test "$(git hash-object e2e/claims.spec.ts)" = '806d8bd51451bed56d54474db1a22c7db31aa097'
+          test "$(git hash-object index.html)" = 'b1c9dc2020337d4144de8a7cb8658cb5f3187b2c'
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
@@ -184,7 +184,7 @@ jobs:
 
       - name: Verify the student reading and accessibility
         if: env.REVIEWED_FIX == 'true'
-        run: npx --no-install playwright test --project=claims e2e/claims.spec.ts -g 'sampling fallback and threshold reading'
+        run: npx --no-install playwright test --project=claims e2e/claims.spec.ts -g 'sampling fallback and advanced readings'
 
       # Traces/screenshots for whichever of the two gates failed. `if: failure()`
       # so a green run uploads nothing.
@@ -208,7 +208,7 @@ jobs:
         run: |
           set -eu -o pipefail
           actual=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
-          test "${actual%% *}" = '6ab4231321b725e54d200256865dbd4bbc8157b4428c9d981627c5afb9acb233'
+          test "${actual%% *}" = '51e46f49fa60dea6f8afe053bf0c8259c1ed45a2a094b0d02df582e72006a796'
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
           path: dist

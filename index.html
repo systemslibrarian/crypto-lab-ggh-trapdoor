@@ -436,6 +436,19 @@
         <section id="act-5" class="act" aria-labelledby="act-5-h">
           <h2 id="act-5-h"><span class="act-num">Act 5</span> Why modern schemes look different</h2>
           <div id="act-5-body"></div>
+          <details class="panel" id="drs-history">
+            <summary>Advanced reading: what DRS still leaked</summary>
+            <p>DRS was a later GGH-style signature scheme. Its signatures lay in a
+              fixed public region, but the probabilities inside that region could
+              still depend on the secret key. Two keys can make the same outcomes
+              possible while making some outcomes more frequent.</p>
+            <p>Yu and Ducas reported statistical leakage for DRS in 2018. Their
+              security estimate was specific to the first submitted parameter set.
+              The browser compares round-off and Gaussian samples in its
+              classroom model. DRS is a historical example.</p>
+            <p><a href="https://doi.org/10.1007/978-3-030-03329-3_18">Learning Strikes Again: The Case of the DRS Signature Scheme</a>,
+              ASIACRYPT 2018.</p>
+          </details>
           <details class="panel" id="threshold-trapdoor">
             <summary>Advanced reading: sharing a lattice trapdoor</summary>
             <p>Bendlin, Krehbiel and Peikert describe jointly generating a lattice and

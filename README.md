@@ -196,6 +196,16 @@ public key** is the standard fix for GGH-style key size and is implemented here.
 
 [^fips206]: Not a draft — none has been published. NIST's [PQC standardization project](https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization) lists FN-DSA as "FIPS 206 (in development)", and FIPS 206 does not appear in the [CSRC FIPS publications list](https://csrc.nist.gov/publications/fips) at all, which holds FIPS 203, 204 and 205 as final (2024-08-13). FN-DSA is a selected-and-named algorithm rather than a published standard. Verified against CSRC 2026-09-29.
 
+### Advanced reading: what DRS still leaked
+
+DRS was a later GGH-style signature scheme whose outputs lay in a fixed public
+region. [Yu and Ducas (ASIACRYPT 2018)](https://doi.org/10.1007/978-3-030-03329-3_18)
+showed that probabilities within the region could still depend on the secret.
+Their security estimate concerned the first submitted parameter set. This
+example explains why sharing the same set of possible outputs is weaker than
+sharing the same distribution. The browser uses its own round-off and Gaussian
+classroom models.
+
 ### Advanced reading: sharing a lattice trapdoor
 
 [Bendlin, Krehbiel and Peikert, sections 1, 3 and 4 and Appendix A](https://web.eecs.umich.edu/~cpeikert/pubs/threshtrap.pdf)
