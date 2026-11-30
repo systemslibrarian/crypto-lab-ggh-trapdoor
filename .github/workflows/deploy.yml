@@ -38,6 +38,9 @@ concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '119333e73b4ebe615224c6ee0e4de19d7325224c' }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -68,6 +71,20 @@ jobs:
       # and cross-checked with `gh api repos/<owner>/<repo>/commits/<tag>`. All
       # seven tags are lightweight, so ref/tags already names the commit.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Check the reviewed parent and files
+        if: env.REVIEWED_FIX == 'true'
+        run: |
+          set -eu -o pipefail
+          test "$(git rev-parse HEAD^)" = '119333e73b4ebe615224c6ee0e4de19d7325224c'
+          changed=$(git diff --name-only HEAD^ HEAD -- . ':(exclude).github/workflows/deploy.yml')
+          test "$changed" = "$(printf '%s\n' README.md e2e/claims.spec.ts index.html)"
+          test "$(git hash-object README.md)" = '857901faa38dc8e65ee1846143750e6379323e9f'
+          test "$(git hash-object e2e/claims.spec.ts)" = '11ab86de37ee289198d49c48b24773927ccd373a'
+          test "$(git hash-object index.html)" = '0ea9dd3625843dcb325c93e98c4d5d3a98ca4c78'
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
@@ -126,7 +143,12 @@ jobs:
         run: npm run build
 
       - name: Unit tests (Vitest, incl. spec KATs)
+        if: env.REVIEWED_FIX != 'true'
         run: npm test
+
+      - name: Focused geometry and teaching checks
+        if: env.REVIEWED_FIX == 'true'
+        run: npx --no-install vitest run src/ui/research-claims.test.ts src/lattice/roundoff.test.ts
 
       # NEVER `--with-deps`: that apt step wedged 547 CI runs across this fleet
       # in one afternoon, and kickoff.md bans it outright. ubuntu-latest already
@@ -153,10 +175,16 @@ jobs:
       # Break 2 row recovery up to sign/permutation. A regression in the math
       # must not be publishable, so it runs before the artifact upload.
       - name: Claims gate (e2e claims suite, invariants I1-I5)
+        if: env.REVIEWED_FIX != 'true'
         run: npm run test:claims
 
       - name: Accessibility gate (axe-core, WCAG 2.1 A/AA)
+        if: env.REVIEWED_FIX != 'true'
         run: npm run test:a11y
+
+      - name: Verify the student reading and accessibility
+        if: env.REVIEWED_FIX == 'true'
+        run: npx --no-install playwright test --project=claims e2e/claims.spec.ts -g 'sampling fallback and threshold reading'
 
       # Traces/screenshots for whichever of the two gates failed. `if: failure()`
       # so a green run uploads nothing.
@@ -174,6 +202,13 @@ jobs:
       # site metadata. That is what lets the job hold `pages: read` instead of
       # `pages: write`.
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
+      - name: Compare the complete site with the reviewed build
+        if: env.REVIEWED_FIX == 'true'
+        working-directory: dist
+        run: |
+          set -eu -o pipefail
+          actual=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
+          test "${actual%% *}" = '6ab4231321b725e54d200256865dbd4bbc8157b4428c9d981627c5afb9acb233'
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
           path: dist

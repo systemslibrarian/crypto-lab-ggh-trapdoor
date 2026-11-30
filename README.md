@@ -196,6 +196,16 @@ public key** is the standard fix for GGH-style key size and is implemented here.
 
 [^fips206]: Not a draft — none has been published. NIST's [PQC standardization project](https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization) lists FN-DSA as "FIPS 206 (in development)", and FIPS 206 does not appear in the [CSRC FIPS publications list](https://csrc.nist.gov/publications/fips) at all, which holds FIPS 203, 204 and 205 as final (2024-08-13). FN-DSA is a selected-and-named algorithm rather than a published standard. Verified against CSRC 2026-09-29.
 
+### Advanced reading: sharing a lattice trapdoor
+
+[Bendlin, Krehbiel and Peikert, sections 1, 3 and 4 and Appendix A](https://web.eecs.umich.edu/~cpeikert/pubs/threshtrap.pdf)
+describe threshold generation and discrete Gaussian sampling for GPV-style
+constructions. The corruption threshold depends on the setup, communication
+model and secret-sharing scheme. Noninteractive online sampling needs
+prepared randomness for a bounded number of operations, obtained through
+trusted setup or interactive offline precomputation. This browser's
+single-party GGH exercises do not implement those protocols.
+
 ## How to Run Locally
 
 ```sh

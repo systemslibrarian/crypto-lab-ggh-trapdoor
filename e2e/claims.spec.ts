@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { assertHiddenAttributeHides, SELECTORS, settle, watchPageErrors } from './gate';
 
@@ -900,4 +901,27 @@ test('the scope note names what the lab does not do, unprompted', async ({ page 
   expect(intro).toMatch(/not production/i);
   // The honest framing must be present before any matrix is shown.
   expect(intro).toMatch(/broken at every dimension/i);
+});
+
+test('sampling fallback and threshold reading state their assumptions', async ({ browser, baseURL, page }) => {
+  const fallback = await browser.newContext({ javaScriptEnabled: false });
+  try {
+    const staticPage = await fallback.newPage();
+    await staticPage.goto(baseURL!);
+    await expect(staticPage.locator('#cloud-hint')).toContainText('sufficiently wide, random hashed messages');
+    await expect(staticPage.locator('#cloud-hint')).toContainText('approximately uniformly');
+  } finally {
+    await fallback.close();
+  }
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('.');
+  const note = page.locator('#threshold-trapdoor');
+  await note.locator('summary').press('Enter');
+  await expect(note).toHaveAttribute('open', '');
+  await expect(note).toContainText('interactive offline precomputation');
+  await expect(note).toContainText('verifiable secret sharing');
+  await expect(note.getByRole('link')).toHaveAttribute('href', /threshtrap.pdf$/);
+  const scan = await new AxeBuilder({ page }).include('#threshold-trapdoor')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
 });
