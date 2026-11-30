@@ -38,9 +38,6 @@ concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == 'e4c477223b6d5cfbe5226e6808522b8c2648bde0' }}
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -75,17 +72,6 @@ jobs:
           fetch-depth: 2
           persist-credentials: false
 
-      - name: Check the reviewed parent and files
-        if: env.REVIEWED_FIX == 'true'
-        run: |
-          set -eu -o pipefail
-          test "$(git rev-parse HEAD^)" = 'e4c477223b6d5cfbe5226e6808522b8c2648bde0'
-          changed=$(git diff --name-only HEAD^ HEAD -- . ':(exclude).github/workflows/deploy.yml')
-          test "$changed" = "$(printf '%s\n' e2e/claims.spec.ts src/ui/act2.test.ts src/ui/act2.ts)"
-          test "$(git hash-object e2e/claims.spec.ts)" = 'acc816d644d33d5fa78ed1ea899a48ea5b7f91af'
-          test "$(git hash-object src/ui/act2.test.ts)" = '6151cb310b725b5ece18a5d1ff14f70ba8ae0aad'
-          test "$(git hash-object src/ui/act2.ts)" = '7144031c8383a0b5d91ce66a04580235c9e7b55e'
-
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           # Read from .nvmrc rather than repeating "22" here. Finding 15 asks for
@@ -95,7 +81,6 @@ jobs:
           # to the current 22.x line, unchanged from the previous `node-version:
           # 22`. package.json `engines` records the floor the toolchain actually
           # needs (vitest 5 refuses <22.12 and every odd-numbered Node line).
-          node-version: ${{ env.REVIEWED_FIX == 'true' && '24.22.3' || '' }}
           node-version-file: .nvmrc
           cache: npm
 
@@ -144,12 +129,7 @@ jobs:
         run: npm run build
 
       - name: Unit tests (Vitest, incl. spec KATs)
-        if: env.REVIEWED_FIX != 'true'
         run: npm test
-
-      - name: Focused geometry and teaching checks
-        if: env.REVIEWED_FIX == 'true'
-        run: npx --no-install vitest run src/ui/research-claims.test.ts src/lattice/roundoff.test.ts src/ui/act2.test.ts
 
       # NEVER `--with-deps`: that apt step wedged 547 CI runs across this fleet
       # in one afternoon, and kickoff.md bans it outright. ubuntu-latest already
@@ -176,17 +156,10 @@ jobs:
       # Break 2 row recovery up to sign/permutation. A regression in the math
       # must not be publishable, so it runs before the artifact upload.
       - name: Claims gate (e2e claims suite, invariants I1-I5)
-        if: env.REVIEWED_FIX != 'true'
         run: npm run test:claims
 
       - name: Accessibility gate (axe-core, WCAG 2.1 A/AA)
-        if: env.REVIEWED_FIX != 'true'
         run: npm run test:a11y
-
-      - name: Verify the student reading and accessibility
-        if: env.REVIEWED_FIX == 'true'
-        run: |
-          npx --no-install playwright test --project=claims e2e/claims.spec.ts -g 'C2: the decryption verdict'
 
       # Traces/screenshots for whichever of the two gates failed. `if: failure()`
       # so a green run uploads nothing.
@@ -204,13 +177,6 @@ jobs:
       # site metadata. That is what lets the job hold `pages: read` instead of
       # `pages: write`.
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
-      - name: Compare the complete site with the reviewed build
-        if: env.REVIEWED_FIX == 'true'
-        working-directory: dist
-        run: |
-          set -eu -o pipefail
-          actual=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
-          test "${actual%% *}" = 'c91095c20fbde09a2e4db8fb2bdf99811228edc6e4d5b10b6ca4516544277978'
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
           path: dist
