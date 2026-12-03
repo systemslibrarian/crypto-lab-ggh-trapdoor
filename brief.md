@@ -2,10 +2,10 @@ NEW DEMO BRIEF
 - Repo name:         crypto-lab-ggh-trapdoor
 - Short name (H1):   GGH Trapdoor
 - Subtitle:          Goldreich-Goldwasser-Halevi · CRYPTO 1997 · lattice trapdoor
-- One-liner:         Same lattice, two bases: the short one decrypts, the long one doesn't — then the two breaks that turned GGH into a lesson.
+- One-liner:         Compare round-off with two bases of the same lattice, then explore GGH's history.
 - Concept to teach:  A lattice trapdoor is a *good basis*. Encryption is a lattice point plus a
-                     small error; decryption is Babai round-off, which only works with a
-                     nearly-orthogonal basis. Both historic breaks attack the trapdoor's *shape*,
+                     small error. Babai round-off recovers that point whenever the error magnitude
+                     in each basis coordinate is strictly below one half. Both historic breaks attack the trapdoor's *shape*,
                      not lattice hardness: Nguyen 1999 exploits a too-regular error vector,
                      Nguyen-Regev 2006 exploits the parallelepiped that round-off signatures leak.
                      Falcon's Gaussian sampling answers the second paper directly; ML-KEM's

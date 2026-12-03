@@ -15,7 +15,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="One lattice with two bases: Babai round-off decrypts with the short basis and fails with the long one, then the Nguyen 1999 and Nguyen-Regev 2006 attacks break GGH encryption and GGH signatures."
+      content="Explore how two bases of the same lattice change the round-off result, then read about the historical attacks on GGH encryption and signatures."
     />
 
     <!-- Social meta -->
@@ -23,14 +23,14 @@
     <meta property="og:title" content="GGH Trapdoor — crypto-lab" />
     <meta
       property="og:description"
-      content="One lattice with two bases: the short one decrypts, the long one does not, and two classical attacks break both."
+      content="Explore round-off with two bases of one lattice and the historical attacks on GGH encryption and signatures."
     />
     <meta property="og:url" content="https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="GGH Trapdoor — crypto-lab" />
     <meta
       name="twitter:description"
-      content="One lattice with two bases: the short one decrypts, the long one does not, and two classical attacks break both."
+      content="Explore round-off with two bases of one lattice and the historical attacks on GGH encryption and signatures."
     />
 
     <link
@@ -169,10 +169,9 @@
           <h1 class="cl-hero-title">GGH Trapdoor</h1>
           <p class="cl-hero-sub">Goldreich&ndash;Goldwasser&ndash;Halevi &middot; CRYPTO 1997 &middot; lattice trapdoor</p>
           <p class="cl-hero-desc">
-            Builds one lattice with two bases, runs the same Babai round-off with each so you
-            can watch the short one decrypt and the long one fail, then runs both historic
-            attacks &mdash; Nguyen&rsquo;s mod-6 reduction and the Nguyen&ndash;Regev
-            fourth-moment descent &mdash; against the real decryptor and the real verifier.
+            Build one lattice with two bases. Predict when round-off will recover a message
+            with each basis, then compare the predictions with the results. The lab also
+            explores the historical attacks on GGH encryption and signatures.
           </p>
         </div>
         <aside class="cl-hero-why" aria-label="Why it matters">
@@ -201,14 +200,15 @@
           <p>
             Encrypting means stepping to a lattice point and then nudging slightly off it. To
             decrypt you must work out which point you started from. The arithmetic is the same
-            either way &mdash; round to the nearest multiple of each basis vector &mdash; but
-            with the short basis it lands on the right point and with the long one it does not.
-            Nothing is hidden in that gap; the shape of the basis is the entire secret.
+            either way. Express the point in the chosen basis and round each coordinate.
+            Recovery is guaranteed when every transformed error coordinate is strictly within half
+            a step of zero. A short, well-conditioned basis can keep those errors smaller.
+            A skewed basis can still succeed for some ciphertexts.
           </p>
         </details>
         <p class="scope-note">
-          Not production cryptography. Real matrices, real reduction, real attacks, at dimensions
-          8&ndash;60. GGH is broken at every dimension &mdash; that is the subject, not a caveat.
+          This teaching lab uses dimensions 8&ndash;60. Its examples show weaknesses of the original
+          construction at toy scale and discuss the historical results separately.
         </p>
       </section>
 

@@ -2,8 +2,8 @@
 
 **Goldreich–Goldwasser–Halevi · CRYPTO 1997 · lattice trapdoor**
 
-Same lattice, two bases: the short one decrypts, the long one doesn't — then the two
-breaks that turned GGH into a lesson.
+Explore how the choice of basis changes round-off on the same lattice, then read
+about the historical attacks on GGH encryption and signatures.
 
 ---
 
@@ -18,10 +18,10 @@ a real LLL reduction, a real fourth-moment gradient descent, and a real Hermite 
 public key (Micciancio, CaLC 2001). Nothing is simulated and no result is hardcoded.
 
 **The idea it teaches.** A lattice trapdoor is a *good basis*. Encryption puts the message on
-a lattice point and adds a small error; decryption is Babai round-off, which recovers the
-right point only when the basis is nearly orthogonal. The public and private bases describe
-the *identical* set of points — the page proves that with exact integer arithmetic — and the
-only thing separating them is shape.
+a lattice point and adds a small error. Babai round-off recovers the original point if every
+error coordinate in the chosen basis has magnitude strictly below one half. A well-conditioned
+basis can widen this margin. A skewed basis can still recover some ciphertexts. The page proves
+with exact integer arithmetic that both bases describe the same set of lattice points.
 
 **The first thing this lab shows you, because it would be dishonest to bury it.** At dimensions
 8 to 60, you do not need either historical attack. Running this lab's own LLL on the *public*

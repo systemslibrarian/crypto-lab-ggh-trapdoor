@@ -901,12 +901,24 @@ test('the [hidden] attribute actually hides, in the state the claims run in', as
   await assertHiddenAttributeHides(page);
 });
 
-test('the scope note names what the lab does not do, unprompted', async ({ page }) => {
+test('the opening teaches the rounding bound and the scope before any computation', async ({ page }) => {
   await open(page);
-  const intro = await page.locator('.intro').innerText();
-  expect(intro).toMatch(/not production/i);
-  // The honest framing must be present before any matrix is shown.
-  expect(intro).toMatch(/broken at every dimension/i);
+  await expect(page.locator('.cl-hero-desc')).toContainText('Predict when round-off will recover');
+  const intro = page.locator('.intro');
+  const scope = intro.locator('.scope-note');
+  await expect(scope).toBeVisible();
+  await expect(scope).toContainText(/dimensions 8.60/);
+  await expect(scope).toContainText('toy scale');
+
+  const disclosure = intro.locator('details');
+  await disclosure.locator('summary').press('Enter');
+  await expect(disclosure).toHaveAttribute('open', '');
+  await expect(disclosure).toContainText('every transformed error coordinate is strictly within half');
+  await expect(disclosure).toContainText('A skewed basis can still succeed for some ciphertexts.');
+
+  const scan = await new AxeBuilder({ page }).include('.cl-hero').include('.intro')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
 });
 
 test('sampling fallback and advanced readings state their assumptions', async ({ browser, baseURL, page }) => {
