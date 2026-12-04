@@ -87,7 +87,7 @@ export function renderCiphertext(ct: Ciphertext, sigma = SIGMA): void {
   const allCongruent = Array.from(ct.e).every((x) => Math.abs(x) === sigma);
   const odd = Array.from(ct.e).filter((x) => Math.abs(x) !== sigma).length;
   byId('ciphertext-caption').textContent = allCongruent
-    ? `Top row is c = m*B + e; bottom row is e. Every entry is +-${sigma}, so every entry is congruent to ${sigma} mod ${2 * sigma}. That is the only thing Break 1 needs.`
+    ? `Top row is c = m*B + e; bottom row is e. Every entry is +-${sigma}, so every entry is congruent to ${sigma} mod ${2 * sigma}. That is a prerequisite of the classroom congruence step.`
     : `Top row is c = m*B + e; bottom row is e. ${odd} of ${ct.e.length} coordinates are not +-${sigma} (outlined), so the mod-${2 * sigma} congruence Break 1 depends on no longer holds.`;
 }
 
@@ -129,21 +129,21 @@ export function renderBound(ct: Ciphertext, Rinv: Mat, Binv: Mat): void {
       v: fx(withB.actual),
       tone: publicOutcome.tone,
     },
-    { k: 'headroom with R', v: `${fx(withR.margin, 2)}x`, tone: 'good' },
-    { k: 'headroom with B', v: `${fx(withB.margin, 2)}x`, tone: 'bad' },
+    { k: 'headroom with R', v: `${fx(withR.margin, 2)}x`, tone: privateOutcome.tone },
+    { k: 'headroom with B', v: `${fx(withB.margin, 2)}x`, tone: publicOutcome.tone },
     {
-      k: 'worst case over EVERY error, R',
+      k: 'upper bound for |eᵢ| ≤ 3, R',
       v: fx(withR.worstCase),
       tone: withR.guaranteed ? 'good' : 'bad',
     },
     {
-      k: 'worst case over EVERY error, B',
+      k: 'upper bound for |eᵢ| ≤ 3, B',
       v: fx(withB.worstCase),
       tone: withB.guaranteed ? 'good' : 'bad',
     },
     {
       k: 'decryption guaranteed with R?',
-      v: withR.guaranteed ? 'yes, for any e' : 'no',
+      v: withR.guaranteed ? 'yes, within the stated error bound' : 'not established by this bound',
       tone: withR.guaranteed ? 'good' : 'bad',
     },
     // The page's own PREDICTION, printed before either decrypt button is

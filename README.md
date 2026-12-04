@@ -165,8 +165,8 @@ then run it again against Gaussian signatures.
   (mean 5.8–6.5 draws) and the page reports how many keys it drew. Without that filter the
   attack fails on ~85% of keys.
 - **Decryption fails even for the legitimate owner** if `k` is too small for `σ`. That is
-  invariant I2, and the page displays both the per-ciphertext value and the worst case over
-  *every* error vector, so a failure is predicted rather than surprising.
+  invariant I2, and the page displays both the per-ciphertext value and the upper bound for errors with every coordinate in
+  [−3, 3]. A bound at or above 0.5 cannot establish success for all such errors.
 - **A non-congruent error defeats Break 1 — but not the way it looks like it should.** The
   intuitive story is that the exact division by 6 comes out fractional. It does not: measured
   exact in **1120/1120** tampered trials, because `m₀` solves the congruence by construction.

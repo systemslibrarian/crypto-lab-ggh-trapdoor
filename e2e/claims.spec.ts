@@ -191,15 +191,24 @@ test('C2: the decryption verdict is exactly what the printed bound predicts', as
   expect(text).toContain('over the 0.5 threshold');
 
   // Parts-sum-to-whole, of the kind this construction offers: the worst case
-  // over EVERY error must bound the one actually drawn.
-  const worstR = Number(await kv(page, SELECTORS.i2, 'worst case over EVERY error, R'));
+  // over the allowed error box must bound the error actually drawn.
+  const worstR = Number(await kv(page, SELECTORS.i2, 'upper bound for |eᵢ| ≤ 3, R'));
   expect(worstR).toBeGreaterThanOrEqual(withR);
-  expect(worstR, 'the shipped parameters must make decryption unconditional').toBeLessThan(0.5);
-  expect(await kv(page, SELECTORS.i2, 'decryption guaranteed with R?')).toMatch(/yes/i);
+  expect(worstR, 'the shipped parameters must guarantee decryption within the error box').toBeLessThan(0.5);
+  expect(await kv(page, SELECTORS.i2, 'decryption guaranteed with R?')).toBe('yes, within the stated error bound');
 
   const scan = await new AxeBuilder({ page }).include('#i2-bound').include('#verdict-decrypt')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(scan.violations).toEqual([]);
+
+  const hint = page.locator('#act-2 .control-hint');
+  await expect(hint).toContainText('clears the ciphertext and results');
+  await page.selectOption('#sigma-select', 'uniform');
+  await expect(page.locator(SELECTORS.i2)).toBeEmpty();
+  await expect(page.locator(SELECTORS.verdictDecrypt)).toBeEmpty();
+  await expect(page.locator(SELECTORS.decryptPrivate)).toBeDisabled();
+  await page.click(SELECTORS.encrypt);
+  expect(Number(await kv(page, SELECTORS.i2, 'upper bound for |eᵢ| ≤ 3, R'))).toBe(worstR);
 
   expect(errors).toEqual([]);
 });

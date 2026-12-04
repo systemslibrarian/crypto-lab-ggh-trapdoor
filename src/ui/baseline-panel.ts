@@ -61,8 +61,9 @@ export function renderBaselinePanel(key: GghKey, seed: number): void {
       ? `Running LLL on the public basis B -- using nothing secret -- produced a basis that ` +
         `decrypted ${result.decrypted} of ${result.attempted} ciphertexts through the real ` +
         `decryptor, in ${fx(result.ms, 2)} ms. Its worst-case decryption bound is ` +
-        `${fx(result.worstCaseBound, 4)}, against the private basis's own comparable figure and ` +
-        `well under the 0.5 threshold. At this dimension the public key does not hide a good ` +
+        `${fx(result.worstCaseBound, 4)} for |eᵢ| ≤ 3. ` +
+        (result.guaranteed ? 'It is below the 0.5 threshold. ' : 'Those samples passed, but the bound alone gives no guarantee for all permitted errors. ') +
+        `At this dimension the public key does not hide a good ` +
         `basis from ordinary lattice reduction.`
       : `LLL reduced the public basis but the result decrypted only ${result.decrypted} of ` +
         `${result.attempted} ciphertexts.`,
@@ -86,7 +87,7 @@ export function renderBaselinePanel(key: GghKey, seed: number): void {
     },
     {
       k: 'decryption guaranteed with it?',
-      v: result.guaranteed ? 'yes, for any e' : 'no',
+      v: result.guaranteed ? 'yes, for |eᵢ| ≤ 3' : 'not established by this bound',
       tone: result.guaranteed ? 'bad' : 'good',
     },
     { k: 'log10 orthogonality defect', v: fx(result.log10DefectReduced, 3) },
@@ -103,7 +104,7 @@ export function renderBaselinePanel(key: GghKey, seed: number): void {
   note.id = 'baseline-scope';
   note.textContent =
     'What this does and does not say. The raw-basis comparison in Act 2 is a true statement about ' +
-    'BASIS QUALITY: the same round-off works with a short basis and fails with a long one. It is ' +
+    'BASIS QUALITY: changing the basis can change the outcome of the same rounding algorithm. It is ' +
     'not a statement about security, and at dimensions 8 to 60 there is no security to ' +
     'demonstrate -- ordinary reduction settles them outright, which is exactly why GGH was ' +
     'proposed at 200 to 400. The two historical attacks below are worth studying because they ' +
