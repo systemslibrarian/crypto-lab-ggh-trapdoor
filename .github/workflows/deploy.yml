@@ -94,16 +94,6 @@ jobs:
             echo "::error::a push-range commit pin is back in a workflow - same mechanism, no name"
             exit 1
           fi
-      - name: Check authorization for this single Pages publish
-        id: scoped-release
-        run: |
-          set -euo pipefail
-          parent=$(git rev-parse --verify HEAD^)
-          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main && "$GITHUB_RUN_ATTEMPT" == 1 && "$parent" == '7c6b8564b94ebb1d8449863e3eabb2998846cef0' ]]; then
-            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
-            test "$source" = '2d70b1466b4a1571c72a25337fa11ce01d239aac75229ae372d529ac3f2ce793'
-            echo 'approved=true' >> "$GITHUB_OUTPUT"
-          fi
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           # Read from .nvmrc rather than repeating "22" here. Finding 15 asks for
@@ -161,7 +151,6 @@ jobs:
         run: npm run build
 
       - name: Unit tests (Vitest, incl. spec KATs)
-        if: steps.scoped-release.outputs.approved != 'true'
         run: npm test
 
       # NEVER `--with-deps`: that apt step wedged 547 CI runs across this fleet
@@ -189,32 +178,10 @@ jobs:
       # Break 2 row recovery up to sign/permutation. A regression in the math
       # must not be publishable, so it runs before the artifact upload.
       - name: Claims gate (e2e claims suite, invariants I1-I5)
-        if: steps.scoped-release.outputs.approved != 'true'
         run: npm run test:claims
 
       - name: Accessibility gate (axe-core, WCAG 2.1 A/AA)
-        if: steps.scoped-release.outputs.approved != 'true'
         run: npm run test:a11y
-
-      - name: Focused rounding and bounded-error checks
-        if: steps.scoped-release.outputs.approved == 'true'
-        run: npm test -- src/ui/act2.test.ts src/lattice/roundoff.test.ts
-      - name: Review ordinary encryption and decryption in Chromium
-        if: steps.scoped-release.outputs.approved == 'true'
-        run: >-
-          npm run test:claims -- --grep 'C2: the decryption verdict' --workers=1
-      - name: Verify every file in the reviewed Pages build
-        if: steps.scoped-release.outputs.approved == 'true'
-        run: |
-          set -euo pipefail
-          expected=$(mktemp)
-          cat > "$expected" <<'SHA256'
-          dd29e95987033fefef271888ef5aeb67b0cce27baf1873f68ee32609ddeb8c6d  dist/assets/break2.worker-DFnDXsSn.js
-          555db151713ec102074b269fa59bc84a8a5ec6e04959bfb750ae336795906dfd  dist/assets/index-BGm1YJ9M.css
-          ae6a35cd6ea644608e8c9601c6abe12310c14e50fef614dcbb154ec1a2e78199  dist/assets/index-TIbtm8jt.js
-          66e5cabe10c07f7c9614159c243786ddcc537b8dcd6b1ad66378da43e39fc297  dist/index.html
-          SHA256
-          find dist -type f -print0 | sort -z | xargs -0 sha256sum | diff -u "$expected" -
 
       # Traces/screenshots for whichever of the two gates failed. `if: failure()`
       # so a green run uploads nothing.
