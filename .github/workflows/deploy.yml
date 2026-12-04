@@ -99,7 +99,7 @@ jobs:
         run: |
           set -euo pipefail
           parent=$(git rev-parse --verify HEAD^)
-          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main && "$GITHUB_RUN_ATTEMPT" == 1 && "$parent" == '6879ffe10c00298006a6f26503d53c5af45e51bb' ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main && "$GITHUB_RUN_ATTEMPT" == 1 && "$parent" == '7c6b8564b94ebb1d8449863e3eabb2998846cef0' ]]; then
             source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
             test "$source" = '2d70b1466b4a1571c72a25337fa11ce01d239aac75229ae372d529ac3f2ce793'
             echo 'approved=true' >> "$GITHUB_OUTPUT"
@@ -201,7 +201,8 @@ jobs:
         run: npm test -- src/ui/act2.test.ts src/lattice/roundoff.test.ts
       - name: Review ordinary encryption and decryption in Chromium
         if: steps.scoped-release.outputs.approved == 'true'
-        run: npm run test:claims -- --grep 'C2: the decryption verdict' --workers=1
+        run: >-
+          npm run test:claims -- --grep 'C2: the decryption verdict' --workers=1
       - name: Verify every file in the reviewed Pages build
         if: steps.scoped-release.outputs.approved == 'true'
         run: |
