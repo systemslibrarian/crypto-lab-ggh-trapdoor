@@ -951,3 +951,16 @@ test('sampling fallback and advanced readings state their assumptions', async ({
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(scan.violations).toEqual([]);
 });
+
+test('the opening separates determinant precision and canonical-basis scope', async ({ page }) => {
+  await open(page);
+  const proof = page.locator('#i1-proof');
+  await expect(proof).toHaveAttribute('data-verdict', 'pass');
+  await expect(proof).toContainText('Estimated log₁₀ |det B|');
+  await expect(proof).toContainText('Floating-point range and exact integer precision are separate');
+  await expect(page.locator('#act-1')).toContainText('The public form still reveals the lattice itself');
+  await expect(page.locator('#act-1')).toContainText('Canonicity alone does not establish');
+  const scan = await new AxeBuilder({ page }).include('#act-1')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
+});

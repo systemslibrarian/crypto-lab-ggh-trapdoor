@@ -59,10 +59,10 @@ export function renderAct1(key: GghKey): void {
   const note = document.createElement('p');
   note.className = 'panel-hint';
   note.textContent =
-    'No determinant is computed anywhere in this proof. det B reaches 10^' +
-    log10AbsDet(key.B).toFixed(0) +
-    ' at this size, which no double can hold; two integer matrices with U*V = I ' +
-    'force det U = +-1 without ever forming one.';
+    'Estimated log₁₀ |det B|: ' + log10AbsDet(key.B).toFixed(1) + '. ' +
+    'Floating-point range and exact integer precision are separate. A Number can represent ' +
+    'magnitudes around 10^113. Beyond 2^53 − 1, it cannot represent every integer exactly. ' +
+    'The proof checks the displayed integer identities without using the determinant estimate.';
   target.appendChild(note);
 
   const deep = document.createElement('details');

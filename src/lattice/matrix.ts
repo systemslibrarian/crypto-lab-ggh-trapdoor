@@ -216,15 +216,10 @@ export function inverse(A: Mat): Mat {
 /**
  * Householder QR of A^T; returns log10|R_kk| for k = 0..n-1.
  *
- * The product of the first j+1 values is the volume of the parallelepiped
- * spanned by the first j+1 rows of A, so these are the numbers the orthogonality
- * defect is built from.
- *
- * Returned as log10 on purpose. det(B) reaches 10^113.5 at n=60 and the
- * orthogonality defect of the PUBLIC basis reaches 10^69.2 -- both far past
- * 2^53, so neither may ever be formed in linear arithmetic. `Math.pow` would
- * happily return a finite double for these and it would not be an integer any
- * more, which is exactly the silent-wrongness this avoids.
+ * The sum of the first j+1 log norms is the base-10 log of the volume spanned
+ * by the first j+1 rows. Keeping products in log space gives a display
+ * estimate for the determinant magnitude and orthogonality defect. Neither
+ * estimate is used as exact integer evidence.
  */
 export function log10PivotNorms(A: Mat): number[] {
   const n = A.length, m = A[0].length;
@@ -271,7 +266,7 @@ export function log10OrthogonalityDefect(A: Mat): number {
   return logRowNorms - logDet;
 }
 
-/** log10|det A|, via the same QR. Never form the linear value: it reaches 10^113.5 at n=60. */
+/** Estimate log10|det A| from QR for display. */
 export function log10AbsDet(A: Mat): number {
   let s = 0;
   for (const p of log10PivotNorms(A)) s += p;

@@ -253,8 +253,9 @@
           <p class="act-lede">
             The private basis <code>R</code> is <code>k&middot;I</code> plus small noise, so it is
             almost square. The public basis <code>B = U&middot;R</code> for a random unimodular
-            <code>U</code>. Same lattice, and the proof is exact integer arithmetic &mdash; no
-            determinant is ever formed, because <code>det B</code> reaches 10<sup>113</sup> here.
+            <code>U</code>. Both bases span the same lattice. The proof checks integer
+            matrix identities directly. The separate determinant readout is an estimate in
+            logarithmic units.
           </p>
           <div class="panel-grid">
             <div class="panel">
@@ -272,7 +273,9 @@
               <code>B = U&middot;R</code> is one of infinitely many bases of this lattice, and it
               carries traces of how it was built. Micciancio's fix is to publish the
               <em>canonical</em> one instead: every lattice has exactly one basis in Hermite
-              normal form, so it cannot leak anything about the private basis it came from.
+              normal form, so the encoding is the same whichever basis you start from.
+              The public form still reveals the lattice itself. Canonicity alone does not
+              establish that a short basis is hard to find.
             </p>
             <div class="act-actions">
               <button id="btn-hnf" type="button" class="btn">Compute HNF(R) and HNF(B)</button>

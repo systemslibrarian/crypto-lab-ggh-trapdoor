@@ -83,8 +83,9 @@ signatures. Both choices are stated on the page.
 
 1. **Two bases, one lattice.** Generates the private basis `R = k·I + E` and the public
    `B = U·R`. Proves `L(B) = L(R)` by recovering integer `U` and `V` from `R` and `B` alone and
-   checking `U·R = B`, `V·B = R` and `U·V = I` exactly — no determinant is ever formed, because
-   `det B` reaches 10^113 here. Reports the orthogonality defect of each basis (as log10; the
+   checking `U·R = B`, `V·B = R` and `U·V = I` exactly. The separate QR estimate
+   reports the magnitude on a log scale. Floating-point range and exact integer precision
+   are separate. Reports the orthogonality defect of each basis (as log10; the
    public basis defect passes 2^53 in linear form from n=16 up) and plots both bases at one
    shared scale.
 2. **Encrypt, then decrypt twice.** `c = m·B + e`. The same Babai round-off runs with each

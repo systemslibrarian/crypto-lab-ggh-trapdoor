@@ -2,9 +2,8 @@
  * Invariant I1 -- the two bases provably span the same lattice.
  *
  * The obvious formulation is "B*R^-1 is unimodular: integer, det +-1". We do not
- * compute that determinant, because det(B) reaches 10^113.5 at n=60 and there is
- * no honest way to form it in doubles. Instead we prove the same thing with
- * integer matrix multiplication only:
+ * use a determinant estimate as exact evidence. Instead we check the integer
+ * identities directly:
  *
  *   1. Recover U = round(B * R^-1) and V = round(U^-1) numerically.
  *   2. Check every entry of U, V, R, B is an exact integer within 2^53.
