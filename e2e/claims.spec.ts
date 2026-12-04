@@ -910,6 +910,17 @@ test('the [hidden] attribute actually hides, in the state the claims run in', as
   await assertHiddenAttributeHides(page);
 });
 
+test('Act 5 identifies the NTRUSign parameter set and observed sample count', async ({ page }) => {
+  await open(page);
+  const act = page.locator('#act-5-body');
+  const note = act.locator('li').filter({ hasText: 'NTRUSign-251 without perturbation' });
+  await expect(note).toContainText('as few as 400 signatures were sufficient in the tested setting');
+  await expect(note.getByRole('link')).toHaveAttribute('href', 'https://doi.org/10.1007/s00145-008-9031-0');
+  const scan = await new AxeBuilder({ page }).include('#act-5-body')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
+});
+
 test('the opening teaches the rounding bound and the scope before any computation', async ({ page }) => {
   await open(page);
   await expect(page.locator('.cl-hero-desc')).toContainText('Predict when round-off will recover');

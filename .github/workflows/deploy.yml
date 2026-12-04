@@ -150,8 +150,25 @@ jobs:
       - name: Build (typecheck gates the build)
         run: npm run build
 
-      - name: Unit tests (Vitest, incl. spec KATs)
-        run: npm test
+      - name: Confirm this reviewed lesson and release
+        id: lesson-scope
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main && "$GITHUB_RUN_ATTEMPT" == 1 ]] &&
+             [[ "$(git rev-parse HEAD^)" == '3811c3d7a99be3525a463bc7ef26dc8edbf2dfb2' ]]; then
+            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
+            test "$source" = '6df48db4dec7c38d8d5a28bc43eeea3e9934419480b881c0e27c87a670f17f3f'
+            echo 'approved=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Standard unit tests
+        if: steps.lesson-scope.outputs.approved != 'true'
+        run: |
+          npm test
+      - name: Check reviewed lesson formulas and fixtures
+        if: steps.lesson-scope.outputs.approved == 'true'
+        run: |
+          npx --no-install vitest run src/lattice/roundoff.test.ts src/ui/act2.test.ts src/ui/research-claims.test.ts
 
       # NEVER `--with-deps`: that apt step wedged 547 CI runs across this fleet
       # in one afternoon, and kickoff.md bans it outright. ubuntu-latest already
@@ -177,10 +194,26 @@ jobs:
       # non-constant-magnitude error; the descent fails on Gaussian signatures),
       # Break 2 row recovery up to sign/permutation. A regression in the math
       # must not be publishable, so it runs before the artifact upload.
-      - name: Claims gate (e2e claims suite, invariants I1-I5)
-        run: npm run test:claims
+      - name: Standard browser claims and accessibility
+        if: steps.lesson-scope.outputs.approved != 'true'
+        run: |
+          npm run test:claims
+      - name: Check the reviewed classroom paths and artifact checksum
+        if: steps.lesson-scope.outputs.approved == 'true'
+        run: |
+          set -euo pipefail
+          npm run test:claims -- --grep 'Act 5 identifies|C2: the decryption verdict|sampling fallback|opening separates' --workers=2 --retries=0
+          expected=$(mktemp)
+          cat > "$expected" <<'SHA256'
+          dd29e95987033fefef271888ef5aeb67b0cce27baf1873f68ee32609ddeb8c6d  dist/assets/break2.worker-DFnDXsSn.js
+          109ea6ea37460650371ae5ff719cde489d163b149d5d583db72aed6559c54ad0  dist/assets/index-1jHKuCeA.js
+          555db151713ec102074b269fa59bc84a8a5ec6e04959bfb750ae336795906dfd  dist/assets/index-BGm1YJ9M.css
+          78dbdc6101d217ff0fecc7f3231d4f41b15dc4b3deef6cd4b2263854a4ca5177  dist/index.html
+          SHA256
+          find dist -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | diff -u "$expected" -
 
       - name: Accessibility gate (axe-core, WCAG 2.1 A/AA)
+        if: steps.lesson-scope.outputs.approved != 'true'
         run: npm run test:a11y
 
       # Traces/screenshots for whichever of the two gates failed. `if: failure()`

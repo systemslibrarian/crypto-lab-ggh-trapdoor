@@ -191,8 +191,9 @@ its specification states that setting the sampler width to zero — signing dete
 "opens the door to learning attacks" of exactly the Nguyen–Regev kind. **ML-KEM** (FIPS 203)
 draws every secret and error coefficient from a centered binomial distribution with parameters
 η₁, η₂, so no single modulus makes every coefficient congruent to the same thing and Nguyen's
-mod-2σ observation has no analogue. **NTRUSign** shipped the same round-off signature shape as
-GGH and fell to the same descent, at 400 signatures without perturbation. **Micciancio's HNF
+mod-2σ observation has no analogue. In the published **NTRUSign-251 without perturbation**
+experiments, as few as 400 signatures were sufficient in the tested setting
+([Nguyen and Regev, §5.1.2](https://doi.org/10.1007/s00145-008-9031-0)). **Micciancio's HNF
 public key** is the standard fix for GGH-style key size and is implemented here.
 
 [^fips206]: Not a draft — none has been published. NIST's [PQC standardization project](https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization) lists FN-DSA as "FIPS 206 (in development)", and FIPS 206 does not appear in the [CSRC FIPS publications list](https://csrc.nist.gov/publications/fips) at all, which holds FIPS 203, 204 and 205 as final (2024-08-13). FN-DSA is a selected-and-named algorithm rather than a published standard. Verified against CSRC 2026-09-29.

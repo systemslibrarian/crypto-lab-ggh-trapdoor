@@ -107,11 +107,13 @@ const SCOPE: string[] = [
     'Break 1 runs in.',
   'LLL here is real and runs in the browser. BKZ is not implemented; Nguyen needed BKZ-20 and ' +
     'pruned BKZ-60 for the large challenges.',
-  'NTRUSign is not built. It fell to the same Nguyen&ndash;Regev descent as Act 4 &mdash; that ' +
-    'was the attack&rsquo;s real-world scalp, at 400 signatures without perturbation.',
-  'Not production cryptography, and not a claim about lattice cryptography in general. ' +
-    'GGH is broken; ML-KEM and Falcon are not, and the reasons they are shaped as they are ' +
-    'sit directly above.',
+  'The published experiments on <strong>NTRUSign-251 without perturbation</strong> found that ' +
+    'as few as 400 signatures were sufficient in the tested setting. See ' +
+    '<a href="https://doi.org/10.1007/s00145-008-9031-0">Nguyen and Regev, §5.1.2</a>. ' +
+    'Act 4 uses its own GGH teaching model.',
+  'The exercises illustrate two GGH design failures. ML-KEM uses a different error ' +
+    'distribution, and Falcon uses sampling where GGH signatures used rounding. Each design ' +
+    'has its own security assumptions.',
 ];
 
 const CITATIONS: Array<{ text: string; note?: string }> = [
