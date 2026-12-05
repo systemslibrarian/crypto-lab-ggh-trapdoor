@@ -504,7 +504,8 @@ test('Act 2: both decryptions of the same ciphertext stay visible together', asy
   const pub = await page.locator('#result-public').innerText();
   expect(priv).toMatch(/private basis R/);
   expect(priv).toMatch(/Deciding number [\d.]+/);
-  expect(priv).toMatch(/Re-encryption confirms/);
+  expect(priv).toMatch(/Ground-truth comparison confirms all 16 message coordinates/);
+  expect(priv).toMatch(/separate default re-encryption check accepts the residual/i);
   expect(priv).toMatch(/as the bound predicted/);
   expect(pub).toMatch(/public basis B/);
   expect(pub).toMatch(/Deciding number [\d.]+/);

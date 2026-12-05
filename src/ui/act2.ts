@@ -198,15 +198,13 @@ function renderCell(which: BasisChoice, state: CellState, n: number): HTMLElemen
     : (outcome === 'decrypt') === state.messageOk
       ? 'as the bound predicted'
       : `contrary to the bound's prediction — the bound says this ciphertext should ${outcome}`;
-  if (state.messageOk && state.residualOk) {
+  if (state.messageOk) {
     detail.textContent =
       `Deciding number ${fx(state.bound)}, ${thresholdPhrase}, ${predictionPhrase}. ` +
-      `Re-encryption confirms it: c minus m*B is a legal error vector with every entry +-${SIGMA}.`;
-  } else if (state.messageOk) {
-    detail.textContent =
-      `Deciding number ${fx(state.bound)}, ${thresholdPhrase}, ${predictionPhrase}. ` +
-      `Ground-truth comparison confirms all ${n} message coordinates. The separate default ` +
-      `+/-${SIGMA} re-encryption policy rejects this alternative-noise ciphertext; that is not a decryption failure.`;
+      `Ground-truth comparison confirms all ${n} message coordinates. ` +
+      (state.residualOk
+        ? `The separate default re-encryption check accepts the residual: c minus m*B has every entry +-${SIGMA}.`
+        : `The separate default +/-${SIGMA} re-encryption policy rejects this alternative-noise ciphertext; that is not a decryption failure.`);
   } else {
     detail.textContent =
       `Deciding number ${fx(state.bound)}, ${thresholdPhrase}, ${predictionPhrase}. ` +

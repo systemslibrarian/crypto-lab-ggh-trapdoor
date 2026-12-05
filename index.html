@@ -343,6 +343,9 @@
             <div class="panel">
               <h3>Result: the same algorithm, twice</h3>
               <p class="panel-hint" id="decrypt-note">Encrypt a message, then decrypt it with each basis.</p>
+              <p class="panel-hint">The lab knows the original message and uses it to grade decryption.
+                The separate residual check asks whether the recovered candidate fits the default
+                &plusmn;3 error rule.</p>
               <!-- Both decryptions persist side by side. They used to write to one
                    container, so running the intended private-then-public sequence
                    replaced DECRYPTED with WRONG MESSAGE and destroyed the very

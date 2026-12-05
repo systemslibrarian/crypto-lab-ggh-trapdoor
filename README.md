@@ -167,6 +167,9 @@ then run it again against Gaussian signatures.
 - **Decryption fails even for the legitimate owner** if `k` is too small for `σ`. That is
   invariant I2, and the page displays both the per-ciphertext value and the upper bound for errors with every coordinate in
   [−3, 3]. A bound at or above 0.5 cannot establish success for all such errors.
+  Act 2 grades each decryption by comparing against the sampled message. Its separate
+  re-encryption check tests whether the candidate leaves a residual in the default
+  ±3 distribution. A valid residual alone establishes compatibility with that rule.
 - **A non-congruent error defeats Break 1 — but not the way it looks like it should.** The
   intuitive story is that the exact division by 6 comes out fractional. It does not: measured
   exact in **1120/1120** tampered trials, because `m₀` solves the congruence by construction.
