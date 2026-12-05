@@ -985,3 +985,40 @@ test('the opening separates determinant precision and canonical-basis scope', as
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(scan.violations).toEqual([]);
 });
+
+
+test('Act 1: invalid classroom seeds preserve the current key and identify it', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./');
+  const seed = page.getByLabel('Seed', { exact: true });
+  const proof = page.locator('#i1-proof');
+  const note = page.locator('#keygen-note');
+  const failure = page.locator('#seed-error');
+
+  await seed.fill('1');
+  await seed.press('Tab');
+  await page.getByRole('button', { name: 'Encrypt a message' }).click();
+  const previous = await proof.textContent();
+  const strip = page.locator('#ciphertext-strip');
+  const ciphertext = await strip.textContent();
+  expect(ciphertext).not.toEqual('');
+
+  for (const invalid of ['4294967297', '1.5', '0', '']) {
+    await seed.fill(invalid);
+    await seed.press('Tab');
+    await expect.soft(seed).toHaveAttribute('aria-invalid', 'true', { timeout: 600 });
+    await expect.soft(failure).toContainText('The displayed key still uses seed 1', { timeout: 600 });
+    await expect.soft(proof).toHaveText(previous, { timeout: 600 });
+    await expect.soft(strip).toHaveText(ciphertext, { timeout: 600 });
+  }
+
+  const scan = await new AxeBuilder({ page }).include('.controls')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
+  await seed.fill('4294967295');
+  await seed.press('Tab');
+  await expect(seed).not.toHaveAttribute('aria-invalid', 'true');
+  await expect(failure).toBeEmpty();
+  await expect(note).toContainText('Seed 4294967295');
+  await expect(strip).toBeEmpty();
+});

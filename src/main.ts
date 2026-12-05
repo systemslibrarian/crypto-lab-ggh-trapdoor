@@ -44,9 +44,6 @@ let state: State | null = null;
 function readDim(): number {
   return Number(byId<HTMLInputElement>('dim-slider').value);
 }
-function readSeed(): number {
-  return Number(byId<HTMLInputElement>('seed-input').value) || 1;
-}
 function readMode(): ErrorMode {
   return byId<HTMLSelectElement>('sigma-select').value as ErrorMode;
 }
@@ -78,8 +75,22 @@ function retireEncryptionExperiment(): void {
 }
 
 function keygen(): void {
+  const seedInput = byId<HTMLInputElement>('seed-input');
+  const seedError = byId('seed-error');
+  if (!seedInput.validity.valid) {
+    seedInput.setAttribute('aria-invalid', 'true');
+    seedError.textContent = 'Enter a whole number from 1 to 4,294,967,295.' +
+      (state ? ` The displayed key still uses seed ${state.seed}.` : '');
+    if (state) {
+      byId<HTMLInputElement>('dim-slider').value = String(state.key.n);
+      byId('dim-out').textContent = String(state.key.n);
+    }
+    return;
+  }
+  seedInput.removeAttribute('aria-invalid');
+  seedError.textContent = '';
   const n = readDim();
-  const seed = readSeed();
+  const seed = seedInput.valueAsNumber;
   const mode = readMode();
 
   const key = gghKeygen(n, { rng: makeRng(seed) });
@@ -114,7 +125,7 @@ function keygen(): void {
   byId('i1-proof').dataset.n = String(n);
 
   byId('keygen-note').textContent =
-    `Dimension ${n}, k = ${key.k}, noise half-width l = ${key.l}. ` +
+    `Seed ${seed}, dimension ${n}, k = ${key.k}, noise half-width l = ${key.l}. ` +
     `${key.keygenAttempts} candidate key${key.keygenAttempts === 1 ? '' : 's'} drawn before one had ` +
     `a determinant coprime to 6 (only 12-17% do, and Break 1 needs it).`;
 

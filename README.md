@@ -107,8 +107,7 @@ signatures. Both choices are stated on the page.
    `T·S = I`, and `∏Hᵢᵢ = |det R|`), and reports the measured serialised size saving. The
    honest result: **1.1–1.3×, not the asymptotic factor of `n`**, because this lab mixes `U`
    gently and Micciancio's exponent is exactly about that mixing. The HNF's own size does not
-   move when the mixing does, and that invariance is the real lesson. This is the one BigInt
-   path in the codebase: `|det R|` reaches ~10^113 at n = 60.
+   move when the mixing does, and that invariance is the real lesson. The HNF panel uses exact BigInt arithmetic: `|det R|` reaches ~10^113 at n = 60.
 5. **Break 1 — Nguyen 1999**, as a six-step stepper: the mod-6 solve (exact, over GF(2) and
    GF(3) then CRT — never eliminating mod 6, which has zero divisors), the exact division, the
    embedding plus LLL, the read-off, the recovery, and verification **by re-encryption** rather
@@ -145,7 +144,10 @@ signatures. Both choices are stated on the page.
 
 **https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/**
 
-Drag the dimension slider, generate a key pair and read the same-lattice proof, encrypt a
+Choose a dimension and a whole-number classroom seed between 1 and 4,294,967,295.
+The active key report identifies the seed used by the deterministic 32-bit generator.
+An invalid seed leaves the current key and its results visible with a warning.
+Generate a key pair and read the same-lattice proof, encrypt a
 message and compare the two decryptions, step through Break 1, then flip the error mode to
 `uniform` and step through it again to watch the attack die. In Act 4, run the descent and
 then run it again against Gaussian signatures.

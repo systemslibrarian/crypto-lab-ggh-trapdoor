@@ -237,8 +237,10 @@
           </div>
           <div class="control">
             <label for="seed-input">Seed</label>
-            <input id="seed-input" type="number" value="20260908" min="1" step="1" />
-            <p class="control-hint">Everything on this page is reproducible from this seed.</p>
+            <input id="seed-input" type="number" value="20260908" min="1" max="4294967295" step="1" required
+              aria-describedby="seed-hint seed-error" />
+            <p class="control-hint" id="seed-hint">Use a whole number from 1 to 4,294,967,295. The same seed, dimension and choices reproduce classroom data. Timings vary.</p>
+            <p class="control-hint" id="seed-error" role="alert"></p>
           </div>
           <div class="control control-actions">
             <button id="btn-keygen" type="button" class="btn btn-primary">Generate key pair</button>
