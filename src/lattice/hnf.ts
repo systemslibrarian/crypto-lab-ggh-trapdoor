@@ -567,12 +567,11 @@ export function coordinatesInHnf(H: BigMat, v: BigVec): BigVec | null {
  * The canonical representative of the coset v + L(H): the unique point of that
  * coset with 0 <= result[i] < H[i][i] for every i.
  *
- * This is Micciancio's ciphertext compression. A GGH ciphertext c = m*B + e and
- * its reduction c mod H differ by a lattice vector, and Babai round-off with the
- * private basis recovers exactly the same error from either -- round(v*R^-1)*R
- * shifts by that same lattice vector, so the difference c - roundOff(c) does not
- * move at all. What changes is the size: all but the last coordinate are reduced
- * against a pivot of 1 and become 0. Measured below in `compareCiphertextSize`.
+ * Micciancio's ciphertext compression uses this coset reduction. A
+ * coordinate with pivot 1 becomes zero. Translating by a lattice vector
+ * preserves the round-off residual when the transformed coordinates are
+ * away from ties. This lab's half-away-from-zero rule can change the
+ * residual at an exact half-integer. The reduction itself is exact.
  */
 export function reduceModHnf(v: BigVec, H: BigMat): BigVec {
   const n = H.length;
@@ -910,10 +909,9 @@ export const HNF_BENEFITS: readonly HnfBenefit[] = [
   {
     title: 'Canonical',
     claim:
-      'HNF(B) does not depend on the particular basis it was computed from: it is uniquely ' +
-      'defined by the lattice L(B). A public key in Hermite normal form therefore leaks nothing ' +
-      'about how the key was generated -- Nguyen and Regev put it as "the HNF gives an attacker ' +
-      'the least advantage (in a certain precise sense)".',
+      'For a fixed lattice, every basis produces the same HNF. This hides which basis was supplied. ' +
+      'The public HNF still describes the lattice, so canonicity does not establish what the lattice ' +
+      'itself might reveal about how it was generated.',
     source: 'Micciancio, CaLC 2001, section 2; quoted in Nguyen-Regev, EUROCRYPT 2006, section 2.2',
     checkedBy:
       'hnf.test.ts computes HNF(R) and HNF(U*R) for the same lattice and asserts they are ' +
@@ -927,17 +925,15 @@ export const HNF_BENEFITS: readonly HnfBenefit[] = [
       'dimension of the lattice".',
     source: 'Micciancio, CaLC 2001, abstract and section 1',
     checkedBy:
-      'compareKeySize and compareCiphertextSize measure the serialised bit length of the actual ' +
-      'matrices on screen. The measured factor is 1.1-1.3x for the key and 2.3-2.6x for the ' +
-      'ciphertext at this lab\'s parameters, not n: the asymptotic claim assumes a fully mixed ' +
-      'public basis with O(n log n)-bit entries, and this lab mixes U gently so B stays around ' +
-      '7 bits per entry. See the note on compareKeySize for the measured mixing sweep.',
+      'The table measures the current key. Separate ciphertext fixtures measure compression under ' +
+      'the lab’s parameters. The factor n compares the paper’s asymptotic encodings.',
   },
   {
-    title: 'Provably no worse',
+    title: 'Security reduction for the paper’s construction',
     claim:
-      'Any attack on the HNF variant can be provably transformed into an at least equally ' +
-      'effective attack against the original GGH, so the change cannot cost security.',
+      'Micciancio relates the security of the HNF-based functions to that of their original counterparts ' +
+      'under the paper’s definitions and transformations. A same-lattice check establishes only canonicity ' +
+      'and lattice equality for the displayed example.',
     source: 'Micciancio, CaLC 2001, section 1',
     checkedBy:
       'Not checked here. This is a reduction proved in the paper, not a computation; this lab ' +

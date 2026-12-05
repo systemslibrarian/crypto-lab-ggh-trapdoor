@@ -349,8 +349,7 @@ describe('membership and ciphertext reduction', () => {
         expect(cmp.reduced[i] >= 0n).toBe(true);
         expect(cmp.reduced[i] < H[i][i]).toBe(true);
       }
-      // Same coset: the difference is an exact lattice vector, so round-off with
-      // the private basis recovers exactly the same error from either.
+      // Same coset: the difference is an exact lattice vector.
       const diff = c.map((v, i) => v - cmp.reduced[i]);
       expect(coordinatesInHnf(H, diff)).not.toBeNull();
       // And it is smaller, measured rather than asserted from the paper.

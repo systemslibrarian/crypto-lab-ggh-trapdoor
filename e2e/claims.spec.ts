@@ -721,9 +721,15 @@ test('HNF: canonicity is demonstrated, not asserted', async ({ page }) => {
   expect(ratio).toBeGreaterThan(1);
   const text = await body.innerText();
   expect(text).toMatch(/asymptotic/i);
-  expect(text, 'the page must not claim the factor-n saving it does not measure').toMatch(
-    /not n\b/,
-  );
+  expect(text).toContain('The paper’s factor n is asymptotic.');
+  const scope = body.locator('details').filter({ hasText: 'What the Hermite normal form actually buys' });
+  await scope.locator('summary').click();
+  await expect(scope).toContainText('The public HNF still describes the lattice');
+  await expect(scope).toContainText('The table measures the current key. Separate ciphertext fixtures');
+  await expect(scope).toContainText('under the paper’s definitions and transformations');
+  const axe = await new AxeBuilder({ page }).include('#hnf-body')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(axe.violations.map(({ id }) => id)).toEqual([]);
 
   // Determinants past 2^53 must never be shown truncated into a double.
   expect(Number(await kv(page, '#hnf-body', 'bits in |det R|'))).toBeGreaterThan(53);

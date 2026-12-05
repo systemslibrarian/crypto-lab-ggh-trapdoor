@@ -105,9 +105,11 @@ signatures. Both choices are stated on the page.
    Computes `HNF(R)` and `HNF(B)` independently and requires them **identical** — canonicity
    demonstrated rather than quoted — proves `L(HNF) = L(R)` in exact BigInt (both inclusions,
    `T·S = I`, and `∏Hᵢᵢ = |det R|`), and reports the measured serialised size saving. The
-   honest result: **1.1–1.3×, not the asymptotic factor of `n`**, because this lab mixes `U`
-   gently and Micciancio's exponent is exactly about that mixing. The HNF's own size does not
-   move when the mixing does, and that invariance is the real lesson. The HNF panel uses exact BigInt arithmetic: `|det R|` reaches ~10^113 at n = 60.
+   reported key-size ratio is **1.1–1.3×** for the lab's parameters. Micciancio's factor of
+   `n` compares asymptotic encodings. Changing the original basis can change its encoded
+   size, while the HNF stays fixed for this lattice. The HNF hides the original basis choice
+   and still describes the lattice. It does not by itself establish a security property.
+   The HNF panel uses exact BigInt arithmetic: `|det R|` reaches ~10^113 at n = 60.
 5. **Break 1 — Nguyen 1999**, as a six-step stepper: the mod-6 solve (exact, over GF(2) and
    GF(3) then CRT — never eliminating mod 6, which has zero divisors), the exact division, the
    embedding plus LLL, the read-off, the recovery, and verification **by re-encryption** rather

@@ -159,9 +159,8 @@ export function renderHnfPanel(key: GghKey): void {
     `Micciancio's headline is asymptotic -- key size from O(n^3 log n) to O(n^2 log n), "a factor n". ` +
     `That n^3 assumes each entry of the public basis needs O(n log n) bits. This lab mixes U gently ` +
     `(6 row operations per row, entries capped at 512), so B costs about ${fx(size.basisBitsPerEntry, 1)} ` +
-    `bits per entry and the measured saving here is ${fx(size.ratio, 2)}x, not n. Mix harder and the ` +
-    `factor appears -- while the HNF's own size does not move at all, because it depends only on the ` +
-    `lattice. That invariance is the real lesson.`;
+    `bits per entry. The measured ratio is ${fx(size.ratio, 2)}x. The paper’s factor n is asymptotic. Changing the original ` +
+    `basis can change its encoded size. The HNF size stays fixed for this lattice.`;
   frag.appendChild(sizeNote);
 
   const proofDetails = details('The BigInt same-lattice proof, step by step');
