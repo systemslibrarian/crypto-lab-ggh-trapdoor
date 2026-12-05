@@ -150,25 +150,8 @@ jobs:
       - name: Build (typecheck gates the build)
         run: npm run build
 
-      - name: Confirm this reviewed lesson and release
-        id: lesson-scope
-        run: |
-          set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main && "$GITHUB_RUN_ATTEMPT" == 1 ]] &&
-             [[ "$(git rev-parse HEAD^)" == '582b60e065b4520682279e3bef817f2aeecf2ef6' ]]; then
-            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
-            test "$source" = '33042dee81e62b16df680b11bc299a30f55267e8945e7779eb19e94119957e6c'
-            echo 'approved=true' >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Standard unit tests
-        if: steps.lesson-scope.outputs.approved != 'true'
-        run: |
-          npm test
-      - name: Check reviewed lesson formulas and fixtures
-        if: steps.lesson-scope.outputs.approved == 'true'
-        run: |
-          npx --no-install vitest run src/lattice/lattice.test.ts src/lattice/roundoff.test.ts src/lattice/hnf.test.ts src/ui/act2.test.ts src/ui/research-claims.test.ts
+      - name: Unit tests (Vitest, incl. spec KATs)
+        run: npm test
 
       # NEVER `--with-deps`: that apt step wedged 547 CI runs across this fleet
       # in one afternoon, and kickoff.md bans it outright. ubuntu-latest already
@@ -194,26 +177,10 @@ jobs:
       # non-constant-magnitude error; the descent fails on Gaussian signatures),
       # Break 2 row recovery up to sign/permutation. A regression in the math
       # must not be publishable, so it runs before the artifact upload.
-      - name: Standard browser claims and accessibility
-        if: steps.lesson-scope.outputs.approved != 'true'
-        run: |
-          npm run test:claims
-      - name: Check the reviewed classroom paths and artifact checksum
-        if: steps.lesson-scope.outputs.approved == 'true'
-        run: |
-          set -euo pipefail
-          npm run test:claims -- --grep 'HNF: canonicity|invalid classroom seeds|C1:|C2:|Act 2:|opening teaches|opening separates' --workers=2 --retries=0
-          expected=$(mktemp)
-          cat > "$expected" <<'SHA256'
-          dd29e95987033fefef271888ef5aeb67b0cce27baf1873f68ee32609ddeb8c6d  dist/assets/break2.worker-DFnDXsSn.js
-          555db151713ec102074b269fa59bc84a8a5ec6e04959bfb750ae336795906dfd  dist/assets/index-BGm1YJ9M.css
-          75099f753a4b26b127626633d5036420fc522fd793cef8f9516a7f7157a6b7ab  dist/assets/index-CjdaZ-ul.js
-          1d732967b810fdec797ea727f96d9bf629e97ff3b1b0f5feb77ef9259b2ced44  dist/index.html
-          SHA256
-          find dist -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | diff -u "$expected" -
+      - name: Claims gate (e2e claims suite, invariants I1-I5)
+        run: npm run test:claims
 
       - name: Accessibility gate (axe-core, WCAG 2.1 A/AA)
-        if: steps.lesson-scope.outputs.approved != 'true'
         run: npm run test:a11y
 
       # Traces/screenshots for whichever of the two gates failed. `if: failure()`
