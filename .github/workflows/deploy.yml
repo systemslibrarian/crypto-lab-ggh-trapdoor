@@ -155,9 +155,9 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main && "$GITHUB_RUN_ATTEMPT" == 1 ]] &&
-             [[ "$(git rev-parse HEAD^)" == 'fd29315ac5b1d703a767b704be7fa4a71e9a76fe' ]]; then
+             [[ "$(git rev-parse HEAD^)" == '413e1d10e240d18a7bd904ecaf6ac33b1d865bdf' ]]; then
             source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
-            test "$source" = '4a0785d23fd4c261031f90e5309ab201770d34425b276f8dd3705f4a0a38bc76'
+            test "$source" = '462bff0c0992a5db3465b0bb0f2fee071b02b3cb03be489ef7c3dd795882cf74'
             echo 'approved=true' >> "$GITHUB_OUTPUT"
           fi
 

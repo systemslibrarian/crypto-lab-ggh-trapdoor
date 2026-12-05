@@ -998,9 +998,9 @@ test('Act 1: invalid classroom seeds preserve the current key and identify it', 
   await seed.fill('1');
   await seed.press('Tab');
   await page.getByRole('button', { name: 'Encrypt a message' }).click();
-  const previous = await proof.textContent();
+  const previous = (await proof.textContent()) ?? '';
   const strip = page.locator('#ciphertext-strip');
-  const ciphertext = await strip.textContent();
+  const ciphertext = (await strip.textContent()) ?? '';
   expect(ciphertext).not.toEqual('');
 
   for (const invalid of ['4294967297', '1.5', '0', '']) {
