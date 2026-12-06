@@ -131,7 +131,7 @@ function previewCloud(
   hint.textContent =
     signer === 'roundoff'
       ? `Each dot is one signature offset s - h, projected to two dimensions. The outline is the true projection of P(R) -- a zonogon, computed exactly from the secret rows, not a drawn box. With sufficiently wide, random hashed messages, round-off signing fills it approximately uniformly, corners included, and the corners are what leak the basis.`
-      : `The same plot with Klein (Gaussian) signing. The cloud is round. There are no corners to learn, which is precisely why Falcon samples instead of rounding.`;
+      : `This is a two-dimensional view of offsets from the classroom Klein sampler. The projected outline alone cannot establish a distribution or show whether it depends on the secret basis.`;
   // The accessible name must describe the state actually rendered, not a single
   // fixed sentence -- it changes when the signer changes.
   canvas.setAttribute(
@@ -139,7 +139,7 @@ function previewCloud(
     signer === 'roundoff'
       ? `Signature offsets from round-off signing: ${leaks.length} points approximately filling the projected fundamental parallelepiped of the secret basis under the displayed hashed-message model, corners included` +
         (recovered ? ', with the recovered basis directions overlaid' : '')
-      : `Signature offsets from Klein Gaussian signing: ${leaks.length} points forming a round cloud with no corners`,
+      : `Signature offsets from Klein Gaussian signing: ${leaks.length} points in the two-dimensional classroom projection`,
   );
 }
 

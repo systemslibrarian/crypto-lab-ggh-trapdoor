@@ -416,9 +416,16 @@
               Each dot is one signature&rsquo;s offset <code>s &minus; h</code>, projected to two
               dimensions. Round-off offsets lie inside the fundamental parallelepiped. With sufficiently wide, random hashed messages, the points fill it approximately uniformly.
             </p>
-            <canvas id="break2-canvas" class="plot" aria-describedby="cloud-hint break2-legend"
+            <canvas id="break2-canvas" class="plot" aria-describedby="cloud-hint break2-legend cloud-scope"
               role="img" aria-label="Projection of signature offsets. Run the attack to fill it."></canvas>
             <div id="break2-legend"></div>
+            <p class="panel-hint" id="cloud-scope">
+              A two-dimensional projection can hide differences in a distribution. Falcon targets
+              a discrete Gaussian over a shifted lattice and chooses its sampling width to limit
+              dependence on the secret basis.
+              <a href="https://falcon-sign.info/falcon.pdf#page=14">Falcon specification §2.4</a>
+              describes the conditions. This plot illustrates the classroom samples.
+            </p>
           </div>
           <div class="panel-grid">
             <div class="panel">

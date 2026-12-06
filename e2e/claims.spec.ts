@@ -1032,3 +1032,17 @@ test('Act 1: invalid classroom seeds preserve the current key and identify it', 
   await expect(note).toContainText('Seed 4294967295');
   await expect(strip).toBeEmpty();
 });
+
+test('the Gaussian plot states what its classroom projection can establish', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await open(page);
+  const scope = page.locator('#cloud-scope');
+  await expect(scope).toBeVisible();
+  await expect(scope).toContainText('A two-dimensional projection can hide differences in a distribution');
+  await expect(scope.getByRole('link')).toHaveAttribute('href', 'https://falcon-sign.info/falcon.pdf#page=14');
+  await expect(page.locator('#break2-canvas')).toHaveAccessibleDescription(/limit dependence on the secret basis/);
+  await expect(page.locator('#act-5-body')).toContainText('choice of sampling width');
+  const scan = await new AxeBuilder({ page }).include('#cloud-scope')
+    .withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
+});

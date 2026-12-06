@@ -69,8 +69,8 @@ const CARDS: Card[] = [
         '<code>3&times;(1/12)<sup>2</sup> = 1/48</code> in every unit direction. A finite ' +
         'held-out sample of discrete toy signatures can differ from that reference. Its ' +
         'result only describes this diagnostic and run.',
-      'Falcon&rsquo;s specification is explicit that this is not incidental: for every known ' +
-        'sampler, setting the width to zero &mdash; that is, signing deterministically &mdash; ' +
+      'Falcon&rsquo;s specification ties its assurance about basis leakage to the choice of sampling width. For the ' +
+        'samplers it discusses, setting the width to zero removes the randomized lattice sampling and ' +
         '"opens the door to learning attacks" of exactly this kind.',
     ],
   },

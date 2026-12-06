@@ -195,8 +195,7 @@ then run it again against Gaussian signatures.
 GGH itself is dead, and its two breaks are why several live standards look the way they do.
 **Falcon** (FIPS 206, in development)[^fips206] signs by sampling a spherical discrete Gaussian over the shifted
 lattice rather than rounding, using the Ducas–Prest fast-Fourier sampler in the GPV framework;
-its specification states that setting the sampler width to zero — signing deterministically —
-"opens the door to learning attacks" of exactly the Nguyen–Regev kind. **ML-KEM** (FIPS 203)
+its specification §2.4 warns that inadequate sampling width loses the assurance against revealing the secret basis. The two-dimensional classroom projection cannot establish the underlying distribution or rule out basis leakage. **ML-KEM** (FIPS 203)
 draws every secret and error coefficient from a centered binomial distribution with parameters
 η₁, η₂, so no single modulus makes every coefficient congruent to the same thing and Nguyen's
 mod-2σ observation has no analogue. In the published **NTRUSign-251 without perturbation**
