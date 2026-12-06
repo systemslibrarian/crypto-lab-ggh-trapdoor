@@ -26,7 +26,7 @@ jobs:
           test "$GITHUB_EVENT_NAME" = push
           test "$GITHUB_REF" = refs/heads/main
           test "$GITHUB_RUN_ATTEMPT" = 1
-          test "$(git rev-parse HEAD^)" = '7e2649911734cf3adc4c68e3e4af1d8223caff7d'
+          test "$(git rev-parse HEAD^)" = '1760e174e62c64acb6b8be8d744d8f14bb2e842e'
           source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
           test "$source" = '674f391a70efaa396b6353a864f1edc4f0390231cfe20da3df9678edfa5b1069'
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
@@ -39,7 +39,8 @@ jobs:
         run: npm test -- src/lattice src/ui/act2.test.ts
       - run: npx playwright install chromium
       - name: Check the reviewed browser controls and accessibility
-        run: npx --no-install playwright test --workers=1 e2e/claims.spec.ts --project=claims -g 'Act 5 identifies|C1: the same-lattice|C2: the decryption|fresh encryption retires|opening teaches'
+        run: >-
+          npx --no-install playwright test --workers=1 e2e/claims.spec.ts --project=claims -g 'Act 5 identifies|C1: the same-lattice|C2: the decryption|fresh encryption retires|opening teaches'
       - name: Verify the published artifact
         run: |
           set -euo pipefail
