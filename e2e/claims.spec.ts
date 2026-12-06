@@ -946,6 +946,10 @@ test('the opening teaches the rounding bound and the scope before any computatio
   await expect(disclosure).toHaveAttribute('open', '');
   await expect(disclosure).toContainText('every transformed error coordinate is strictly within half');
   await expect(disclosure).toContainText('A skewed basis can still succeed for some ciphertexts.');
+  const decrypts = page.locator('#act-2 .act-lede');
+  await expect(decrypts).toContainText('candidate lattice point');
+  await expect(decrypts).toContainText('in the public basis either way');
+  await expect(decrypts).toContainText('exactly half a step depends on the rounding rule');
 
   const scan = await new AxeBuilder({ page }).include('.cl-hero').include('.intro')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();

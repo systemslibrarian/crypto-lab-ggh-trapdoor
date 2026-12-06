@@ -192,7 +192,7 @@
         <p>
           A lattice is every point you can reach by whole-number steps along a few fixed
           directions, and those directions are a <em>basis</em>. The same set of points can be
-          described by a short, nearly square basis or by a long, badly skewed one &mdash; and
+          described by a short, nearly orthogonal basis or by a long, badly skewed one &mdash; and
           the short one <em>is</em> the private key. That is the whole trick.
         </p>
         <details class="intro-more">
@@ -254,7 +254,7 @@
           <h2 id="act-1-h"><span class="act-num">Act 1</span> Two bases, one lattice</h2>
           <p class="act-lede">
             The private basis <code>R</code> is <code>k&middot;I</code> plus small noise, so it is
-            almost square. The public basis <code>B = U&middot;R</code> for a random unimodular
+            nearly orthogonal. The public basis <code>B = U&middot;R</code> for a random unimodular
             <code>U</code>. Both bases span the same lattice. The proof checks integer
             matrix identities directly. The separate determinant readout is an estimate in
             logarithmic units.
@@ -299,9 +299,11 @@
         <section id="act-2" class="act" aria-labelledby="act-2-h">
           <h2 id="act-2-h"><span class="act-num">Act 2</span> Encrypt, then decrypt twice</h2>
           <p class="act-lede">
-            <code>c = m&middot;B + e</code>. Decryption is Babai round-off:
-            <code>round(c&middot;R<sup>&minus;1</sup>)&middot;R</code>. The same three lines run
-            with either basis. One number decides whether they work.
+            <code>c = m&middot;B + e</code>. With the chosen basis <code>D</code> (either
+            <code>R</code> or <code>B</code>), Babai round-off gives a candidate lattice point
+            <code>v = round(c&middot;D<sup>&minus;1</sup>)&middot;D</code>. Read the recovered
+            message <code>m&#8242; = v&middot;B<sup>&minus;1</sup></code> in the public basis
+            either way. A transformed error at exactly half a step depends on the rounding rule.
           </p>
           <!-- The error distribution belongs to GGH ENCRYPTION, so it lives with the
                encryption experiment rather than in the global parameter bar. Act 4

@@ -89,7 +89,8 @@ signatures. Both choices are stated on the page.
    public basis defect passes 2^53 in linear form from n=16 up) and plots both bases at one
    shared scale.
 2. **Encrypt, then decrypt twice.** `c = m·B + e`. The same Babai round-off runs with each
-   basis; only the basis changes. Invariant **I2** is displayed per ciphertext: round-off
+   basis to recover a lattice point. Its coordinates in the public basis B give the recovered
+   message, regardless of which basis was used for rounding. Invariant **I2** is displayed per ciphertext: round-off
    succeeds whenever `max|e·basis⁻¹| < ½` and fails whenever it exceeds ½; at exactly ½ the
    outcome depends on the tie rule and on the integer coordinate, and both outcomes are
    constructed explicitly in `src/lattice/roundoff.test.ts`. Measured with zero mismatches —
