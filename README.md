@@ -182,9 +182,10 @@ then run it again against Gaussian signatures.
 - **Break 2 can exceed its cap.** It then reports failure with the ladder it climbed. It never
   claims a success it did not verify against the real verifier, and a non-null candidate basis
   is explicitly *not* treated as success.
-- **The in-sample fourth moment lies.** At N=4000 it reads 0.31 for Gaussian signatures, which
-  looks like structure. Held out, it collapses to zero. The hold-out split is built in and not
-  optional.
+- **An in-sample score can overfit.** In a recorded Gaussian run at N=4000, the training score
+  was 0.31 and the held-out score was near zero. The score is based on the fourth moment.
+  The continuous Gaussian reference is 1/48 after rescaling its variance to 1/12, and finite
+  discrete samples can differ. The result applies to the tested diagnostic and run.
 - **Below n=8 the attack still works but is unreadable** — at n=4 it succeeds 5% of the time
   at 500 signatures and 60% at 2000, so the same code gives a different answer each run. The
   page says so rather than pretending the dimension is unsupported.

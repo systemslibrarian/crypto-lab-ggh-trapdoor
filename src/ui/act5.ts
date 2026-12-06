@@ -59,12 +59,16 @@ const CARDS: Card[] = [
         'nearest-plane algorithm, Gentry&ndash;Peikert&ndash;Vaikuntanathan 2008 built the ' +
         'framework, Peikert 2010 gave a randomised round-off, and Ducas&ndash;Prest 2016 ' +
         'supplied the sampler Falcon actually uses.',
-      'The output is a <em>spherical</em> Gaussian over the shifted lattice, with width ' +
-        '<code>&sigma; = &eta;<sub>&epsilon;</sub>(Z<sup>2n</sup>)&middot;||B||<sub>GS</sub></code> &mdash; the ' +
-        'specification sets the width from the Gram&ndash;Schmidt norm and, in its equation 2.13, ' +
-        'requires at least that much, because a width that is too small is exactly what leaks the ' +
-        'basis. A sphere has no corners, so there is no parallelepiped to learn &mdash; run Act 4 ' +
-        'with Gaussian signatures and watch the fourth moment sit flat at <code>1/48</code>.',
+      'Falcon targets a spherical discrete Gaussian over the shifted lattice. Its ' +
+        '<a href="https://falcon-sign.info/falcon.pdf">specification, equation 2.13</a>, ' +
+        'chooses a standard deviation <code>&sigma;</code> at least as large as ' +
+        '<code>&eta;<sub>&epsilon;</sub>(Z<sup>2n</sup>)&middot;||B||<sub>GS</sub></code> ' +
+        'under the stated conditions. A width below that sufficient bound loses this assurance.',
+      'Act 4 uses <code>1/48</code> as a continuous Gaussian reference: with projected ' +
+        'variance <code>1/12</code> after rescaling, the fourth moment is ' +
+        '<code>3&times;(1/12)<sup>2</sup> = 1/48</code> in every unit direction. A finite ' +
+        'held-out sample of discrete toy signatures can differ from that reference. Its ' +
+        'result only describes this diagnostic and run.',
       'Falcon&rsquo;s specification is explicit that this is not incidental: for every known ' +
         'sampler, setting the width to zero &mdash; that is, signing deterministically &mdash; ' +
         '"opens the door to learning attacks" of exactly this kind.',

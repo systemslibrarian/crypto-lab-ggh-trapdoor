@@ -302,7 +302,7 @@ export function runBreak2InWorker(key: GghKey, seed: number, signer: SignerKind)
       { k: 'sum a^4, held out (public)', v: fx(d.sumA4HeldOut, 4), tone: msg.ok ? 'bad' : 'good' },
       { k: 'sum a^4, in sample (overfits)', v: fx(d.sumA4InSample, 4) },
       { k: 'fourth moment, held out', v: fx(d.mom4HeldOut, 6) },
-      { k: '1/48 = no structure at all', v: fx(1 / 48, 6) },
+      { k: 'Gaussian fourth-moment reference (variance 1/12)', v: fx(1 / 48, 6) },
       { k: 'mean lift integrality gap', v: fx(d.integralityGap, 3) },
       { k: 'covariance shape deviation', v: fx(d.covarianceShape, 4) },
       { k: 'signature norm bound published', v: fx(msg.boundInf, 1) },
@@ -378,13 +378,11 @@ export function runBreak2InWorker(key: GghKey, seed: number, signer: SignerKind)
       verdict(
         target,
         'ok',
-        'ATTACK FAILED - GAUSSIAN SIGNATURES HOLD',
-        `${msg.reason} Held-out sum a^4 is ${fx(d.sumA4HeldOut, 4)}, essentially zero: the ` +
-          `fourth moment is flat at 1/48 in every direction, so there is no distinguished ` +
-          `direction to descend to. The in-sample figure reads ${fx(d.sumA4InSample, 3)} and is ` +
-          `pure overfitting -- that is why the hold-out split is built in. The lift gap is ` +
-          `${fx(d.integralityGap, 3)}, which is what rounding noise looks like. Same lattice, ` +
-          `same code, same signature count; only the sampler changed.`,
+        'NO RECOVERY IN THIS GAUSSIAN RUN',
+        `${msg.reason} The held-out fourth moment was ${fx(d.mom4HeldOut, 6)}. Compare it with ` +
+          `the continuous Gaussian reference of 1/48 after rescaling to variance 1/12. The ` +
+          `in-sample score (${fx(d.sumA4InSample, 3)}) can reflect fitting to the training data. ` +
+          `This result covers the selected sample, sampler and recovery budget.`,
         // The attack failed, so the OPERATION is 'fail'; the colour is green
         // because that is the system holding. See dom.ts.
         'fail',
