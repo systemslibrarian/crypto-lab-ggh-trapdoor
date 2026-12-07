@@ -26,7 +26,7 @@ jobs:
           test "$GITHUB_EVENT_NAME" = push
           test "$GITHUB_REF" = refs/heads/main
           test "$GITHUB_RUN_ATTEMPT" = 1
-          test "$(git rev-parse HEAD^)" = '982f8dd9c27b3a8d60e61ed059a85e964b86f7aa'
+          test "$(git rev-parse HEAD^)" = '5f7efea39b7716d83e63ec38136b2dbc0d8163aa'
           source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
           test "$source" = '7d8345c49d03e6319d6ed918179a5b99e201f0a19fb6af33d09d584fd0c45f97'
       - uses: actions/setup-node@v7
@@ -39,7 +39,8 @@ jobs:
         run: npx --no-install vitest run src/lattice/roundoff.test.ts -t 'I2|round-off|roundoff|encrypt|decryption|tie'
       - run: npx playwright install chromium
       - name: Check the reviewed browser controls and accessibility
-        run: npx --no-install playwright test --project=claims --workers=1 e2e/claims.spec.ts -g 'classroom fixture|Act 2: exactly one ciphertext|Act 2: both decryptions|Act 2: alternative noise|Act 2: the reverse|Act 2: a fresh encryption|opening teaches the rounding'
+        run: |
+          npx --no-install playwright test --project=claims --workers=1 e2e/claims.spec.ts -g 'classroom fixture|Act 2: exactly one ciphertext|Act 2: both decryptions|Act 2: alternative noise|Act 2: the reverse|Act 2: a fresh encryption|opening teaches the rounding'
       - name: Verify the published artifact
         run: |
           set -euo pipefail
