@@ -935,6 +935,7 @@ test('Act 5 identifies the NTRUSign parameter set and observed sample count', as
 test('the opening teaches the rounding bound and the scope before any computation', async ({ page }) => {
   await open(page);
   await expect(page.locator('.cl-hero-desc')).toContainText('Predict when round-off will recover');
+  await expect(page.locator('.cl-hero')).toContainText('easier lattice problem');
   const intro = page.locator('.intro');
   const scope = intro.locator('.scope-note');
   await expect(scope).toBeVisible();
@@ -945,6 +946,8 @@ test('the opening teaches the rounding bound and the scope before any computatio
   await disclosure.locator('summary').press('Enter');
   await expect(disclosure).toHaveAttribute('open', '');
   await expect(disclosure).toContainText('every transformed error coordinate is strictly within half');
+  await expect(disclosure).toContainText('same Euclidean length');
+  await expect(disclosure).toContainText('different sizes after changing basis');
   await expect(disclosure).toContainText('A skewed basis can still succeed for some ciphertexts.');
   const decrypts = page.locator('#act-2 .act-lede');
   await expect(decrypts).toContainText('candidate lattice point');

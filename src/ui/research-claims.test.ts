@@ -34,6 +34,13 @@ describe('primary-source claim boundaries', () => {
     expect(copy).toContain('sufficiently wide');
   });
 
+  it('distinguishes the default error length from the transformed coordinates', () => {
+    const panel = read('src/ui/baseline-panel.ts');
+    expect(panel).toContain('same Euclidean length');
+    expect(panel).toContain('transformed coordinate in e × B inverse');
+    expect(read('README.md')).toContain('all have length `3√n`');
+  });
+
   it('states the implemented GGH signature-key multiplier exactly', () => {
     const copy = [read('README.md'), read('src/ui/act4.ts'), read('src/ui/act5.ts')].join('\n');
 

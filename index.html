@@ -177,9 +177,10 @@
         <aside class="cl-hero-why" aria-label="Why it matters">
           <span class="cl-hero-why-label">WHY IT MATTERS</span>
           <p class="cl-hero-why-text">
-            GGH was a serious proposal, and two papers took it apart without ever solving a
-            hard lattice problem &mdash; they attacked the shape of the scheme&rsquo;s own
-            randomness. Falcon samples its signatures from a Gaussian rather than rounding, and
+            GGH was a serious proposal, and two papers exposed different weaknesses. Nguyen
+            reduced decryption to an easier lattice problem and solved four of the five published
+            encryption challenges. Nguyen and Regev showed that round-off signatures leak
+            information about the private basis. Falcon samples its signatures from a Gaussian rather than rounding, and
             its specification says deterministic signing invites exactly this attack. ML-KEM
             draws its errors from a centered binomial, which leaves Nguyen&rsquo;s
             mod-2&sigma; observation with nothing to grip.
@@ -202,8 +203,10 @@
             decrypt you must work out which point you started from. The arithmetic is the same
             either way. Express the point in the chosen basis and round each coordinate.
             Recovery is guaranteed when every transformed error coordinate is strictly within half
-            a step of zero. A short, well-conditioned basis can keep those errors smaller.
-            A skewed basis can still succeed for some ciphertexts.
+            a step of zero. A short, well-conditioned basis can keep those errors smaller. With the default noise,
+            every error vector has the same Euclidean length, but the transformed coordinates can
+            have different sizes after changing basis. A skewed basis can still succeed for some
+            ciphertexts.
           </p>
         </details>
         <p class="scope-note">

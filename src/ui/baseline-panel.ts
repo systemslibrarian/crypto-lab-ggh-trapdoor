@@ -116,10 +116,11 @@ export function renderBaselinePanel(key: GghKey, seed: number): void {
   const raw = document.createElement('p');
   raw.className = 'panel-hint';
   raw.textContent =
-    'One more honest detail: the raw public basis does not fail to decrypt as a matter of law. Its ' +
-    'bound is far over the threshold, so it fails almost always -- measured 0 of 30 at n = 16, 32 ' +
-    'and 60 -- but at n = 8 an unusually short error vector slipped under it 2 times in 30. It is a ' +
-    'rate, not a law, and the page says so rather than rounding it to "never".';
+    'In the earlier default-noise trials, round-off with the raw public basis decrypted ' +
+    '0 of 30 ciphertexts at each of n = 16, 32 and 60, and 2 of 30 at n = 8. ' +
+    'All error vectors at a given dimension had the same Euclidean length. In the two ' +
+    'successful trials, every transformed coordinate in e × B inverse was within half a step of zero. ' +
+    'These counts give a rate, not a law.';
   host.appendChild(raw);
 }
 

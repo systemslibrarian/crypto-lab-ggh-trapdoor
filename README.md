@@ -101,7 +101,8 @@ signatures. Both choices are stated on the page.
    orthogonality defect, the time, and — as clearly-labelled *lab-only* ground truth an
    attacker could not compute — how many of its rows equal `R` up to sign and order. It also
    states that the raw public basis fails as a *rate, not a law*: measured 0/30 at n = 16, 32
-   and 60, but 2/30 at n = 8, where an unusually short error slipped under the bound.
+   and 60, but 2/30 at n = 8. The default error vectors all have length `3√n`. In those
+   two trials, the transformed coordinates `e·B⁻¹` all had magnitude below one half.
 4. **The Hermite normal form public key** (Micciancio, CaLC 2001), on demand in Act 1.
    Computes `HNF(R)` and `HNF(B)` independently and requires them **identical** — canonicity
    demonstrated rather than quoted — proves `L(HNF) = L(R)` in exact BigInt (both inclusions,
