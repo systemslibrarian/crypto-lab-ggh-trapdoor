@@ -88,7 +88,7 @@ signatures. Both choices are stated on the page.
    are separate. Reports the orthogonality defect of each basis (as log10; the
    public basis defect passes 2^53 in linear form from n=16 up) and plots both bases at one
    shared scale.
-2. **Encrypt, then decrypt twice.** `c = m·B + e`. The same Babai round-off runs with each
+2. **Encrypt, then decrypt twice.** `c = m·B + e`. Encrypting again with the same seed, dimension, and error mode reproduces the same classroom example. The same Babai round-off runs with each
    basis to recover a lattice point. Its coordinates in the public basis B give the recovered
    message, regardless of which basis was used for rounding. Invariant **I2** is displayed per ciphertext: round-off
    succeeds whenever `max|e·basis⁻¹| < ½` and fails whenever it exceeds ½; at exactly ½ the

@@ -52,8 +52,9 @@ ACTS
     Learner toggles: sigma = 3 vs a non-constant-magnitude error -> the
     mod-2sigma step stops working. That toggle is the lesson.
  4. Break 2 — Nguyen-Regev 2006 (GGH *signatures*). Sign = round-off
-    of hashed message with R: s = round(h·R^-1)·R. Show s - h is uniform in
-    the fundamental parallelepiped P(R). Collect signatures, plot the
+    of hashed message with R: s = round(h·R^-1)·R. Show s - h lies in
+    the fundamental parallelepiped P(R). Approximate uniformity depends on
+    sufficiently wide, random hashed message points. Collect signatures, plot the
     cloud, run the moment-based descent (whiten with covariance, then
     minimise the fourth moment on the sphere) and recover ±rows of R.
     Counter of signatures consumed until recovery is measured live,

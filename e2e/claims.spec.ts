@@ -1053,3 +1053,25 @@ test('the Gaussian plot states what its classroom projection can establish', asy
     .withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
   expect(scan.violations).toEqual([]);
 });
+
+test('Act 2 identifies when encrypting again reproduces the classroom fixture', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./');
+  const encrypt = page.getByRole('button', { name: 'Encrypt a message' });
+  const values = page.locator('#ciphertext-strip .strip-cell');
+  await expect(encrypt).toHaveAccessibleDescription(/same seed, dimension, and error mode.*same message, error, and ciphertext/);
+  await encrypt.press('Enter');
+  await expect(values.first()).toBeVisible();
+  const first = await values.allTextContents();
+  await encrypt.press('Enter');
+  await expect(values).toHaveText(first);
+  await page.locator('#seed-input').fill('20260909');
+  await page.locator('#seed-input').press('Tab');
+  await expect(values).toHaveCount(0);
+  await encrypt.press('Enter');
+  await expect(values.first()).toBeVisible();
+  expect(await values.allTextContents()).not.toEqual(first);
+  const scan = await new AxeBuilder({ page }).include('#act-2')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
+});

@@ -324,10 +324,11 @@
             </p>
           </div>
           <div class="act-actions">
-            <button id="btn-encrypt" type="button" class="btn">Encrypt a message</button>
+            <button id="btn-encrypt" type="button" class="btn" aria-describedby="encrypt-repeat-note">Encrypt a message</button>
             <button id="btn-decrypt-private" type="button" class="btn">Decrypt with R (private)</button>
             <button id="btn-decrypt-public" type="button" class="btn">Decrypt with B (public)</button>
           </div>
+          <p class="control-hint" id="encrypt-repeat-note">Encrypt again with the same seed, dimension, and error mode to reproduce the same message, error, and ciphertext. Change the seed for another classroom example.</p>
           <div class="panel">
             <h3>Ciphertext</h3>
             <!-- tabindex/role/aria-label are added by renderCiphertext once this
