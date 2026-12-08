@@ -320,7 +320,9 @@
             </select>
             <p class="control-hint">
               Changing the error model clears the ciphertext and results in Acts 2 and 3. Select
-              Encrypt a message to start again. Act 4 keeps its separate signing experiment.
+              Encrypt a message to start again. A uniform draw can still contain only ±3. Read the
+              generated error row to see whether the entries are all congruent to 3. Act 4 keeps
+              its separate signing experiment.
             </p>
           </div>
           <div class="act-actions">
@@ -383,7 +385,8 @@
         <section id="act-3" class="act" aria-labelledby="act-3-h">
           <h2 id="act-3-h"><span class="act-num">Act 3</span> Break 1 &mdash; Nguyen 1999</h2>
           <p class="act-lede">
-            Every entry of <code>e</code> is <code>+3</code> or <code>&minus;3</code>, and both are
+            In GGH’s original error model, every entry of <code>e</code> is <code>+3</code> or
+            <code>&minus;3</code>, and both are
             congruent to 3 modulo 6. So <code>e + s &equiv; 0 (mod 6)</code> for
             <code>s = (3,&hellip;,3)</code>, which means <code>c + s &equiv; m&middot;B (mod 6)</code>
             and the message&rsquo;s residue falls out by linear algebra. The attack never touches

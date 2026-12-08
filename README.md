@@ -152,9 +152,11 @@ Choose a dimension and a whole-number classroom seed between 1 and 4,294,967,295
 The active key report identifies the seed used by the deterministic 32-bit generator.
 An invalid seed leaves the current key and its results visible with a warning.
 Generate a key pair and read the same-lattice proof, encrypt a
-message and compare the two decryptions, step through Break 1, then flip the error mode to
-`uniform` and step through it again to watch the attack die. In Act 4, run the descent and
-then run it again against Gaussian signatures.
+message, then compare the two decryptions. Compare the error row across the three modes.
+The one-changed-coordinate mode guarantees an entry outside ±3. A uniform draw from
+`{−3, …, 3}` can still contain only ±3, and the visible error row tells you whether
+GGH’s original congruence condition holds for this ciphertext. Act 4 uses a separate
+signing experiment with round-off and Gaussian sampling.
 
 ## What Can Go Wrong
 

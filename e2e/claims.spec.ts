@@ -201,7 +201,7 @@ test('C2: the decryption verdict is exactly what the printed bound predicts', as
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(scan.violations).toEqual([]);
 
-  const hint = page.locator('#act-2 .control-hint');
+  const hint = page.locator('#act-2 .control-inline .control-hint');
   await expect(hint).toContainText('clears the ciphertext and results');
   await page.selectOption('#sigma-select', 'uniform');
   await expect(page.locator(SELECTORS.i2)).toBeEmpty();
@@ -1072,6 +1072,36 @@ test('Act 2 identifies when encrypting again reproduces the classroom fixture', 
   await expect(values.first()).toBeVisible();
   expect(await values.allTextContents()).not.toEqual(first);
   const scan = await new AxeBuilder({ page }).include('#act-2')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
+});
+
+test('Act 2 describes the actual noise sample rather than assuming uniform draws differ', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./');
+  const seed = page.getByLabel('Seed', { exact: true });
+  await seed.fill('3288359498');
+  await seed.press('Tab');
+  await page.locator('#dim-slider').fill('8');
+  await expect(page.locator('#keygen-note')).toContainText('Seed 3288359498, dimension 8');
+  const mode = page.locator('#sigma-select');
+  const encrypt = page.getByRole('button', { name: 'Encrypt a message' });
+  const caption = page.locator('#ciphertext-caption');
+  await expect(page.locator('#act-2 .control-hint').filter({ hasText: 'Changing the error model' }))
+    .toContainText('A uniform draw can still contain only ±3.');
+  await expect(page.locator('#act-3 .act-lede')).toContainText('In GGH’s original error model');
+  await mode.selectOption('uniform');
+  await encrypt.click();
+  const errors = await page.locator('#ciphertext-strip .strip-e').allTextContents();
+  expect(errors.map(Number)).toEqual([3, -3, 3, -3, 3, -3, -3, -3]);
+  await expect(caption).toContainText('every entry is congruent to 3 mod 6');
+  await mode.selectOption('one-bad');
+  await expect(caption).toBeEmpty();
+  await encrypt.click();
+  const alternative = await page.locator('#ciphertext-strip .strip-e').allTextContents();
+  expect(alternative.map(Number).filter(value => Math.abs(value) !== 3)).toHaveLength(1);
+  await expect(caption).toContainText('1 of 8 coordinates are not +-3');
+  const scan = await new AxeBuilder({ page }).include('#act-2 .control-inline').include('#ciphertext-caption')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(scan.violations).toEqual([]);
 });
