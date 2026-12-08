@@ -1105,3 +1105,25 @@ test('Act 2 describes the actual noise sample rather than assuming uniform draws
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(scan.violations).toEqual([]);
 });
+
+test('Act 2 keeps a near-half measurement on the correct side of the threshold', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 850 });
+  await open(page);
+  const seed = page.getByLabel('Seed', { exact: true });
+  await seed.fill('1337811202');
+  await seed.press('Tab');
+  await page.locator('#dim-slider').fill('18');
+  await expect(page.locator('#keygen-note')).toContainText('Seed 1337811202, dimension 18');
+  await page.selectOption('#sigma-select', 'uniform');
+  await page.click(SELECTORS.encrypt);
+
+  // Solving Bᵀx=eᵀ with exact rational arithmetic gives max |x| ≈ 0.500019721087.
+  expect(await kv(page, SELECTORS.i2, 'max |e * B inverse|')).toBe('> 0.5000');
+  expect(await kv(page, SELECTORS.i2, 'predicted outcome with B')).toBe('will fail');
+  await page.click(SELECTORS.decryptPublic);
+  await expect(page.locator('#result-public')).toHaveAttribute('data-outcome', 'fail');
+  await expect(page.locator('#result-public .result-detail')).toContainText('Deciding number > 0.5000');
+  const scan = await new AxeBuilder({ page }).include('#i2-bound').include('#result-public')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
+});

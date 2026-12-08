@@ -111,6 +111,15 @@ export function boundPresentation(bound: number): {
   };
 }
 
+/** Preserve the side of the threshold when a readout would round to a tie. */
+export function formatRoundOffBound(bound: number): string {
+  const displayed = fx(bound);
+  if (displayed === '0.5000' && bound !== 0.5) {
+    return bound < 0.5 ? '< 0.5000' : '> 0.5000';
+  }
+  return displayed;
+}
+
 /** Report invariant I2 for this ciphertext under both bases, side by side. */
 export function renderBound(ct: Ciphertext, Rinv: Mat, Binv: Mat): void {
   const withR = decryptBound(ct.e, Rinv);
@@ -121,24 +130,24 @@ export function renderBound(ct: Ciphertext, Rinv: Mat, Binv: Mat): void {
     { k: 'threshold', v: '0.5' },
     {
       k: 'max |e * R inverse|  (private)',
-      v: fx(withR.actual),
+      v: formatRoundOffBound(withR.actual),
       tone: privateOutcome.tone,
     },
     {
       k: 'max |e * B inverse|  (public)',
-      v: fx(withB.actual),
+      v: formatRoundOffBound(withB.actual),
       tone: publicOutcome.tone,
     },
     { k: 'headroom with R', v: `${fx(withR.margin, 2)}x`, tone: privateOutcome.tone },
     { k: 'headroom with B', v: `${fx(withB.margin, 2)}x`, tone: publicOutcome.tone },
     {
       k: 'upper bound for |eᵢ| ≤ 3, R',
-      v: fx(withR.worstCase),
+      v: formatRoundOffBound(withR.worstCase),
       tone: withR.guaranteed ? 'good' : 'bad',
     },
     {
       k: 'upper bound for |eᵢ| ≤ 3, B',
-      v: fx(withB.worstCase),
+      v: formatRoundOffBound(withB.worstCase),
       tone: withB.guaranteed ? 'good' : 'bad',
     },
     {
@@ -200,14 +209,14 @@ function renderCell(which: BasisChoice, state: CellState, n: number): HTMLElemen
       : `contrary to the bound's prediction — the bound says this ciphertext should ${outcome}`;
   if (state.messageOk) {
     detail.textContent =
-      `Deciding number ${fx(state.bound)}, ${thresholdPhrase}, ${predictionPhrase}. ` +
+      `Deciding number ${formatRoundOffBound(state.bound)}, ${thresholdPhrase}, ${predictionPhrase}. ` +
       `Ground-truth comparison confirms all ${n} message coordinates. ` +
       (state.residualOk
         ? `The separate default re-encryption check accepts the residual: c minus m*B has every entry +-${SIGMA}.`
         : `The separate default +/-${SIGMA} re-encryption policy rejects this alternative-noise ciphertext; that is not a decryption failure.`);
   } else {
     detail.textContent =
-      `Deciding number ${fx(state.bound)}, ${thresholdPhrase}, ${predictionPhrase}. ` +
+      `Deciding number ${formatRoundOffBound(state.bound)}, ${thresholdPhrase}, ${predictionPhrase}. ` +
       `${state.residualOk ? 'The default re-encryption policy accepts the residual, but' : 'Re-encryption rejects it, and'} ` +
       `${state.wrongCoords} of ${n} message coordinates are wrong.`;
   }

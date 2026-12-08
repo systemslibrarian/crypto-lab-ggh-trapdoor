@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { boundPresentation } from './act2';
+import { boundPresentation, formatRoundOffBound } from './act2';
 
 describe('the displayed I2 prediction', () => {
   it.each([
@@ -15,5 +15,14 @@ describe('the displayed I2 prediction', () => {
       threshold: 'exactly at the 0.5 threshold',
       label: 'tie-dependent; the strict bound makes no prediction',
     });
+  });
+
+  it.each([
+    [0.49999, '< 0.5000'],
+    [0.5, '0.5000'],
+    [0.50001, '> 0.5000'],
+    [0.4999, '0.4999'],
+  ])('keeps the correct side of the threshold when displaying %s', (bound, displayed) => {
+    expect(formatRoundOffBound(bound)).toBe(displayed);
   });
 });
