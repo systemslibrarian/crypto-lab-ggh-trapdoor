@@ -919,6 +919,7 @@ test('the [hidden] attribute actually hides, in the state the claims run in', as
 test('Act 5 identifies the NTRUSign parameter set and observed sample count', async ({ page }) => {
   await open(page);
   const act = page.locator('#act-5-body');
+  await expect(act).toContainText('Their practical NTRUSign result concerns configurations without perturbation.');
   const note = act.locator('li').filter({ hasText: 'NTRUSign-251 without perturbation' });
   await expect(note).toContainText('as few as 400 signatures were sufficient in the tested setting');
   await expect(note.getByRole('link')).toHaveAttribute('href', 'https://doi.org/10.1007/s00145-008-9031-0');

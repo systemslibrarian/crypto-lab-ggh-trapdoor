@@ -47,8 +47,9 @@ both exploit the shape of GGH's own randomness, and they attack **two different 
   lattice reduction finishes the job. Nguyen's 1999 experiments solved four of the five
   published challenges. Dimension 400 remained unsolved in that paper, although the attack
   recovered the plaintext modulo 6 and therefore partial plaintext information.
-- **Nguyen–Regev 2006 broke the GGH signature design**, and NTRUSign with it. Every
-  deterministic Babai signature leaks a point in the parallelepiped spanned by the secret basis.
+- **Nguyen–Regev 2006 broke the GGH signature design.** Their practical NTRUSign result
+  concerns configurations without perturbation. Every deterministic Babai signature leaks a
+  point in the parallelepiped spanned by the secret basis.
   Under the paper's idealized message-distribution assumption—and approximately when hashed
   message points are sufficiently wide and random—those points are uniform enough for a
   fourth-moment descent to recover that basis up to sign and order.

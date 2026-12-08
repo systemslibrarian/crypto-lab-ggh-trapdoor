@@ -42,7 +42,7 @@ const CARDS: Card[] = [
         'then finished four of the five published challenges. In Nguyen&rsquo;s 1999 experiments, ' +
         'dimension 400 remained unsolved even though the attack recovered the plaintext modulo 6 ' +
         'and therefore partial plaintext information.',
-      'Nguyen&ndash;Regev 2006 broke the GGH <em>signature</em> design, and NTRUSign with it. ' +
+      'Nguyen&ndash;Regev 2006 broke the GGH <em>signature</em> design. Their practical NTRUSign result concerns configurations without perturbation. ' +
         'Each deterministic Babai signature leaks a point in the secret parallelepiped. The ' +
         'paper models those points as uniform under an idealized message distribution; with ' +
         'sufficiently wide, random hashed messages they are approximately uniform, and a ' +
