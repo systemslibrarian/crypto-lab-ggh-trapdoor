@@ -1005,6 +1005,18 @@ test('the opening separates determinant precision and canonical-basis scope', as
 });
 
 
+test('Act 1: the candidate count includes the accepted draw', async ({ page }) => {
+  await open(page);
+  const seed = page.getByLabel('Seed', { exact: true });
+  await page.locator('#dim-slider').press('Home');
+  for (const [value, expected] of [['7', '1'], ['1', '6']]) {
+    await seed.fill(value);
+    await seed.press('Tab');
+    await expect(page.locator('#keygen-note')).toContainText(`Candidate ${expected} was the first`);
+    expect(await kv(page, DEFECT_TABLE, 'candidate draws including the accepted draw')).toBe(expected);
+  }
+});
+
 test('Act 1: invalid classroom seeds preserve the current key and identify it', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 850 });
   await page.goto('./');
@@ -1083,7 +1095,7 @@ test('Act 2 describes the actual noise sample rather than assuming uniform draws
   const seed = page.getByLabel('Seed', { exact: true });
   await seed.fill('3288359498');
   await seed.press('Tab');
-  await page.locator('#dim-slider').fill('8');
+  await page.locator('#dim-slider').press('Home');
   await expect(page.locator('#keygen-note')).toContainText('Seed 3288359498, dimension 8');
   const mode = page.locator('#sigma-select');
   const encrypt = page.getByRole('button', { name: 'Encrypt a message' });

@@ -104,7 +104,7 @@ export function renderAct1(key: GghKey): void {
     { k: 'log10 orthogonality defect, B', v: fx(defectB, 2), tone: 'bad' },
     { k: 'per dimension, R', v: fx(defectR / key.n, 3), tone: 'good' },
     { k: 'per dimension, B', v: fx(defectB / key.n, 3), tone: 'bad' },
-    { k: 'keys drawn for det coprime to 6', v: String(key.keygenAttempts) },
+    { k: 'candidate draws including the accepted draw', v: String(key.keygenAttempts) },
   ]);
 
   // Real lattice points, sampled deterministically from the key so the picture

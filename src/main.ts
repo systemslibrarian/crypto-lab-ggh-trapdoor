@@ -126,7 +126,7 @@ function keygen(): void {
 
   byId('keygen-note').textContent =
     `Seed ${seed}, dimension ${n}, k = ${key.k}, noise half-width l = ${key.l}. ` +
-    `${key.keygenAttempts} candidate key${key.keygenAttempts === 1 ? '' : 's'} drawn before one had ` +
+    `Candidate ${key.keygenAttempts} was the first with ` +
     `a determinant coprime to 6 (only 12-17% do, and Break 1 needs it).`;
 
   initBreak2(sigKey, seed);
