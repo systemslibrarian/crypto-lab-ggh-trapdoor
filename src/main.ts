@@ -145,6 +145,8 @@ function doEncrypt(): void {
         : encryptNonCongruent(m, key.B, rng, SIGMA, 1);
   state.ct = ct;
 
+  // A repeated fixture starts a new comparison, even if its ciphertext bytes match.
+  clearDecryptResults();
   renderCiphertext(ct);
   renderBound(ct, state.Rinv, state.Binv);
   byId<HTMLButtonElement>('btn-decrypt-private').disabled = false;

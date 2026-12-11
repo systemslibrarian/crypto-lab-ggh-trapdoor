@@ -548,7 +548,7 @@ test('Act 2: the reverse click order also leaves both results visible', async ({
   await expect(page.locator('#result-public')).toBeVisible();
 });
 
-test('Act 2: a fresh encryption retires both stale decryption results', async ({ page }) => {
+test('Act 2: a new key retires both stale decryption results', async ({ page }) => {
   await open(page);
   await page.click(SELECTORS.encrypt);
   await page.click(SELECTORS.decryptPrivate);
@@ -561,6 +561,39 @@ test('Act 2: a fresh encryption retires both stale decryption results', async ({
   await expect(page.locator('#result-private')).toHaveCount(0);
   await expect(page.locator('#result-public')).toHaveCount(0);
   await expect(page.locator('#ciphertext-caption')).toBeEmpty();
+});
+
+test('Act 2: encrypting again requires two new decryption attempts', async ({ page }) => {
+  await open(page);
+  const encrypt = page.getByRole('button', { name: 'Encrypt a message' });
+  const privateResult = page.locator('#result-private');
+  const publicResult = page.locator('#result-public');
+  const comparison = page.locator('.result-compare');
+
+  await encrypt.click();
+  const initialCiphertext = await page.locator('#ciphertext-strip').innerText();
+  await page.click(SELECTORS.decryptPrivate);
+  await page.click(SELECTORS.decryptPublic);
+  await expect(comparison).toBeVisible();
+
+  await encrypt.press('Enter');
+  await expect(encrypt).toBeFocused();
+  expect(await page.locator('#ciphertext-strip').innerText()).toBe(initialCiphertext);
+  await expect(privateResult).toHaveCount(0);
+  await expect(publicResult).toHaveCount(0);
+
+  await page.click(SELECTORS.decryptPublic);
+  await expect(publicResult).toHaveAttribute('data-outcome', 'fail');
+  await expect(privateResult).toHaveCount(0);
+  await expect(comparison).toHaveCount(0);
+  await expect(page.locator('#decrypt-note')).toContainText('with the private basis and compare');
+
+  await page.click(SELECTORS.decryptPrivate);
+  await expect(privateResult).toHaveAttribute('data-outcome', 'pass');
+  await expect(comparison).toBeVisible();
+  const scan = await new AxeBuilder({ page }).include('#verdict-decrypt')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
 });
 
 // ───────────────────────────── retirement + no-op guard ──────────────────────
