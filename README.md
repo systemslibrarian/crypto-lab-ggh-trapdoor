@@ -135,8 +135,10 @@ signatures. Both choices are stated on the page.
 
 ## When to Use It
 
-- Use it to **see what a trapdoor actually is**, because "a good basis" is much more concrete
-  once the same lattice is drawn twice and only one basis decrypts.
+- Use it to **see what a trapdoor actually is** by comparing round-off decryption
+  on two bases of the same lattice. The short private basis provides a rounding
+  guarantee for the default error box. Direct rounding with the public basis can
+  still succeed on some ciphertexts, as the lab’s measured trials show.
 - Use it to **teach why Falcon samples instead of rounding**, because the parallelepiped is on
   screen and the Gaussian comparison runs the same attack code against both signers.
 - Use it to **show that a broken scheme is not usually broken by brute force**, because both
