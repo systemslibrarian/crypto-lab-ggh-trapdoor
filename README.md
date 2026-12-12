@@ -109,10 +109,13 @@ signatures. Both choices are stated on the page.
 4. **The Hermite normal form public key** (Micciancio, CaLC 2001), on demand in Act 1.
    Computes `HNF(R)` and `HNF(B)` independently and requires them **identical** — canonicity
    demonstrated rather than quoted — proves `L(HNF) = L(R)` in exact BigInt (both inclusions,
-   `T·S = I`, and `∏Hᵢᵢ = |det R|`), and reports the measured serialised size saving. The
-   reported key-size ratio is **1.1–1.3×** for the lab's parameters. Micciancio's factor of
-   `n` compares asymptotic encodings. Changing the original basis can change its encoded
-   size, while the HNF stays fixed for this lattice. The HNF hides the original basis choice
+   `T·S = I`, and `∏Hᵢᵢ = |det R|`), and compares modeled bit counts for this key. The
+   count uses one bit for zero and magnitude bits plus one sign bit for other entries. It
+   sums the full public basis and the HNF upper triangle and excludes entry boundaries
+   and matrix dimensions. The displayed ratio is typically **1.1–1.3×** for the lab's
+   parameters. Micciancio's factor of `n` compares asymptotic encodings. Changing the
+   original basis can change its bit count, while the HNF stays fixed for this lattice.
+   The HNF hides the original basis choice
    and still describes the lattice. It does not by itself establish a security property.
    The HNF panel uses exact BigInt arithmetic: `|det R|` reaches ~10^113 at n = 60.
 5. **Break 1 — Nguyen 1999**, as a six-step stepper: the mod-6 solve (exact, over GF(2) and

@@ -136,9 +136,9 @@ export function renderHnfPanel(key: GghKey): void {
     { k: 'product of pivots equals |det R|', v: proof.checks.determinantsMatch ? 'exact' : 'FAILS', tone: proof.checks.determinantsMatch ? 'good' : 'bad' },
     { k: 'bits in |det R|', v: String(bitsOfInt(fromR.d)) },
     { k: 'pivots greater than 1', v: `${size.nontrivialPivots} of ${key.n}` },
-    { k: 'public basis B, serialised', v: `${size.basisBits} bits` },
-    { k: 'HNF upper triangle, serialised', v: `${size.hnfBits} bits`, tone: size.ratio > 1 ? 'good' : undefined },
-    { k: 'size ratio B : HNF', v: `${fx(size.ratio, 2)}x`, tone: size.ratio > 1 ? 'good' : 'bad' },
+    { k: 'public basis B, modeled bit count', v: `${size.basisBits} bits` },
+    { k: 'HNF upper triangle, modeled bit count', v: `${size.hnfBits} bits`, tone: size.ratio > 1 ? 'good' : undefined },
+    { k: 'modeled ratio B : HNF', v: `${fx(size.ratio, 2)}x`, tone: size.ratio > 1 ? 'good' : 'bad' },
     { k: 'bits per entry of B', v: fx(size.basisBitsPerEntry, 1) },
     { k: 'HNF computed in', v: `${fx(fromR.ms, 2)} ms` },
     { k: 'BigInt same-lattice proof in', v: `${fx(proof.ms, 2)} ms` },
@@ -159,8 +159,10 @@ export function renderHnfPanel(key: GghKey): void {
     `Micciancio's headline is asymptotic -- key size from O(n^3 log n) to O(n^2 log n), "a factor n". ` +
     `That n^3 assumes each entry of the public basis needs O(n log n) bits. This lab mixes U gently ` +
     `(6 row operations per row, entries capped at 512), so B costs about ${fx(size.basisBitsPerEntry, 1)} ` +
-    `bits per entry. The measured ratio is ${fx(size.ratio, 2)}x. The paper’s factor n is asymptotic. Changing the original ` +
-    `basis can change its encoded size. The HNF size stays fixed for this lattice.`;
+    `bits per entry in this model. The count uses one bit for zero and magnitude bits plus one sign bit for other entries. ` +
+    `It includes every entry of B and only the upper triangle of HNF. Entry boundaries and matrix dimensions are excluded. ` +
+    `The modeled ratio is ${fx(size.ratio, 2)}x. The paper’s factor n is asymptotic. Changing the original ` +
+    `basis can change its bit count. The HNF bit count stays fixed for this lattice.`;
   frag.appendChild(sizeNote);
 
   const proofDetails = details('The BigInt same-lattice proof, step by step');

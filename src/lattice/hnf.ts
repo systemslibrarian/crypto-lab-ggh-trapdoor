@@ -925,7 +925,7 @@ export const HNF_BENEFITS: readonly HnfBenefit[] = [
       'dimension of the lattice".',
     source: 'Micciancio, CaLC 2001, abstract and section 1',
     checkedBy:
-      'The table measures the current key. Separate ciphertext fixtures measure compression under ' +
+      'The table counts bits in the current key under the classroom model. Separate ciphertext fixtures use the same accounting under ' +
       'the lab’s parameters. The factor n compares the paper’s asymptotic encodings.',
   },
   {

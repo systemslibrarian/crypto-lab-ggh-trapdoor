@@ -749,15 +749,20 @@ test('HNF: canonicity is demonstrated, not asserted', async ({ page }) => {
 
   // The size claim must be the MEASURED one, not Micciancio's asymptotic factor
   // of n, because this lab mixes U gently and does not reproduce that factor.
-  const ratio = Number((await kv(page, '#hnf-body', 'size ratio B : HNF')).replace(/x$/, ''));
+  const count = async (label: string) => Number((await kv(page, '#hnf-body', label)).replace(/ bits$/, ''));
+  const basisBits = await count('public basis B, modeled bit count');
+  const hnfBits = await count('HNF upper triangle, modeled bit count');
+  const ratio = Number((await kv(page, '#hnf-body', 'modeled ratio B : HNF')).replace(/x$/, ''));
+  expect(ratio).toBeCloseTo(basisBits / hnfBits, 2);
   expect(ratio).toBeGreaterThan(1);
   const text = await body.innerText();
   expect(text).toMatch(/asymptotic/i);
   expect(text).toContain('The paper’s factor n is asymptotic.');
+  expect(text).toContain('Entry boundaries and matrix dimensions are excluded.');
   const scope = body.locator('details').filter({ hasText: 'What the Hermite normal form actually buys' });
   await scope.locator('summary').click();
   await expect(scope).toContainText('The public HNF still describes the lattice');
-  await expect(scope).toContainText('The table measures the current key. Separate ciphertext fixtures');
+  await expect(scope).toContainText('The table counts bits in the current key under the classroom model.');
   await expect(scope).toContainText('under the paper’s definitions and transformations');
   const axe = await new AxeBuilder({ page }).include('#hnf-body')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
