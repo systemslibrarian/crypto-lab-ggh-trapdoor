@@ -784,8 +784,9 @@ test('HNF: canonicity is demonstrated, not asserted', async ({ page }) => {
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(axe.violations.map(({ id }) => id)).toEqual([]);
 
-  // Determinants past 2^53 must never be shown truncated into a double.
-  expect(Number(await kv(page, '#hnf-body', 'bits in |det R|'))).toBeGreaterThan(53);
+  // Exact rational elimination for dimension 16 and default seed 20260908
+  // gives |det R| = 437171858584714238489972767, an 89-bit magnitude.
+  expect(await kv(page, '#hnf-body', 'bits in |det R|')).toBe('89');
 
   expect(errors).toEqual([]);
 });

@@ -18,7 +18,6 @@
 
 import type { GghKey } from '../lattice/types';
 import {
-  bitsOfInt,
   compareKeySize,
   estimateHnfMs,
   hnf,
@@ -134,7 +133,7 @@ export function renderHnfPanel(key: GghKey): void {
       tone: proof.ok ? 'good' : 'bad',
     },
     { k: 'product of pivots equals |det R|', v: proof.checks.determinantsMatch ? 'exact' : 'FAILS', tone: proof.checks.determinantsMatch ? 'good' : 'bad' },
-    { k: 'bits in |det R|', v: String(bitsOfInt(fromR.d)) },
+    { k: 'bits in |det R|', v: String(fromR.d.toString(2).length) },
     { k: 'pivots greater than 1', v: `${size.nontrivialPivots} of ${key.n}` },
     { k: 'public basis B, modeled bit count', v: `${size.basisBits} bits` },
     { k: 'HNF upper triangle, modeled bit count', v: `${size.hnfBits} bits`, tone: size.ratio > 1 ? 'good' : undefined },
