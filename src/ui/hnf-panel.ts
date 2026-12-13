@@ -143,11 +143,18 @@ export function renderHnfPanel(key: GghKey): void {
     { k: 'HNF computed in', v: `${fx(fromR.ms, 2)} ms` },
     { k: 'BigInt same-lattice proof in', v: `${fx(proof.ms, 2)} ms` },
     {
-      k: 'budget estimate for this dimension',
-      v: `${fx(estimate.totalMs, 1)} ms${estimate.measured ? ' (measured)' : ' (interpolated)'}`,
-      tone: estimate.mainThreadSafe ? 'good' : 'bad',
+      k: 'Offline reference estimate',
+      v: `${fx(estimate.totalMs, 1)} ms${estimate.measured ? ' (recorded reference)' : ' (scaled from dimension 60)'}`,
     },
   ]);
+
+  const timingNote = document.createElement('p');
+  timingNote.className = 'panel-hint';
+  timingNote.textContent =
+    'The two operation timings above measure this browser run. The offline estimate uses ' +
+    'a benchmark on an Apple M5 with Node v26.5.0. At other dimensions it scales the dimension-60 ' +
+    'reference by the cube of the dimension ratio. Timing varies by device and workload.';
+  frag.appendChild(timingNote);
 
   // The honest size result. Micciancio's factor-n is asymptotic and assumes a
   // fully mixed public basis; this lab mixes gently, so the measured saving is

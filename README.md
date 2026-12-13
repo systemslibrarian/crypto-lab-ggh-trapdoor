@@ -118,6 +118,9 @@ signatures. Both choices are stated on the page.
    The HNF hides the original basis choice
    and still describes the lattice. It does not by itself establish a security property.
    The HNF panel uses exact BigInt arithmetic: `|det R|` reaches ~10^113 at n = 60.
+   It reports timings from the current browser run and separately shows an offline
+   Apple M5 / Node v26.5.0 reference. At unmeasured dimensions the reference scales
+   the dimension-60 total by `(n/60)^3`. Device and workload affect timing.
 5. **Break 1 — Nguyen 1999**, as a six-step stepper: the mod-6 solve (exact, over GF(2) and
    GF(3) then CRT — never eliminating mod 6, which has zero divisors), the exact division, the
    embedding plus LLL, the read-off, the recovery, and verification **by re-encryption** rather

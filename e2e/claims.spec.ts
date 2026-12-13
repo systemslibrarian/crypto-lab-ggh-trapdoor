@@ -730,6 +730,22 @@ test('baseline: the raw public basis is described as a rate, not a law', async (
 
 // ─────────────────────── the HNF public key (audit finding 5) ────────────────
 
+test('HNF: browser timings and the reference model are separate', async ({ page }) => {
+  await open(page);
+  await page.locator('#btn-hnf').press('Enter');
+  const reference = () => kv(page, '#hnf-body', 'Offline reference estimate');
+  expect(await reference()).toBe('1.1 ms (recorded reference)');
+  expect(await kv(page, '#hnf-body', 'HNF computed in')).toMatch(/ ms$/);
+  expect(await page.locator('#hnf-body').innerText()).toContain('Apple M5 with Node v26.5.0');
+
+  await page.locator('#dim-slider').press('ArrowLeft');
+  await expect(page.locator('#dim-out')).toHaveText('15');
+  await expect(page.locator('#hnf-body [data-verdict]')).toHaveCount(0);
+  await page.locator('#btn-hnf').press('Enter');
+  // With one quarter the reference dimension, the cubic estimate is 68 / 64 ms.
+  expect(await reference()).toBe('1.1 ms (scaled from dimension 60)');
+});
+
 test('HNF: canonicity is demonstrated, not asserted', async ({ page }) => {
   // The brief and README described HNF as a browser exhibit while the app never
   // imported the module. It is a real exhibit now, and the headline property --

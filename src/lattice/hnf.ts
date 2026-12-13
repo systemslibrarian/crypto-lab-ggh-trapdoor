@@ -984,7 +984,7 @@ export interface HnfCostEstimate {
   readonly totalMs: number;
   /** True if the estimate fits the main-thread budget. */
   readonly mainThreadSafe: boolean;
-  /** True when n matches a row of MEASURED_HNF_MS exactly rather than being interpolated. */
+  /** True when n matches a recorded reference row rather than being scaled from dimension 60. */
   readonly measured: boolean;
 }
 
