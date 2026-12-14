@@ -64,6 +64,10 @@ export default defineConfig({
     {
       name: 'a11y',
       testMatch: /a11y\.spec\.ts/,
+      // Each case drives the expensive signature-recovery worker. Running all
+      // three viewports at once starves every worker before its measured counter
+      // advances; keep the unchanged assertions and execute them sequentially.
+      fullyParallel: false,
       use: { ...devices['Desktop Chrome'], colorScheme: 'dark' },
     },
     {

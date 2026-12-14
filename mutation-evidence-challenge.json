@@ -1,5 +1,5 @@
 {
-  "recordedAt": "2026-12-14T14:57:28.578Z",
+  "recordedAt": "2026-12-14T15:02:25.040Z",
   "source": "src/challenge/message-recovery.ts",
   "expectedMutationCount": 15,
   "baselinePassed": true,
