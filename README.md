@@ -179,10 +179,12 @@ signing experiment with round-off and Gaussian sampling.
   a good basis of the lattice, which is already fatal for a signature scheme. Proving it is
   `R` up to sign and order is a separate check, it needs the secret, and the page reports the
   two outcomes separately.
-- **The public basis is singular mod 6.** Break 1 needs `B` invertible mod 2 *and* mod 3, and
-  only **12–17%** of random keys are. Keygen resamples until the determinant is coprime to 6
-  (mean 5.8–6.5 draws) and the page reports how many keys it drew. Without that filter the
-  attack fails on ~85% of keys.
+- **The classroom key filter.** Keygen resamples until the determinant is coprime to 6,
+  so the public basis meets the congruence step's requirement of invertibility modulo
+  both 2 and 3. In the recorded classroom runs at dimensions 8, 16, 32 and 60, about
+  **13–18%** of candidate draws passed the filter. The mean ranged from 5.6 to 7.7 draws,
+  including the accepted draw. The page reports the count for the current seed. These
+  measurements describe this generator and sample.
 - **Decryption fails even for the legitimate owner** if `k` is too small for `σ`. That is
   invariant I2, and the page displays both the per-ciphertext value and the upper bound for errors with every coordinate in
   [−3, 3]. A bound at or above 0.5 cannot establish success for all such errors.
@@ -341,7 +343,7 @@ Everything below was measured through this implementation, not estimated.
 | I1 largest intermediate value at n=60 | 8.4e4 against 2^53 — margin 1.1e11 (36.6 spare bits). Maximum over N=120 keys, seeds 60000–60119; `evidence/baseline.json` → `i1.measurement` records the procedure |
 | I2 worst case, private basis, n=8→60 | 0.118–0.128 (guarantee, margin ≥3.9×) |
 | I2 actual, public basis | median 1.3–5.2 — 2.7–10× over the ½ threshold; worst observed 12.7 |
-| Keys invertible mod 6 | 12.0–17.0% |
+| Candidate draws passing the mod-6 classroom filter | 13.0–17.9%, by sampled dimension |
 | Break 1, whole attack at n=60 | 4.6 ms median (LLL 2.9 ms) |
 | Break 1 shortest reduced row, honest | exactly √(n+1); tampered 3–4× larger, zero overlap in 1120 trials |
 | Break 2 at n=8 / n=16 | recovers at 8,000 / 32,000 training signatures (16,000 / 64,000 observed); 20/20 forgeries accepted |

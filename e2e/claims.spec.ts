@@ -1067,7 +1067,9 @@ test('Act 1: the candidate count includes the accepted draw', async ({ page }) =
   for (const [value, expected] of [['7', '1'], ['1', '6']]) {
     await seed.fill(value);
     await seed.press('Tab');
-    await expect(page.locator('#keygen-note')).toContainText(`Candidate ${expected} was the first`);
+    const note = page.locator('#keygen-note');
+    await expect(note).toContainText(`Candidate ${expected} was the first`);
+    await expect(note).toContainText('About 13–18% of candidates passed it across four sampled dimensions.');
     expect(await kv(page, DEFECT_TABLE, 'candidate draws including the accepted draw')).toBe(expected);
   }
 });

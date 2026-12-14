@@ -127,7 +127,7 @@ function keygen(): void {
   byId('keygen-note').textContent =
     `Seed ${seed}, dimension ${n}, k = ${key.k}, noise half-width l = ${key.l}. ` +
     `Candidate ${key.keygenAttempts} was the first with ` +
-    `a determinant coprime to 6 (only 12-17% do, and Break 1 needs it).`;
+    `a determinant coprime to 6. That is the classroom filter. About 13–18% of candidates passed it across four sampled dimensions.`;
 
   initBreak2(sigKey, seed);
 }
