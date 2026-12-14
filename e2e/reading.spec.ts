@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 const EXPECTED = [
@@ -22,4 +23,20 @@ test('Further reading is initially visible outside main with pinned sources and 
     const href = await link.getAttribute('href');
     await expect(link).toHaveText(`doi:${href!.replace('https://doi.org/', '')}`);
   }
+});
+
+
+test('Act 5 explains the ML-KEM coefficient support and the GGH residue boundary', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('.');
+  const comparison = page.locator('#act-5');
+  await expect(comparison).toContainText('Both 0 and 1 are possible outputs');
+  await expect(comparison).toContainText('no fixed residue shared by all possible outputs modulo any integer greater than 1');
+  await expect(comparison).toContainText('A single finite sample cannot establish that property');
+  await expect(comparison.getByRole('link', { name: 'FIPS 203 Algorithm 8' })).toHaveAttribute(
+    'href', 'https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf#page=32',
+  );
+  const axe = await new AxeBuilder({ page }).include('#act-5')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(axe.violations).toEqual([]);
 });

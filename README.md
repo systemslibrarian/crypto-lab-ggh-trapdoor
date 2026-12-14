@@ -49,8 +49,8 @@ both exploit the shape of GGH's own randomness, and they attack **two different 
 
 - **Nguyen 1999 broke GGH encryption.** Every entry of the error `e` is `±σ`, so all of them
   are congruent to `σ` mod `2σ`. Then `c + s ≡ m·B (mod 2σ)` for `s = (σ,…,σ)`, which leaks
-  `m mod 2σ` by linear algebra and shrinks the residual error from `σ√n` to `√(n/4)`. Ordinary
-  lattice reduction finishes the job. Nguyen's 1999 experiments solved four of the five
+  `m mod 2σ` by linear algebra and shrinks the residual error from `σ√n` to `√(n/4)`. Lattice
+  reduction then solved four of the five
   published challenges. Dimension 400 remained unsolved in that paper, although the attack
   recovered the plaintext modulo 6 and therefore partial plaintext information.
 - **Nguyen–Regev 2006 broke the GGH signature design.** Their practical NTRUSign result
@@ -63,8 +63,8 @@ both exploit the shape of GGH's own randomness, and they attack **two different 
 Falcon samples instead of rounding for exactly this reason — its specification says that
 setting the sampler width to zero "opens the door to learning attacks" of the Nguyen–Regev
 kind. ML-KEM's centered-binomial errors come from a different lineage, but they are why
-Nguyen's mod-2σ observation has no analogue there: no modulus makes every coefficient
-congruent to the same residue. Act 5 draws both contrasts.
+the fixed-residue argument does not carry over. The coefficient sampler can output both 0
+and 1, so the distribution has no fixed residue modulo any integer greater than 1. Act 5 draws both contrasts.
 
 **Security model.** This teaching demo uses dimensions 8–60 so the experiments fit in a
 browser tab. The published GGH challenges used dimensions 200–400. In
@@ -227,9 +227,10 @@ GGH itself is dead, and its two breaks are why several live standards look the w
 **Falcon** (FIPS 206, in development)[^fips206] signs by sampling a spherical discrete Gaussian over the shifted
 lattice rather than rounding, using the Ducas–Prest fast-Fourier sampler in the GPV framework;
 its specification §2.4 warns that inadequate sampling width loses the assurance against revealing the secret basis. The two-dimensional classroom projection cannot establish the underlying distribution or rule out basis leakage. **ML-KEM** (FIPS 203)
-draws every secret and error coefficient from a centered binomial distribution with parameters
-η₁, η₂, so no single modulus makes every coefficient congruent to the same thing and Nguyen's
-mod-2σ observation has no analogue. In the published **NTRUSign-251 without perturbation**
+uses centered binomial sampling for its secret and error polynomials, with parameters η₁ and η₂.
+The coefficient sampler can produce both 0 and 1, so its distribution has no fixed residue
+modulo any integer greater than 1. This is the condition the GGH argument needs. See
+[FIPS 203 Algorithm 8](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf#page=32). In the published **NTRUSign-251 without perturbation**
 experiments, as few as 400 signatures were sufficient in the tested setting
 ([Nguyen and Regev, §5.1.2](https://doi.org/10.1007/s00145-008-9031-0)). **Micciancio's HNF
 public key** is the standard fix for GGH-style key size and is implemented here.

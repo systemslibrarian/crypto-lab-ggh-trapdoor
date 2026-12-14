@@ -34,6 +34,16 @@ describe('primary-source claim boundaries', () => {
     expect(copy).toContain('sufficiently wide');
   });
 
+  it('scopes the centered-binomial residue claim to the distribution', () => {
+    for (const path of ['README.md', 'src/ui/act5.ts']) {
+      const copy = read(path);
+      expect(copy).toContain('FIPS 203 Algorithm 8');
+      expect(copy).toContain('greater than 1');
+      expect(copy).toContain('no fixed residue');
+    }
+    expect(read('src/ui/act5.ts')).toContain('A single finite sample cannot establish that property');
+  });
+
   it('distinguishes the default error length from the transformed coordinates', () => {
     const panel = read('src/ui/baseline-panel.ts');
     expect(panel).toContain('same Euclidean length');

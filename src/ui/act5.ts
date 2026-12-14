@@ -82,9 +82,10 @@ const CARDS: Card[] = [
         '&eta; bits. The parameters are <code>&eta;<sub>1</sub></code> and ' +
         '<code>&eta;<sub>2</sub></code>: ML-KEM-512 uses 3 and 2, ML-KEM-768 and ML-KEM-1024 ' +
         'use 2 and 2.',
-      'Nothing there has constant magnitude. The mod-2&sigma; observation that ended GGH ' +
-        'encryption has no analogue, because there is no single modulus in which every error ' +
-        'coefficient is congruent to the same thing.',
+      'Both 0 and 1 are possible outputs of the coefficient sampler in ' +
+        '<a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf#page=32">FIPS 203 Algorithm 8</a>. ' +
+        'The distribution therefore has no fixed residue shared by all possible outputs modulo any integer greater than 1. ' +
+        'The GGH argument relies on such a fixed residue. A single finite sample cannot establish that property.',
     ],
   },
   {
