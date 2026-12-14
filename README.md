@@ -60,13 +60,14 @@ kind. ML-KEM's centered-binomial errors come from a different lineage, but they 
 Nguyen's mod-2σ observation has no analogue there: no modulus makes every coefficient
 congruent to the same residue. Act 5 draws both contrasts.
 
-**Security model, stated plainly.** Not production cryptography. This is a teaching demo at
-dimensions 8–60, where the attacks finish in a browser tab; GGH was proposed at 200–400. GGH
-is broken at *every* dimension — that is the subject of the lab, not a caveat about the code.
-The private key exists only in the page's memory for the session and is never persisted or
-transmitted. The demo does **not** prove anything about the security of modern lattice
-cryptography: ML-KEM and Falcon are not vulnerable to either attack here, and the page says
-why.
+**Security model.** This teaching demo uses dimensions 8–60 so the experiments fit in a
+browser tab. The published GGH challenges used dimensions 200–400. In
+[Nguyen’s 1999 experiments](https://doi.org/10.1007/3-540-48405-1_18), four of the five
+challenges were solved. The dimension-400 challenge leaked plaintext residues modulo 6
+and remained unsolved in that study. The private key exists only in the page’s memory
+for the session and is never persisted or transmitted. Act 5 explains how ML-KEM’s error distribution and Falcon’s randomized
+sampling differ from the respective GGH mechanisms. The browser experiments are
+classroom illustrations of those differences.
 
 **One deliberate parameter change, and why.** GGH's own recipe is `R = k·I + E` with `E`
 uniform in `{−l..l}` and `k = l·⌈√n⌉` (its §5.2 instantiation is `4⌈√n⌉·I + rand(±4)` — a
