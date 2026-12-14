@@ -1,0 +1,103 @@
+{
+  "recordedAt": "2026-12-14T14:57:28.578Z",
+  "source": "src/challenge/message-recovery.ts",
+  "expectedMutationCount": 15,
+  "baselinePassed": true,
+  "baselineArtifactSha256": "867dbca30e65159bc733f9cc1ba21f7b6e5b14948ee7d1f1115c49add8a0712b",
+  "sourceSha256": "5695790277a79ba02551b837e0f86213abce0b04522dc6983c92f06c789e6578",
+  "mutations": [
+    {
+      "name": "dimension enlarged",
+      "owner": "pins the dimension, modulus, call limits and binary result schema",
+      "mutantArtifactSha256": "327a9ab36ed1c7961e984a6d536a64e49f4ba2311a9a79883f4e301062407c25",
+      "killed": true
+    },
+    {
+      "name": "public-call budget enlarged",
+      "owner": "pins the dimension, modulus, call limits and binary result schema",
+      "mutantArtifactSha256": "6c361410eb3eea23851d57bf071c672c4c18dfe6ac20417a9bde372f4a2244ff",
+      "killed": true
+    },
+    {
+      "name": "hidden-query budget enlarged",
+      "owner": "pins the dimension, modulus, call limits and binary result schema",
+      "mutantArtifactSha256": "5c226dd92bd20554bb473a1436eabc473e0a7375777b971183dbd889898c33b1",
+      "killed": true
+    },
+    {
+      "name": "congruence modulus changed",
+      "owner": "pins the dimension, modulus, call limits and binary result schema",
+      "mutantArtifactSha256": "52b6416cbda776192f9a5735c4c1de4c34f6744568f81e417803d23455fb0595",
+      "killed": true
+    },
+    {
+      "name": "signed-byte boundary shifted",
+      "owner": "pins the dimension, modulus, call limits and binary result schema",
+      "mutantArtifactSha256": "9d05ef136fc889056af5691667e40aafdbe7afbefbb47ee126df9a010da38181",
+      "killed": true
+    },
+    {
+      "name": "real public basis replaced by private basis",
+      "owner": "uses the existing key generator, encryptor and public verifier without exposing the trapdoor",
+      "mutantArtifactSha256": "9bd074f9c80af923ba5eb668cebc3d900d996a779376448e0a8fcedcf2328794",
+      "killed": true
+    },
+    {
+      "name": "real encryptor bypassed with a zero ciphertext",
+      "owner": "uses the existing key generator, encryptor and public verifier without exposing the trapdoor",
+      "mutantArtifactSha256": "7bf199f2b6e053a8bebf19a2e47edc2e7be2c947c992d631ce0a6fb89ef26166",
+      "killed": true
+    },
+    {
+      "name": "alphabet accepts coordinate two",
+      "owner": "checks every acceptance condition fail closed",
+      "mutantArtifactSha256": "3d933af0e16dea378b3b6e056992ca04bac5261083bc7ccd10ec8f346093a6ef",
+      "killed": true
+    },
+    {
+      "name": "exact-message predicate forced true",
+      "owner": "checks every acceptance condition fail closed",
+      "mutantArtifactSha256": "a8a4f89a2fb2281d8dc174609bb603a5941a6cac1dcaedd6fd6dcf675374ca09",
+      "killed": true
+    },
+    {
+      "name": "public verifier forced true",
+      "owner": "checks every acceptance condition fail closed",
+      "mutantArtifactSha256": "94204cb25e85907243ed75fd8a30171e7b1932e12be3d2d0830ec9646eb24908",
+      "killed": true
+    },
+    {
+      "name": "exact-message condition removed from win",
+      "owner": "checks every acceptance condition fail closed",
+      "mutantArtifactSha256": "b8a352bd997af661cde20c7ef05d1454e60894b19ce6903f6b45d18cfeaccfda",
+      "killed": true
+    },
+    {
+      "name": "public-verification condition removed from win",
+      "owner": "checks every acceptance condition fail closed",
+      "mutantArtifactSha256": "c09159c87ebb540203b675e1b2318ba5c0f2ca632ab4f37ddd0c05cd8a7ffeb5",
+      "killed": true
+    },
+    {
+      "name": "nonempty info argument accepted",
+      "owner": "enforces the public-call budget and strict argument and return schemas",
+      "mutantArtifactSha256": "59b9d53ac4f1fe615d17ff6ad8f91184ea61bc56b04f1b006163f35fa7ba6355",
+      "killed": true
+    },
+    {
+      "name": "short result accepted",
+      "owner": "enforces the public-call budget and strict argument and return schemas",
+      "mutantArtifactSha256": "56aa497e713ea995f520989fae4e73b393b09a731d54fd9b45115bbfa8962b15",
+      "killed": true
+    },
+    {
+      "name": "info charged as a hidden query",
+      "owner": "accepts the public congruence recovery and rejects a fixed control",
+      "mutantArtifactSha256": "666b4a23a429fc0dd709097b5a1ef5d5231147313d9bc13faff8f0a6e54601f8",
+      "killed": true
+    }
+  ],
+  "restored": true,
+  "restoredArtifactSha256": "867dbca30e65159bc733f9cc1ba21f7b6e5b14948ee7d1f1115c49add8a0712b",
+  "allKilled": true
+}

@@ -164,9 +164,9 @@
 </script>
 
     <div id="app" tabindex="-1">
-      <div class="cl-hero">
+      <div class="cl-hero" role="region" aria-labelledby="ggh-title">
         <div class="cl-hero-main">
-          <h1 class="cl-hero-title">GGH Trapdoor</h1>
+          <h1 class="cl-hero-title" id="ggh-title">GGH Trapdoor</h1>
           <p class="cl-hero-sub">Goldreich&ndash;Goldwasser&ndash;Halevi &middot; CRYPTO 1997 &middot; lattice trapdoor</p>
           <p class="cl-hero-desc">
             Build one lattice with two bases. Predict when round-off will recover a message
@@ -174,7 +174,7 @@
             explores the historical attacks on GGH encryption and signatures.
           </p>
         </div>
-        <aside class="cl-hero-why" aria-label="Why it matters">
+        <div class="cl-hero-why" role="note" aria-label="Why it matters">
           <span class="cl-hero-why-label">WHY IT MATTERS</span>
           <p class="cl-hero-why-text">
             GGH was a serious proposal, and two papers exposed different weaknesses. Nguyen
@@ -185,8 +185,12 @@
             draws its errors from a centered binomial, which leaves Nguyen&rsquo;s
             mod-2&sigma; observation with nothing to grip.
           </p>
-        </aside>
+        </div>
       </div>
+
+      <aside class="challenge-callout" aria-label="Challenge entry">
+        <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
+      </aside>
 
       <section class="intro" aria-labelledby="intro-h">
         <h2 id="intro-h">What is a lattice trapdoor?</h2>
@@ -492,7 +496,11 @@
               sections 1, 3 and 4 and Appendix A.</p>
           </details>
         </section>
+
+        <section id="challenge" class="act challenge-shell" aria-label="Challenge"></section>
       </main>
+
+      <section id="lecture-reading" class="reading-shell reading-section" aria-labelledby="lecture-reading-title"></section>
 
       <footer class="scripture-footer">
         <p class="footer-links">

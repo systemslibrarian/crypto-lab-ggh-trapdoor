@@ -13,6 +13,8 @@ playwright-report/
 .DS_Store
 Thumbs.db
 *.log
+__pycache__/
+*.pyc
 
 # Local, gitignored working copy of the catalog master template (audits/kickoff.md)
 CRYPTO-LAB-TEMPLATE*.md

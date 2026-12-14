@@ -17,6 +17,12 @@ round-off decryption (Babai, Combinatorica 1986), exact linear algebra over GF(2
 a real LLL reduction, a real fourth-moment gradient descent, and a real Hermite Normal Form
 public key (Micciancio, CaLC 2001). Nothing is simulated and no result is hardcoded.
 
+The final **Challenge** lets students write `recover(oracle) -> bytes` in Python and run it
+against fresh eight-dimensional keys and ciphertexts. Its public transcript contains only the
+bad basis, ciphertext and declared parameters. A correct submission exploits Nguyen's
+constant residue modulo six to recover the fresh binary message, then passes the same public
+re-encryption check used by the lab. The downloadable `python/` kit mirrors that experiment.
+
 **The idea it teaches.** A lattice trapdoor is a *good basis*. Encryption puts the message on
 a lattice point and adds a small error. Babai round-off recovers the original point if every
 error coordinate in the chosen basis has magnitude strictly below one half. A well-conditioned
@@ -141,6 +147,11 @@ signatures. Both choices are stated on the page.
    Ducas–Prest) and its spherical Gaussian output; ML-KEM's centered binomial with η₁/η₂; and
    a note that "GGH" names three different constructions, two of which are multilinear maps —
    Shai Halevi is an author of all three.
+8. **Challenge — recover the binary message in Python.** Receives a fresh public basis and
+   ciphertext from the existing GGH implementation, solves the public row congruence modulo
+   two and three, combines the residues modulo six, and returns eight signed bytes. The checker
+   requires binary coordinates, exact plaintext recovery and a legal public re-encryption
+   residual. A blind binary vector succeeds with probability `2^-8`.
 
 ## When to Use It
 
@@ -169,6 +180,8 @@ The one-changed-coordinate mode guarantees an entry outside ±3. A uniform draw 
 `{−3, …, 3}` can still contain only ±3, and the visible error row tells you whether
 GGH’s original congruence condition holds for this ciphertext. Act 4 uses a separate
 signing experiment with round-off and Gaussian sampling.
+Use the callout directly below the hero to open the Python Challenge. The Python runtime and
+self-hosted assets are loaded only after the first Run.
 
 ## What Can Go Wrong
 
@@ -243,6 +256,27 @@ prepared randomness for a bounded number of operations, obtained through
 trusted setup or interactive offline precomputation. This browser's
 single-party GGH exercises do not implement those protocols.
 
+## Primary Sources
+
+The live **Further reading** section renders these same reviewed sources from
+`src/reading.ts`, grouped by the exhibit they support.
+
+- **Act 3 and Challenge — encryption recovery:** Phong Nguyen, “Cryptanalysis of the
+  Goldreich-Goldwasser-Halevi Cryptosystem from Crypto ’97,” *Lecture Notes in Computer
+  Science*, 1999, pp. 288–304. [doi:10.1007/3-540-48405-1_18](https://doi.org/10.1007/3-540-48405-1_18)
+- **Act 4 — signature leakage:** Phong Q. Nguyen and Oded Regev, “Learning a
+  Parallelepiped: Cryptanalysis of GGH and NTRU Signatures,” *Lecture Notes in Computer
+  Science*, 2006, pp. 271–288. [doi:10.1007/11761679_17](https://doi.org/10.1007/11761679_17)
+- **Act 4 — NTRUSign boundary:** Phong Q. Nguyen, “A Note on the Security of NTRUSign,”
+  IACR ePrint 2006/387, 2006. [Official ePrint; no DOI](https://eprint.iacr.org/2006/387)
+- **Advanced DRS reading:** Léo Ducas and Yang Yu, “Learning Strikes Again: The Case of
+  the DRS Signature Scheme,” *Journal of Cryptology* 34(1), 2021, Article 1.
+  [doi:10.1007/s00145-020-09366-9](https://doi.org/10.1007/s00145-020-09366-9)
+- **Advanced shared-trapdoor reading:** Rikke Bendlin, Sara Krehbiel and Chris Peikert,
+  “How to Share a Lattice Trapdoor: Threshold Protocols for Signatures and (H)IBE,”
+  *Lecture Notes in Computer Science*, 2013, pp. 218–236.
+  [doi:10.1007/978-3-642-38980-1_14](https://doi.org/10.1007/978-3-642-38980-1_14)
+
 ## How to Run Locally
 
 ```sh
@@ -259,10 +293,13 @@ Or individually:
 ```sh
 npm run build        # tsc --noEmit && vite build
 npm test             # Vitest unit + KAT suite
+npm run test:python  # native Python kit and shared fixture
+npm run test:challenge # Python runtime, lifecycle, reading, and one axe configuration
 npm run test:a11y    # axe-core WCAG 2.1 A/AA gate against the production build
 npm run test:claims  # the claims suite: does the page tell the truth?
 npm run evidence     # regenerate evidence/baseline.json from the real modules
 npm run mutate       # prove the trust-boundary tests bite; non-zero if one survives
+npm run test:challenge-mutations # Tier-A Challenge condition mutations
 ```
 
 ## Related Demos
@@ -279,7 +316,7 @@ npm run mutate       # prove the trust-boundary tests bite; non-zero if one surv
 ## Build & Verify
 
 Run `npm run check` for the production build, Vitest unit tests, Playwright claims tests,
-and Playwright accessibility scans.
+native Python kit, shared Challenge/reading browser tests, and Playwright accessibility scans.
 
 Every number quoted in this README is regenerated by `npm run evidence`, which recomputes it
 from the real modules with fixed seeds and writes `evidence/baseline.json` along with the

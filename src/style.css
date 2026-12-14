@@ -734,6 +734,79 @@ details > *:last-child {
   gap: 1rem;
 }
 
+/* ---------- shared Challenge and Further reading ---------- */
+.challenge-callout {
+  margin: -0.55rem 0 1.35rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--control-border));
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+}
+.challenge-callout a {
+  display: block;
+  font-weight: 700;
+}
+
+.challenge-shell {
+  padding: 1rem;
+}
+
+#challenge.student-workspace {
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent-text);
+  --student-accent-ink: var(--accent-ink);
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--surface-2);
+  --student-surface: var(--surface);
+  --student-border: var(--border);
+  --student-border-strong: var(--control-border);
+  --student-text: var(--text);
+  --student-text-dim: var(--text-dim);
+  --student-text-muted: var(--text-muted);
+  --student-ok: var(--ok);
+  --student-ok-bg: var(--ok-bg);
+  --student-ok-ink: var(--ok-ink);
+  --student-warning: var(--warn);
+  --student-warning-bg: var(--warn-bg);
+  --student-alarm: var(--bad);
+  --student-alarm-bg: var(--bad-bg);
+  --student-alarm-ink: var(--bad-ink);
+  --student-mono: var(--mono);
+}
+
+.reading-section {
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.reading-section h2 {
+  margin-top: 0;
+}
+.reading-list {
+  display: grid;
+  gap: 1rem;
+  padding-left: 1.35rem;
+}
+.reading-refs {
+  display: block;
+  color: var(--accent-text);
+  font-weight: 700;
+}
+.reading-why {
+  margin: 0.35rem 0 0;
+  color: var(--text-dim);
+}
+#act-4 a,
+#act-5 a,
+.student-workspace a,
+.reading-section a {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+}
+
 /* ---------- footer ---------- */
 .scripture-footer {
   margin-top: 2.5rem;

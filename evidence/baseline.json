@@ -1,9 +1,9 @@
 {
   "schema": "crypto-lab-ggh-trapdoor/evidence@1",
   "provenance": {
-    "timestamp": "2026-11-16T00:26:07.859Z",
-    "commit": "1ba2116692d369d57f55a93413b3a72850e6b5d2",
-    "commitShort": "1ba2116",
+    "timestamp": "2026-12-14T14:57:41.491Z",
+    "commit": "f0d3df415ff9b6041227234bf183d4ebe9a0481a",
+    "commitShort": "f0d3df4",
     "branch": "main",
     "treeClean": false,
     "node": "v26.9.0",
@@ -64,7 +64,7 @@
     ],
     "generator": "scripts/evidence.mjs",
     "note": "Every value here is recomputed from src/ with the seeds above. Wall-clock fields (msP50/msP95/ms) and bundle sizes are the only machine-dependent ones.",
-    "generationMs": 166580.402,
+    "generationMs": 12841.751,
     "warnings": []
   },
   "summary": {
@@ -113,7 +113,7 @@
         "two53": 9007199254740991,
         "headroom": 131495799216.63393,
         "spareBits": 36.936226,
-        "msP50": 0.074
+        "msP50": 0.037
       },
       {
         "n": 16,
@@ -126,7 +126,7 @@
         "two53": 9007199254740991,
         "headroom": 194523135252.69937,
         "spareBits": 37.501151,
-        "msP50": 0.41
+        "msP50": 0.155
       },
       {
         "n": 32,
@@ -139,7 +139,7 @@
         "two53": 9007199254740991,
         "headroom": 133973899759.64943,
         "spareBits": 36.963161,
-        "msP50": 3.669
+        "msP50": 0.89
       },
       {
         "n": 60,
@@ -152,7 +152,7 @@
         "two53": 9007199254740991,
         "headroom": 106606690196.95811,
         "spareBits": 36.633507,
-        "msP50": 27.947
+        "msP50": 5.053
       }
     ]
   },
@@ -317,7 +317,7 @@
           "guaranteed": true,
           "log10OrthogonalityDefect": 0.038971,
           "shortestRowNorm": 36.386811,
-          "lllMs": 21.759,
+          "lllMs": 0.311,
           "lllSwaps": 54,
           "lllIters": 109,
           "lllGuardMax": 255,
@@ -359,7 +359,7 @@
           "guaranteed": true,
           "log10OrthogonalityDefect": 0.127066,
           "shortestRowNorm": 44.788391,
-          "lllMs": 9.202,
+          "lllMs": 0.665,
           "lllSwaps": 371,
           "lllIters": 746,
           "lllGuardMax": 1000,
@@ -401,7 +401,7 @@
           "guaranteed": true,
           "log10OrthogonalityDefect": 0.358924,
           "shortestRowNorm": 59.841457,
-          "lllMs": 15.425,
+          "lllMs": 1.883,
           "lllSwaps": 1720,
           "lllIters": 3458,
           "lllGuardMax": 1721,
@@ -443,7 +443,7 @@
           "guaranteed": true,
           "log10OrthogonalityDefect": 0.832324,
           "shortestRowNorm": 76.197113,
-          "lllMs": 287.289,
+          "lllMs": 7.954,
           "lllSwaps": 5438,
           "lllIters": 10923,
           "lllGuardMax": 4341,
@@ -475,8 +475,8 @@
           "trials": 20,
           "verified": 20,
           "successRate": 1,
-          "msP50": 0.215,
-          "msP95": 1.554,
+          "msP50": 0.073,
+          "msP95": 0.204,
           "normRatioMin": 1,
           "normRatioMax": 1
         },
@@ -495,8 +495,8 @@
           "trials": 20,
           "verified": 20,
           "successRate": 1,
-          "msP50": 0.343,
-          "msP95": 2.342,
+          "msP50": 0.183,
+          "msP95": 0.207,
           "normRatioMin": 1,
           "normRatioMax": 1
         },
@@ -515,8 +515,8 @@
           "trials": 20,
           "verified": 20,
           "successRate": 1,
-          "msP50": 4.631,
-          "msP95": 57.681,
+          "msP50": 1.286,
+          "msP95": 2.817,
           "normRatioMin": 1,
           "normRatioMax": 1
         },
@@ -535,8 +535,8 @@
           "trials": 20,
           "verified": 20,
           "successRate": 1,
-          "msP50": 51.737,
-          "msP95": 202.235,
+          "msP50": 7.858,
+          "msP95": 11.185,
           "normRatioMin": 1,
           "normRatioMax": 1
         },
@@ -566,8 +566,8 @@
       "forgeryOk": 4,
       "forgerySuccessRate": 1,
       "groundTruthRecovered": 4,
-      "msP50": 1305.206,
-      "msP95": 8998.339,
+      "msP50": 116.853,
+      "msP95": 381.453,
       "sumA4HeldOutMin": 0.998845,
       "sumA4HeldOutMax": 1.018596,
       "integralityGapMin": 0.161659,
@@ -575,7 +575,7 @@
       "runs": [
         {
           "keySeed": 20260908,
-          "ms": 1305.205915999999,
+          "ms": 116.85341699999981,
           "forgeryOk": true,
           "groundTruthRecovered": true,
           "reason": "the real verifier accepted 20/20 fresh forgeries signed with a candidate basis built from 8000 training signatures (8000 training + 8000 held out = 16000 oracle signatures observed); that is forgery capability, which is a separate question from whether the candidate is the secret basis",
@@ -595,7 +595,7 @@
         },
         {
           "keySeed": 555001,
-          "ms": 1013.6957079999993,
+          "ms": 110.79141600000003,
           "forgeryOk": true,
           "groundTruthRecovered": true,
           "reason": "the real verifier accepted 20/20 fresh forgeries signed with a candidate basis built from 8000 training signatures (8000 training + 8000 held out = 16000 oracle signatures observed); that is forgery capability, which is a separate question from whether the candidate is the secret basis",
@@ -615,7 +615,7 @@
         },
         {
           "keySeed": 555002,
-          "ms": 8998.338792000002,
+          "ms": 381.4527500000004,
           "forgeryOk": true,
           "groundTruthRecovered": true,
           "reason": "the real verifier accepted 20/20 fresh forgeries signed with a candidate basis built from 32000 training signatures (32000 training + 32000 held out = 64000 oracle signatures observed); that is forgery capability, which is a separate question from whether the candidate is the secret basis",
@@ -635,7 +635,7 @@
         },
         {
           "keySeed": 555003,
-          "ms": 5572.682000000001,
+          "ms": 239.42495800000006,
           "forgeryOk": true,
           "groundTruthRecovered": true,
           "reason": "the real verifier accepted 20/20 fresh forgeries signed with a candidate basis built from 16000 training signatures (16000 training + 16000 held out = 32000 oracle signatures observed); that is forgery capability, which is a separate question from whether the candidate is the secret basis",
@@ -660,8 +660,8 @@
       "forgeryOk": 0,
       "forgerySuccessRate": 0,
       "groundTruthRecovered": 0,
-      "msP50": 50479.227,
-      "msP95": 59125.082,
+      "msP50": 3490.251,
+      "msP95": 4706.392,
       "sumA4HeldOutMin": -0.002798,
       "sumA4HeldOutMax": 0.066936,
       "integralityGapMin": 0.423626,
@@ -669,7 +669,7 @@
       "runs": [
         {
           "keySeed": 9090,
-          "ms": 50479.227208,
+          "ms": 4706.391833000001,
           "forgeryOk": false,
           "groundTruthRecovered": false,
           "reason": "no forgery was accepted within the cap of 32000 signatures per rung (32000 training + 32000 held out = 64000 oracle signatures observed); last rung forged 0/20",
@@ -697,7 +697,7 @@
         },
         {
           "keySeed": 9091,
-          "ms": 59125.0815,
+          "ms": 3490.251042,
           "forgeryOk": false,
           "groundTruthRecovered": false,
           "reason": "no forgery was accepted within the cap of 32000 signatures per rung (32000 training + 32000 held out = 64000 oracle signatures observed); last rung forged 0/20",
@@ -755,8 +755,8 @@
     "byDimension": [
       {
         "n": 8,
-        "ms": 0.349,
-        "proofMs": 1.76,
+        "ms": 0.12,
+        "proofMs": 0.288,
         "proofOk": true,
         "detBits": 44,
         "detDecimalDigits": 13,
@@ -773,8 +773,8 @@
       },
       {
         "n": 16,
-        "ms": 2.582,
-        "proofMs": 2.329,
+        "ms": 0.573,
+        "proofMs": 0.782,
         "proofOk": true,
         "detBits": 91,
         "detDecimalDigits": 27,
@@ -791,8 +791,8 @@
       },
       {
         "n": 32,
-        "ms": 14.672,
-        "proofMs": 21.141,
+        "ms": 4.505,
+        "proofMs": 7.172,
         "proofOk": true,
         "detBits": 192,
         "detDecimalDigits": 58,
@@ -809,8 +809,8 @@
       },
       {
         "n": 60,
-        "ms": 126.605,
-        "proofMs": 226.744,
+        "ms": 35.875,
+        "proofMs": 35.894,
         "proofOk": true,
         "detBits": 378,
         "detDecimalDigits": 114,
@@ -829,32 +829,92 @@
   },
   "bundle": {
     "present": true,
-    "totalBytes": 128286,
-    "totalGzipBytes": 43752,
+    "totalBytes": 14506950,
+    "totalGzipBytes": 6643402,
     "files": [
       {
-        "file": "dist/assets/break2.worker-BXZ_3HER.js",
-        "bytes": 18198,
-        "gzipBytes": 6526,
-        "sha256": "e603398d6291a8fb"
+        "file": "dist/assets/break2.worker-Dfjjw_cl.js",
+        "bytes": 18244,
+        "gzipBytes": 6566,
+        "sha256": "9a3edc08fa2b716f"
       },
       {
-        "file": "dist/assets/index-BGm1YJ9M.css",
-        "bytes": 11999,
-        "gzipBytes": 3173,
-        "sha256": "555db151713ec102"
+        "file": "dist/assets/break2.worker-Dfjjw_cl.js.map",
+        "bytes": 199501,
+        "gzipBytes": 64017,
+        "sha256": "c6da1ffd0a0e6f93"
       },
       {
-        "file": "dist/assets/index-BRH9GGgA.js",
-        "bytes": 73230,
-        "gzipBytes": 25799,
-        "sha256": "435667ad1cec4dbb"
+        "file": "dist/assets/index-BDLKMSIf.js",
+        "bytes": 155620,
+        "gzipBytes": 53302,
+        "sha256": "7b23ecc3ee3e02c3"
+      },
+      {
+        "file": "dist/assets/index-BDLKMSIf.js.map",
+        "bytes": 583291,
+        "gzipBytes": 179206,
+        "sha256": "415fb5523d76ecdc"
+      },
+      {
+        "file": "dist/assets/index-ByJfk7v3.css",
+        "bytes": 34458,
+        "gzipBytes": 6610,
+        "sha256": "d9e79ff42780fb8f"
+      },
+      {
+        "file": "dist/assets/runtime-1-rbk36S.js",
+        "bytes": 26338,
+        "gzipBytes": 9371,
+        "sha256": "272f41e158dcc189"
+      },
+      {
+        "file": "dist/assets/runtime-1-rbk36S.js.map",
+        "bytes": 34573,
+        "gzipBytes": 11142,
+        "sha256": "506dce3a91969514"
+      },
+      {
+        "file": "dist/ggh-trapdoor-python-kit.zip",
+        "bytes": 15320,
+        "gzipBytes": 4862,
+        "sha256": "52c5c249be64aabd"
       },
       {
         "file": "dist/index.html",
-        "bytes": 24859,
-        "gzipBytes": 8254,
-        "sha256": "58c8d1a623b7a9be"
+        "bytes": 28072,
+        "gzipBytes": 9245,
+        "sha256": "e4272925814337c7"
+      },
+      {
+        "file": "dist/pyodide/pyodide-lock.json",
+        "bytes": 111,
+        "gzipBytes": 114,
+        "sha256": "8cbda7522cdf03a2"
+      },
+      {
+        "file": "dist/pyodide/pyodide.asm.mjs",
+        "bytes": 1250259,
+        "gzipBytes": 259953,
+        "sha256": "22514b8be6980e28"
+      },
+      {
+        "file": "dist/pyodide/pyodide.asm.wasm",
+        "bytes": 9597892,
+        "gzipBytes": 3528872,
+        "sha256": "e14d49ceca9b4a0e"
+      },
+      {
+        "file": "dist/pyodide/pyodide.mjs",
+        "bytes": 17721,
+        "gzipBytes": 7055,
+        "sha256": "f126304e074782d6"
+      },
+      {
+        "file": "dist/pyodide/python_stdlib.zip",
+        "bytes": 2545550,
+        "gzipBytes": 2503087,
+        "sha256": "2bd3394a145bfbbe"
       }
     ],
     "note": "Sizes are from the dist/ present at generation time; they change with every build."

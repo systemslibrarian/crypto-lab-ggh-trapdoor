@@ -24,6 +24,8 @@ import { cancelBreak2, initBreak2, runBreak2InWorker } from './ui/act4';
 import { renderAct5 } from './ui/act5';
 import { clearHnfPanel, renderHnfPanel } from './ui/hnf-panel';
 import { clearBaselinePanel, renderBaselinePanel } from './ui/baseline-panel';
+import { mountGghChallenge } from './student-challenge';
+import { readingSectionMarkup } from './reading';
 
 /** Which error distribution the encryptor draws from. */
 type ErrorMode = 'pm3' | 'one-bad' | 'uniform';
@@ -209,6 +211,20 @@ function wire(): void {
 }
 
 function boot(): void {
+  const challenge = document.getElementById('challenge');
+  const reading = document.getElementById('lecture-reading');
+  if (!challenge) throw new Error('Challenge mount point is missing.');
+  if (!reading) throw new Error('Further reading mount point is missing.');
+  mountGghChallenge(challenge);
+  reading.innerHTML = readingSectionMarkup();
+
+  const normalizeChallengeHash = (): void => {
+    if (location.hash === '#student-adversary' || location.hash === '#attack-challenge') {
+      history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+    }
+  };
+  normalizeChallengeHash();
+  window.addEventListener('hashchange', normalizeChallengeHash);
   wire();
   renderAct5();
   keygen();

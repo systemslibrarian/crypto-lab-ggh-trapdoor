@@ -618,7 +618,7 @@ test('retirement: a new key clears every stale verdict', async ({ page }) => {
   // And the page must say a new key exists, so retirement is visible and not
   // merely an empty box the reader cannot account for.
   expect(await page.locator(KEYGEN_NOTE).innerText()).not.toBe('');
-  expect(beforeNote).toContain('candidate key');
+  expect(beforeNote).toMatch(/Candidate \d+ was the first/);
 });
 
 test('retirement: changing the error mode clears the verdicts it invalidates', async ({ page }) => {
