@@ -41,8 +41,9 @@ ACTS
     unimodular U (and, as a toggle, Micciancio's HNF(R)). Show both
     generate identical lattice points; show orthogonality defect of
     each. Headline visual: the 2-D projection of both bases.
- 2. Encrypt / decrypt. c = m·B + e, e in {±sigma}^n with sigma = 3 (GGH's
-    original choice). Decrypt with R via round-off round(c·R^-1)·R; show
+ 2. Encrypt / decrypt. c = m·B + e, e in {±sigma}^n. The lab fixes sigma = 3
+    to match the published Internet challenges ([Nguyen 1999, §6](https://doi.org/10.1007/3-540-48405-1_18)).
+    Decrypt with R via round-off round(c·R^-1)·R; show
     the same round-off with B failing. This IS the trapdoor.
  3. Break 1 — Nguyen 1999. Because every entry of e is ±sigma,
     e = sigma·(1,...,1) (mod 2sigma). So c - sigma·(1,...,1) = m·B (mod 2sigma); solve
