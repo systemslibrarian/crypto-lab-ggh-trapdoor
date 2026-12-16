@@ -194,14 +194,15 @@ test('C2: the decryption verdict is exactly what the printed bound predicts', as
   // over the allowed error box must bound the error actually drawn.
   const worstR = Number(await kv(page, SELECTORS.i2, 'upper bound for |eᵢ| ≤ 3, R'));
   expect(worstR).toBeGreaterThanOrEqual(withR);
-  expect(worstR, 'the shipped parameters must guarantee decryption within the error box').toBeLessThan(0.5);
+  expect(worstR, 'the displayed private basis must guarantee decryption within the error box').toBeLessThan(0.5);
   expect(await kv(page, SELECTORS.i2, 'decryption guaranteed with R?')).toBe('yes, within the stated error bound');
+  await expect(page.locator('#i2-scope')).toContainText('Each new basis has its own bound.');
 
-  const scan = await new AxeBuilder({ page }).include('#i2-bound').include('#verdict-decrypt')
+  const scan = await new AxeBuilder({ page }).include('#i2-scope').include('#i2-bound').include('#verdict-decrypt')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(scan.violations).toEqual([]);
 
-  const hint = page.locator('#act-2 .control-inline .control-hint');
+  const hint = page.locator('#error-mode-note');
   await expect(hint).toContainText('clears the ciphertext and results');
   await page.selectOption('#sigma-select', 'uniform');
   await expect(page.locator(SELECTORS.i2)).toBeEmpty();

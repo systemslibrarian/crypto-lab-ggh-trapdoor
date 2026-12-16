@@ -317,7 +317,7 @@
                attacks a signature scheme with a different key and never reads it. -->
           <div class="control control-inline">
             <label for="sigma-select">Error vector <code>e</code></label>
-            <select id="sigma-select" aria-describedby="error-parameter-note">
+            <select id="sigma-select" aria-describedby="error-parameter-note error-mode-note">
               <option value="pm3" selected>Every entry &plusmn;3 (published challenges)</option>
               <option value="one-bad">All &plusmn;3 except one coordinate</option>
               <option value="uniform">Uniform in {&minus;3 &hellip; 3}</option>
@@ -327,7 +327,7 @@
               This lab keeps the <a href="https://doi.org/10.1007/3-540-48405-1_18">Internet challenge value</a>
               of 3 and uses a larger diagonal shift to give its small private bases more rounding margin.
             </p>
-            <p class="control-hint">
+            <p class="control-hint" id="error-mode-note">
               Changing the error model clears the ciphertext and results in Acts 2 and 3. Select
               Encrypt a message to start again. A uniform draw can still contain only ±3. Read the
               generated error row to see whether the entries are all congruent to 3. Act 4 keeps
@@ -357,6 +357,7 @@
           <div class="panel-grid">
             <div class="panel">
               <h3>The decryption bound</h3>
+              <p class="panel-hint" id="i2-scope">An upper bound below 0.5 guarantees recovery for every allowed error with that basis. Each new basis has its own bound.</p>
               <div id="i2-bound" role="status" aria-live="polite"></div>
             </div>
             <div class="panel">

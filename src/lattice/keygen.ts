@@ -34,15 +34,15 @@
  * The additive 4*l term is what flattens the margin across the range -- a pure
  * multiple of l*sqrt(n) cannot, because the required multiple runs from 2.46x at
  * n=8 down to 1.74x at n=60. With this rule the worst-case I2 bound is 0.119 to
- * 0.126 across n = 8, 12, 16, 24, 32, 60 -- a margin of 4.0x to 4.2x under the
- * 0.5 threshold -- so decryption provably cannot fail for ANY error in {+-3}^n.
+ * 0.126 for the sampled bases at n = 8, 12, 16, 24, 32, 60. A bound below
+ * 0.5 guarantees decryption for every allowed error on that specific basis.
+ * A different candidate can have a larger bound, since the acceptance test
+ * checks that its determinant is coprime to 6, not its rounding margin.
  * Measured: 0 failures in 4,000 ciphertexts at each of those six dimensions
  * (24,000 in all), against 43% success at n=8 under the paper's rule.
  *
- * This trades notional security for a decryption guarantee, which is the right
- * trade for a teaching lab and the wrong one for a scheme. GGH is broken anyway
- * -- that is the lab's whole point -- and the larger k makes the private basis
- * MORE orthogonal, which strengthens the R-vs-B contrast the lab exists to show.
+ * The larger shift typically improves the private basis's rounding margin
+ * in the teaching examples and makes the comparison with B easier to see.
  */
 
 import type { GghKey, Mat, Rng } from './types';

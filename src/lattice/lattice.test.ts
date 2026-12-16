@@ -266,7 +266,7 @@ describe('invariant I2 - the decryption bound (claim C2)', () => {
     expect(checked).toBe(180);
   });
 
-  it('is guaranteed for the private basis at every shipped dimension', () => {
+  it('guarantees round-off for each sampled private basis', () => {
     for (const n of [8, 16, 24, 32, 40, 50, 60]) {
       const key = gghKeygen(n, { rng: makeRng(n) });
       const worst = worstCaseBound(inverse(key.R), SIGMA);
@@ -275,6 +275,22 @@ describe('invariant I2 - the decryption bound (claim C2)', () => {
       expect(worst).toBeLessThan(0.13);
       expect(0.5 / worst).toBeGreaterThan(3.8);
     }
+  });
+
+  it('does not infer a rounding guarantee from the shift and determinant filter alone', () => {
+    const n = 16;
+    const shift = gghK(n);
+    expect(shift).toBe(48);
+    // R = (shift + 1) I − 3 J has determinant 49^15 and preserves the all-ones direction.
+    const basis = Array.from({ length: n }, (_, i) =>
+      Float64Array.from({ length: n }, (_, j) => (i === j ? shift + 1 : 0) - 3));
+    expect(invertibleMod6(basis)).toBe(true);
+
+    const error = new Float64Array(n).fill(SIGMA);
+    const bound = decryptBound(error, inverse(basis));
+    expect(bound.actual).toBeCloseTo(3);
+    expect(bound.guaranteed).toBe(false);
+    expect(bound.predictsSuccess).toBe(false);
   });
 
   it('is violated by the public basis, so round-off with B almost always fails', () => {

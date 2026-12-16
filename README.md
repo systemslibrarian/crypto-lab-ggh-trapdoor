@@ -81,10 +81,15 @@ ceiling, not a rounding; `paperK` implements it literally). In the lab's toy tri
 `σ = 3`, using that shift rule caused legitimate decryption to fail **56–57% of the time at
 n=8** and 2.7–3.3% at n=32 because the transformed error exceeded the rounding threshold.
 The paper derives σ from the basis. The published Internet challenges fixed σ = 3. Since `2σ = 6` is the modulus Break 1 runs in, σ is held at 3 and `k` is raised to
-`ceil(2·l·√n) + 4l`, which gives a worst-case I2 bound of **0.118–0.128, flat from n=8 to
-n=60** — a guarantee rather than luck. Act 4 keys separately with GGH's *own* `k`, because it
-attacks a signature scheme where I2 does not apply and the larger `k` costs ~16× more
-signatures. Both choices are stated on the page.
+`ceil(2·l·√n) + 4l`. In the sampled private bases at dimensions 8–60, the computed
+worst-case I2 bounds were around **0.12**, below the half-coordinate threshold. This
+guarantees recovery for every allowed error **for each basis whose bound is below 0.5**.
+The shift alone does not guarantee that bound for every generated basis. For example,
+at n=16 the shift is 48 and the allowed basis `R = 49I − 3J`, with `J` the all-ones
+matrix, has determinant `49^15`, coprime to 6. Its inverse leaves the all-ones direction
+unchanged, so an error with every coordinate equal to 3 has transformed coordinates equal
+to 3. Act 4 uses GGH's *own* `k` for its separate signature experiment, where I2 does not
+apply. Both choices are stated on the page.
 
 ## Exhibits
 
@@ -389,7 +394,7 @@ Everything below was measured through this implementation, not estimated.
 | Quantity | Measured |
 |---|---|
 | I1 largest intermediate value at n=60 | 8.4e4 against 2^53 — margin 1.1e11 (36.6 spare bits). Maximum over N=120 keys, seeds 60000–60119; `evidence/baseline.json` → `i1.measurement` records the procedure |
-| I2 worst case, private basis, n=8→60 | 0.118–0.128 (guarantee, margin ≥3.9×) |
+| I2 worst case for each sampled private basis, n=8→60 | Around 0.12, below the 0.5 guarantee threshold for those bases |
 | I2 actual, public basis | median 1.3–5.2 — 2.7–10× over the ½ threshold; worst observed 12.7 |
 | Candidate draws passing the mod-6 classroom filter | 13.0–17.9%, by sampled dimension |
 | Break 1, whole attack at n=60 | 4.6 ms median (LLL 2.9 ms) |
