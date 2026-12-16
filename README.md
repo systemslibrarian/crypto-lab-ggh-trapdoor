@@ -35,9 +35,9 @@ basis alone recovers a basis as good as the private one — measured on **12/12 
 each of n = 8, 16, 32 and 60**, decrypting **60/60** ciphertexts through the real decryptor, in
 under 7 ms. There is a dedicated exhibit for it between Acts 2 and 3.
 
-That is not a defect in the lab; it is the reason GGH was proposed at **n = 200–400**. The
-raw-basis comparison in Act 2 is a true statement about *basis quality* — the same round-off
-works with a short basis and fails with a long one — and it is not a statement about security.
+The original paper’s §5.2 round-off evaluation used dimensions 80–160. The later published
+Internet challenges used dimensions 200–400. The raw-basis comparison in Act 2 illustrates
+*basis quality*: the same rounding method can give different results with different bases.
 The two historical attacks are worth studying because they explain how GGH fell at the sizes
 where ordinary reduction was *not* enough: Nguyen needed BKZ-20 and pruned BKZ-60 for the real
 challenges. His 1999 experiments solved dimensions 200, 250, 300 and 350; dimension 400 remained
@@ -77,11 +77,10 @@ classroom illustrations of those differences.
 
 **One deliberate parameter change, and why.** GGH's own recipe is `R = k·I + E` with `E`
 uniform in `{−l..l}` and `k = l·⌈√n⌉` (its §5.2 instantiation is `4⌈√n⌉·I + rand(±4)` — a
-ceiling, not a rounding; `paperK` implements it literally). Measured at these dimensions, that
-rule *does not decrypt*: with `σ = 3` the legitimate key owner fails to recover the message
-**56–57% of the time at n=8** and 2.7–3.3% at n=32, because invariant I2 is violated. That is not a bug in GGH — the paper *derives* σ from the basis and it only lands
-near 3 at the paper's own dimensions of 200–400, while the published challenges fixed σ = 3
-exactly. Since `2σ = 6` is the modulus Break 1 runs in, σ is held at 3 and `k` is raised to
+ceiling, not a rounding; `paperK` implements it literally). In the lab's toy trials with
+`σ = 3`, using that shift rule caused legitimate decryption to fail **56–57% of the time at
+n=8** and 2.7–3.3% at n=32 because the transformed error exceeded the rounding threshold.
+The paper derives σ from the basis. The published Internet challenges fixed σ = 3. Since `2σ = 6` is the modulus Break 1 runs in, σ is held at 3 and `k` is raised to
 `ceil(2·l·√n) + 4l`, which gives a worst-case I2 bound of **0.118–0.128, flat from n=8 to
 n=60** — a guarantee rather than luck. Act 4 keys separately with GGH's *own* `k`, because it
 attacks a signature scheme where I2 does not apply and the larger `k` costs ~16× more

@@ -29,10 +29,9 @@
  *
  * SO AT THESE DIMENSIONS THE PUBLIC KEY HIDES NOTHING FROM ORDINARY LATTICE
  * REDUCTION. That is not a defect to bury, it is the missing half of the lesson.
- * LLL's approximation factor is exponential in n, which is exactly why GGH was
- * proposed at n = 200-400 (CRYPTO '97, section 5) and why Nguyen's congruence
- * attack and the parallelepiped attack were worth inventing at all: at challenge
- * dimensions plain reduction does not do this. At the dimensions a browser can
+ * The original paper's section 5.2 reports a round-off evaluation at dimensions
+ * 80-160. The published Internet challenges used dimensions 200-400. These
+ * classroom measurements say what happened in the sampled small dimensions. At the dimensions a browser can
  * teach at, the gap has not opened yet, and a lab that shows the two historical
  * breaks without showing this one lets a newcomer leave believing the toy key
  * was secure against everything else. It was not.

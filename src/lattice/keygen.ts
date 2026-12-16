@@ -21,9 +21,8 @@
  * -- 18.5-21.4% at n=12 against 32.5-39.3% at n=16 -- because the ceiling steps:
  * n=12 and n=16 both get k=16, and only the larger dimension has to survive it.
  * That is not a bug in GGH -- sigma in the paper is DERIVED from the basis
- * (sigma_i = (gamma_i * sqrt(8 ln(2n/eps)))^-1, section 5.2) and only happens to
- * come out near 3 at the paper's dimensions of 200-400. The published challenges
- * used sigma = 3 exactly. At n = 8..60, sigma = 3 with k ~ sqrt(n)*l is simply
+ * (sigma_i = (gamma_i * sqrt(8 ln(2n/eps)))^-1, section 5.2). The published
+ * Internet challenges used sigma = 3 exactly. At n = 8..60, sigma = 3 with k ~ sqrt(n)*l is simply
  * too much error for the basis.
  *
  * sigma = 3 is load-bearing here: 2*sigma = 6 is what makes Nguyen's mod-2-sigma

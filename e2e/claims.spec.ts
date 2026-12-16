@@ -1129,6 +1129,12 @@ test('Act 2 identifies when encrypting again reproduces the classroom fixture', 
   await page.goto('./');
   const encrypt = page.getByRole('button', { name: 'Encrypt a message' });
   const values = page.locator('#ciphertext-strip .strip-cell');
+  const errorMode = page.getByRole('combobox', { name: 'Error vector e' });
+  await expect(errorMode.locator('option:checked')).toHaveText('Every entry ±3 (published challenges)');
+  await expect(errorMode).toHaveAccessibleDescription(/from the private basis.*challenge value of 3/);
+  const history = page.locator('#act-5-body');
+  await expect(history).toContainText(/round-off evaluation at dimensions 80–160/);
+  await expect(history).toContainText(/Internet challenges studied by.*used 200–400/);
   await expect(encrypt).toHaveAccessibleDescription(/same seed, dimension, and error mode.*same message, error, and ciphertext/);
   await encrypt.press('Enter');
   await expect(values.first()).toBeVisible();

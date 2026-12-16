@@ -148,9 +148,9 @@ POST-BUILD AMENDMENT (external audit, 2026-09-08)
  An audit scored the first release 7.8/10 and found one thing the brief did not
  anticipate: at dimensions 8-60 ordinary LLL on the PUBLIC basis alone already
  recovers a basis as good as the private one (12/12 seeded keys per dimension,
- 60/60 ciphertexts decrypted). That is not a defect -- it is why GGH was proposed
- at 200-400 -- but the lab was implying a security property it does not have at
- these sizes. A public-LLL baseline exhibit was added between Acts 2 and 3, and
+ 60/60 ciphertexts decrypted). The published Internet challenges used dimensions
+ 200-400. The early lesson had implied a security property it does not have at
+ these classroom sizes. A public-LLL baseline exhibit was added between Acts 2 and 3, and
  every headline claim is now scoped to raw-basis Babai. The HNF act, listed above
  as a toggle, was also shipped for real: it had been implemented and tested but
  never wired into the page while the README described it as an exhibit.

@@ -227,8 +227,8 @@
           <li><a href="#act-3">Break it &mdash; then take the weakness away</a></li>
         </ol>
         <p class="core-path-note">
-          Then the <a href="#act-2b">baseline</a>: at these dimensions ordinary reduction already
-          breaks the public key, which is why GGH was proposed at 200&ndash;400.
+          The <a href="#act-2b">baseline</a> shows what ordinary basis reduction recovered in
+          the sampled classroom examples. The published GGH Internet challenges used dimensions 200&ndash;400.
         </p>
       </nav>
 
@@ -317,11 +317,16 @@
                attacks a signature scheme with a different key and never reads it. -->
           <div class="control control-inline">
             <label for="sigma-select">Error vector <code>e</code></label>
-            <select id="sigma-select">
-              <option value="pm3" selected>Every entry &plusmn;3 (GGH's choice)</option>
+            <select id="sigma-select" aria-describedby="error-parameter-note">
+              <option value="pm3" selected>Every entry &plusmn;3 (published challenges)</option>
               <option value="one-bad">All &plusmn;3 except one coordinate</option>
               <option value="uniform">Uniform in {&minus;3 &hellip; 3}</option>
             </select>
+            <p class="control-hint" id="error-parameter-note">
+              The original scheme selects the error magnitude <code>&sigma;</code> from the private basis.
+              This lab keeps the <a href="https://doi.org/10.1007/3-540-48405-1_18">Internet challenge value</a>
+              of 3 and uses a larger diagonal shift to give its small private bases more rounding margin.
+            </p>
             <p class="control-hint">
               Changing the error model clears the ciphertext and results in Acts 2 and 3. Select
               Encrypt a message to start again. A uniform draw can still contain only ±3. Read the

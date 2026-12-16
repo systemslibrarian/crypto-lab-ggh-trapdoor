@@ -102,14 +102,14 @@ const CARDS: Card[] = [
 ];
 
 const SCOPE: string[] = [
-  'This lab runs at dimensions 8&ndash;60 so everything finishes in a browser tab. GGH was ' +
-    'proposed at 200&ndash;400, and the published challenges were at exactly those sizes.',
-  'It uses a larger diagonal shift <code>k</code> than the 1997 paper does. With the ' +
-    "paper's own rule <code>k = 4&middot;&lceil;&radic;n&rceil;</code> and <code>&sigma; = 3</code>, " +
-    'the legitimate owner fails to decrypt 56&ndash;57% of the time at n=8, because &sigma; in the ' +
-    'paper is derived from the basis and only lands near 3 at the paper&rsquo;s own dimensions of ' +
-    '200&ndash;400. <code>&sigma; = 3</code> is kept because <code>2&sigma; = 6</code> is what ' +
-    'Break 1 runs in.',
+  'This lab runs at dimensions 8&ndash;60. The <a href="https://www.wisdom.weizmann.ac.il/~oded/PSX/pkcs.pdf">' +
+    'original paper&rsquo;s &sect;5.2</a> reports a round-off evaluation at dimensions 80&ndash;160. ' +
+    'The Internet challenges studied by <a href="https://doi.org/10.1007/3-540-48405-1_18">Nguyen (&sect;6)</a> used 200&ndash;400.',
+  'The original paper derived the error magnitude <code>&sigma;</code> from each private basis. ' +
+    'The Internet challenges set it to 3. This lab combines that challenge value with a larger diagonal shift ' +
+    '<code>k</code> to give its smaller private bases more rounding margin. In the lab&rsquo;s n=8 trials, ' +
+    'combining the paper&rsquo;s shift rule with a fixed <code>&sigma; = 3</code> caused 56&ndash;57% of ' +
+    'the legitimate decryption attempts to fail.',
   'LLL here is real and runs in the browser. BKZ is not implemented; Nguyen needed BKZ-20 and ' +
     'pruned BKZ-60 for the large challenges.',
   'The published experiments on <strong>NTRUSign-251 without perturbation</strong> found that ' +
