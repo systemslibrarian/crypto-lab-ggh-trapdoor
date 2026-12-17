@@ -800,6 +800,7 @@ details > *:last-child {
 }
 #act-4 a,
 #act-5 a,
+.control-hint a,
 .student-workspace a,
 .reading-section a {
   display: inline-flex;
