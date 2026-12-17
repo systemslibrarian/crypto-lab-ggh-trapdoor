@@ -16,6 +16,10 @@ describe('primary-source claim boundaries', () => {
     expect(copy).toContain('dimension 400 remained unsolved');
     expect(copy).toContain('plaintext modulo 6');
     expect(copy).toContain('partial plaintext information');
+    for (const path of ['README.md', 'src/ui/act5.ts']) {
+      expect(read(path)).toContain('Lee and Hahn (2010)');
+      expect(read(path)).toContain('https://doi.org/10.1007/s11786-009-0018-5');
+    }
   });
 
   it('qualifies uniform signature samples by the message-distribution assumption', () => {

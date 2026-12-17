@@ -30,6 +30,11 @@ test('Act 5 explains the ML-KEM coefficient support and the GGH residue boundary
   await page.setViewportSize({ width: 390, height: 850 });
   await page.goto('.');
   const comparison = page.locator('#act-5');
+  await expect(comparison.getByRole('link', { name: 'Lee and Hahn (2010)' })).toHaveAttribute(
+    'href', 'https://doi.org/10.1007/s11786-009-0018-5',
+  );
+  await expect(comparison).toContainText('a complete solution to the dimension-400 challenge in a separate follow-up paper');
+  await expect(comparison).toContainText('k = 4·⌈√n⌉');
   await expect(comparison).toContainText('Both 0 and 1 are possible outputs');
   await expect(comparison).toContainText('no fixed residue shared by all possible outputs modulo any integer greater than 1');
   await expect(comparison).toContainText('A single finite sample cannot establish that property');

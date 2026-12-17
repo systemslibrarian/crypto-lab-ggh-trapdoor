@@ -42,6 +42,8 @@ const CARDS: Card[] = [
         'then finished four of the five published challenges. In Nguyen&rsquo;s 1999 experiments, ' +
         'dimension 400 remained unsolved even though the attack recovered the plaintext modulo 6 ' +
         'and therefore partial plaintext information.',
+      '<a href="https://doi.org/10.1007/s11786-009-0018-5">Lee and Hahn (2010)</a> reported ' +
+        'a complete solution to the dimension-400 challenge in a separate follow-up paper.',
       'Nguyen&ndash;Regev 2006 broke the GGH <em>signature</em> design. Their practical NTRUSign result concerns configurations without perturbation. ' +
         'Each deterministic Babai signature leaks a point in the secret parallelepiped. The ' +
         'paper models those points as uniform under an idealized message distribution; with ' +
@@ -112,6 +114,8 @@ const SCOPE: string[] = [
     'the legitimate decryption attempts to fail.',
   'LLL here is real and runs in the browser. BKZ is not implemented; Nguyen needed BKZ-20 and ' +
     'pruned BKZ-60 for the large challenges.',
+  'Act 4 uses the paper&rsquo;s signing-key shift <code>k = 4&middot;&lceil;&radic;n&rceil;</code>. ' +
+    'Act 2 uses the larger encryption-key shift described above.',
   'The published experiments on <strong>NTRUSign-251 without perturbation</strong> found that ' +
     'as few as 400 signatures were sufficient in the tested setting. See ' +
     '<a href="https://doi.org/10.1007/s00145-008-9031-0">Nguyen and Regev, §5.1.2</a>. ' +

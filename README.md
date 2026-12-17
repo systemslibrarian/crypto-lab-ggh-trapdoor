@@ -53,6 +53,7 @@ both exploit the shape of GGH's own randomness, and they attack **two different 
   reduction then solved four of the five
   published challenges. Dimension 400 remained unsolved in that paper, although the attack
   recovered the plaintext modulo 6 and therefore partial plaintext information.
+- **Lee and Hahn (2010)** [reported a complete solution to the dimension-400 challenge](https://doi.org/10.1007/s11786-009-0018-5) in a separate follow-up paper.
 - **Nguyen–Regev 2006 broke the GGH signature design.** Their practical NTRUSign result
   concerns configurations without perturbation. Every deterministic Babai signature leaks a
   point in the parallelepiped spanned by the secret basis.
