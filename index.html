@@ -433,7 +433,9 @@
             <h3>The signature cloud</h3>
             <p class="panel-hint" id="cloud-hint">
               Each dot is one signature&rsquo;s offset <code>s &minus; h</code>, projected to two
-              dimensions. Round-off offsets lie inside the fundamental parallelepiped. With sufficiently wide, random hashed messages, the points fill it approximately uniformly.
+              dimensions. With sufficiently wide, random hashed messages, round-off offsets are
+              approximately uniform in the full-dimensional parallelepiped. The projected dots
+              can be denser in some areas than in others.
             </p>
             <canvas id="break2-canvas" class="plot" aria-describedby="cloud-hint break2-legend cloud-scope"
               role="img" aria-label="Projection of signature offsets. Run the attack to fill it."></canvas>

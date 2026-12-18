@@ -1022,7 +1022,8 @@ test('sampling fallback and advanced readings state their assumptions', async ({
     const staticPage = await fallback.newPage();
     await staticPage.goto(baseURL!);
     await expect(staticPage.locator('#cloud-hint')).toContainText('sufficiently wide, random hashed messages');
-    await expect(staticPage.locator('#cloud-hint')).toContainText('approximately uniformly');
+    await expect(staticPage.locator('#cloud-hint')).toContainText('approximately uniform in the full-dimensional parallelepiped');
+    await expect(staticPage.locator('#cloud-hint')).toContainText('The projected dots can be denser in some areas than in others.');
     const history = staticPage.locator('#drs-history');
     await expect(history).not.toHaveAttribute('open', '');
     await history.locator('summary').press('Enter');
@@ -1035,6 +1036,10 @@ test('sampling fallback and advanced readings state their assumptions', async ({
   }
   await page.setViewportSize({ width: 390, height: 850 });
   await page.goto('.');
+  await expect(page.locator('#cloud-hint')).toContainText('approximately uniform in the full-dimensional parallelepiped');
+  await expect(page.locator('#cloud-hint')).toContainText('The projected dots can be denser in some areas than in others.');
+  await expect(page.locator('#cloud-hint')).toContainText('fourth moments of the full-dimensional samples');
+  await expect(page.locator('#break2-canvas')).toHaveAccessibleName(/two-dimensional projection/);
   const note = page.locator('#threshold-trapdoor');
   await note.locator('summary').press('Enter');
   await expect(note).toHaveAttribute('open', '');
@@ -1042,7 +1047,7 @@ test('sampling fallback and advanced readings state their assumptions', async ({
   await expect(note).toContainText('verifiable secret sharing');
   await expect(note.getByRole('link')).toHaveAttribute('href', /threshtrap.pdf$/);
   await page.locator('#drs-history summary').press('Enter');
-  const scan = await new AxeBuilder({ page }).include('#threshold-trapdoor').include('#drs-history')
+  const scan = await new AxeBuilder({ page }).include('#break2-canvas').include('#threshold-trapdoor').include('#drs-history')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(scan.violations).toEqual([]);
 });

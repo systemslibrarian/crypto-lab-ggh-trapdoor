@@ -140,8 +140,11 @@ apply. Both choices are stated on the page.
    fail.
 6. **Break 2 — Nguyen–Regev 2006**, in a Web Worker: collect round-off signatures, plot the
    offsets `s − h` against the *true* projection of `P(R)` (a zonogon computed exactly from the
-   secret rows, never a drawn box), whiten by the covariance, and minimise the fourth moment on
-   the sphere. It renders **two independent checks and never collapses them**: a *forgery
+   secret rows), whiten by the covariance, and minimise the fourth moment on the sphere.
+   The idealized full-dimensional uniform model can give a nonuniform density in the
+   two-dimensional projection. The fourth-moment calculation uses the full samples
+   ([Nguyen and Regev, §4.3](https://doi.org/10.1007/s00145-008-9031-0)).
+   It renders **two independent checks and never collapses them**: a *forgery
    check*, which is attacker-observable (the real verifier accepted fresh signatures), and a
    *ground-truth recovery check*, which is lab-only (the candidate really is `R` up to sign and
    permutation). "Secret basis recovered" requires both; forging alone reads "forgery-capable

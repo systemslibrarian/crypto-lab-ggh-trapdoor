@@ -130,14 +130,18 @@ function previewCloud(
   const hint = byId('cloud-hint');
   hint.textContent =
     signer === 'roundoff'
-      ? `Each dot is one signature offset s - h, projected to two dimensions. The outline is the true projection of P(R) -- a zonogon, computed exactly from the secret rows, not a drawn box. With sufficiently wide, random hashed messages, round-off signing fills it approximately uniformly, corners included, and the corners are what leak the basis.`
+      ? 'Each dot is one signature offset s − h, projected to two dimensions. The outline is the ' +
+        'projection of the full parallelepiped P(R), computed from the secret basis for this illustration. ' +
+        'With sufficiently wide, random hashed messages, the offsets are approximately uniform in the ' +
+        'full-dimensional parallelepiped. The projected dots can be denser in some areas than in others. ' +
+        'The experiment analyzes fourth moments of the full-dimensional samples.'
       : `This is a two-dimensional view of offsets from the classroom Klein sampler. The projected outline alone cannot establish a distribution or show whether it depends on the secret basis.`;
   // The accessible name must describe the state actually rendered, not a single
   // fixed sentence -- it changes when the signer changes.
   canvas.setAttribute(
     'aria-label',
     signer === 'roundoff'
-      ? `Signature offsets from round-off signing: ${leaks.length} points approximately filling the projected fundamental parallelepiped of the secret basis under the displayed hashed-message model, corners included` +
+      ? `Signature offsets from round-off signing: ${leaks.length} points in the two-dimensional projection of the secret basis’s fundamental parallelepiped` +
         (recovered ? ', with the recovered basis directions overlaid' : '')
       : `Signature offsets from Klein Gaussian signing: ${leaks.length} points in the two-dimensional classroom projection`,
   );
