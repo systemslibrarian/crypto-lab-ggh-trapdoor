@@ -45,7 +45,7 @@ unsolved, although the attack still recovered the plaintext modulo 6 and therefo
 plaintext information.
 
 **What the two breaks actually show.** Neither one solves a hard lattice problem head-on;
-both exploit the shape of GGH's own randomness, and they attack **two different schemes**:
+they exploit different kinds of structure in **two different schemes**:
 
 - **Nguyen 1999 broke GGH encryption.** Every entry of the error `e` is `±σ`, so all of them
   are congruent to `σ` mod `2σ`. Then `c + s ≡ m·B (mod 2σ)` for `s = (σ,…,σ)`, which leaks
@@ -61,9 +61,9 @@ both exploit the shape of GGH's own randomness, and they attack **two different 
   message points are sufficiently wide and random—those points are uniform enough for a
   fourth-moment descent to recover that basis up to sign and order.
 
-Falcon samples instead of rounding for exactly this reason — its specification says that
-setting the sampler width to zero "opens the door to learning attacks" of the Nguyen–Regev
-kind. ML-KEM's centered-binomial errors come from a different lineage, but they are why
+Falcon uses a discrete Gaussian sampler over a shifted lattice. Its
+[specification §§2.2 and 2.4](https://falcon-sign.info/falcon.pdf#page=10) explains why
+rounding in the secret basis leaks information and why the sampler needs sufficient width. ML-KEM's centered-binomial errors come from a different lineage, but they are why
 the fixed-residue argument does not carry over. The coefficient sampler can output both 0
 and 1, so the distribution has no fixed residue modulo any integer greater than 1. Act 5 draws both contrasts.
 
@@ -231,7 +231,7 @@ self-hosted assets are loaded only after the first Run.
 
 ## Real-World Usage
 
-GGH itself is dead, and its two breaks are why several live standards look the way they do.
+The two GGH breaks illustrate why the structure of errors and signature offsets matters.
 **Falcon** (FIPS 206, in development)[^fips206] signs by sampling a spherical discrete Gaussian over the shifted
 lattice rather than rounding, using the Ducas–Prest fast-Fourier sampler in the GPV framework;
 its specification §2.4 warns that inadequate sampling width loses the assurance against revealing the secret basis. The two-dimensional classroom projection cannot establish the underlying distribution or rule out basis leakage. **ML-KEM** (FIPS 203)

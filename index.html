@@ -179,11 +179,11 @@
           <p class="cl-hero-why-text">
             GGH was a serious proposal, and two papers exposed different weaknesses. Nguyen
             reduced decryption to an easier lattice problem and solved four of the five published
-            encryption challenges. Nguyen and Regev showed that round-off signatures leak
-            information about the private basis. Falcon samples its signatures from a Gaussian rather than rounding, and
-            its specification says deterministic signing invites exactly this attack. ML-KEM
-            draws its errors from a centered binomial, which leaves Nguyen&rsquo;s
-            mod-2&sigma; observation with nothing to grip.
+            encryption challenges. Nguyen and Regev showed that rounding in the secret basis
+            makes GGH signatures reveal information about that basis. Falcon uses discrete Gaussian
+            sampling over a shifted lattice. Its specification explains that the sampler needs
+            sufficient width to limit this kind of basis leakage. ML-KEM&rsquo;s centered-binomial
+            errors can have different residues, so the fixed-residue argument does not apply.
           </p>
         </div>
       </div>

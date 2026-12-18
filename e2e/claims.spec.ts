@@ -993,6 +993,10 @@ test('the opening teaches the rounding bound and the scope before any computatio
   await open(page);
   await expect(page.locator('.cl-hero-desc')).toContainText('Predict when round-off will recover');
   await expect(page.locator('.cl-hero')).toContainText('easier lattice problem');
+  const why = page.getByRole('note', { name: 'Why it matters' });
+  await expect(why).toContainText('rounding in the secret basis');
+  await expect(why).toContainText('the sampler needs sufficient width to limit this kind of basis leakage');
+  await expect(why).not.toContainText('deterministic signing invites');
   const intro = page.locator('.intro');
   const scope = intro.locator('.scope-note');
   await expect(scope).toBeVisible();

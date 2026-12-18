@@ -33,8 +33,8 @@ const CARDS: Card[] = [
   {
     title: 'What actually went wrong',
     body: [
-      'Neither break solved a hard lattice problem head-on. Both exploited the shape of ' +
-        "GGH's own randomness.",
+      'Nguyen exploited the fixed-magnitude encryption errors. Nguyen and Regev exploited ' +
+        'the shape of the signature offsets produced by rounding in the secret basis.',
       'Nguyen 1999 broke GGH <em>encryption</em>. Because every entry of <code>e</code> is ' +
         '<code>&plusmn;&sigma;</code>, <code>e + s</code> vanishes mod <code>2&sigma;</code>, ' +
       'which leaks <code>m mod 2&sigma;</code> and shrinks the residual error from ' +
