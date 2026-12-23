@@ -1,103 +1,145 @@
 {
-  "recordedAt": "2026-12-14T15:07:50.548Z",
+  "recordedAt": "2026-12-24T00:47:00.260Z",
   "source": "src/challenge/message-recovery.ts",
-  "expectedMutationCount": 15,
+  "expectedMutationCount": 22,
   "baselinePassed": true,
-  "baselineArtifactSha256": "867dbca30e65159bc733f9cc1ba21f7b6e5b14948ee7d1f1115c49add8a0712b",
-  "sourceSha256": "5695790277a79ba02551b837e0f86213abce0b04522dc6983c92f06c789e6578",
+  "baselineArtifactSha256": "3b1c26e0a617d15c090dc200a0e0b4fdb050d41899337ed17f85c7f0d9ef0c75",
+  "sourceSha256": "ea8e375c6df5498b57c13ff9a74cb51f26a7c32436930f3198b9ea9b39a2cc12",
   "mutations": [
     {
-      "name": "dimension enlarged",
+      "name": "dimension small enough to search every message",
       "owner": "pins the dimension, modulus, call limits and binary result schema",
-      "mutantArtifactSha256": "327a9ab36ed1c7961e984a6d536a64e49f4ba2311a9a79883f4e301062407c25",
+      "mutantArtifactSha256": "f932e2aa77637e11bd3067edd1487fa5ac2e433d11e4cb14ee11a67f1e6614df",
       "killed": true
     },
     {
       "name": "public-call budget enlarged",
       "owner": "pins the dimension, modulus, call limits and binary result schema",
-      "mutantArtifactSha256": "6c361410eb3eea23851d57bf071c672c4c18dfe6ac20417a9bde372f4a2244ff",
+      "mutantArtifactSha256": "f0fc44ae31774b84b8b09d657616fadad64da651d82e2a0786d5601109d6ec97",
       "killed": true
     },
     {
       "name": "hidden-query budget enlarged",
       "owner": "pins the dimension, modulus, call limits and binary result schema",
-      "mutantArtifactSha256": "5c226dd92bd20554bb473a1436eabc473e0a7375777b971183dbd889898c33b1",
+      "mutantArtifactSha256": "be4ce5afc4dd84ee4a98f1dcc09683fbac45f5f9d2d3d53d2fe27beda3838faa",
       "killed": true
     },
     {
       "name": "congruence modulus changed",
       "owner": "pins the dimension, modulus, call limits and binary result schema",
-      "mutantArtifactSha256": "52b6416cbda776192f9a5735c4c1de4c34f6744568f81e417803d23455fb0595",
+      "mutantArtifactSha256": "a861c7b8fb824287fcc8fd4ee306378133cda82f3dadb08fae393b6c6a28c45c",
       "killed": true
     },
     {
       "name": "signed-byte boundary shifted",
       "owner": "pins the dimension, modulus, call limits and binary result schema",
-      "mutantArtifactSha256": "9d05ef136fc889056af5691667e40aafdbe7afbefbb47ee126df9a010da38181",
+      "mutantArtifactSha256": "2321e46459b65c06f90af6453ba1a0e8f2453b558ee1cf86147382c121335025",
       "killed": true
     },
     {
       "name": "real public basis replaced by private basis",
       "owner": "uses the existing key generator, encryptor and public verifier without exposing the trapdoor",
-      "mutantArtifactSha256": "9bd074f9c80af923ba5eb668cebc3d900d996a779376448e0a8fcedcf2328794",
+      "mutantArtifactSha256": "150a1c61d2a1423e97ee2154a7f9ac998c04cbe6fa4af1be45017c0323b4ae3f",
       "killed": true
     },
     {
       "name": "real encryptor bypassed with a zero ciphertext",
       "owner": "uses the existing key generator, encryptor and public verifier without exposing the trapdoor",
-      "mutantArtifactSha256": "7bf199f2b6e053a8bebf19a2e47edc2e7be2c947c992d631ce0a6fb89ef26166",
+      "mutantArtifactSha256": "cb4675bc20d20a3d0d2627be85e40559ec55ca740e5c6efb36467f648b54c5c4",
       "killed": true
     },
     {
       "name": "alphabet accepts coordinate two",
       "owner": "checks every acceptance condition fail closed",
-      "mutantArtifactSha256": "3d933af0e16dea378b3b6e056992ca04bac5261083bc7ccd10ec8f346093a6ef",
+      "mutantArtifactSha256": "32349c023a24ed5d4c729c590af9f8435647d128d97e74997343ca0eac11a148",
       "killed": true
     },
     {
       "name": "exact-message predicate forced true",
       "owner": "checks every acceptance condition fail closed",
-      "mutantArtifactSha256": "a8a4f89a2fb2281d8dc174609bb603a5941a6cac1dcaedd6fd6dcf675374ca09",
+      "mutantArtifactSha256": "0ecd9796a1b2b9931b8228af6ddfd8041a7adff9bce15eb1b0271f2e033b705d",
       "killed": true
     },
     {
       "name": "public verifier forced true",
       "owner": "checks every acceptance condition fail closed",
-      "mutantArtifactSha256": "94204cb25e85907243ed75fd8a30171e7b1932e12be3d2d0830ec9646eb24908",
+      "mutantArtifactSha256": "68744835b749bcc3e20f991cb4ff85eea64375254e3cf504d4a7e7df031f5e60",
       "killed": true
     },
     {
       "name": "exact-message condition removed from win",
       "owner": "checks every acceptance condition fail closed",
-      "mutantArtifactSha256": "b8a352bd997af661cde20c7ef05d1454e60894b19ce6903f6b45d18cfeaccfda",
+      "mutantArtifactSha256": "80f243e760ce13d4334acd7fe5c403112162f8107a24c89a1e5d00787fd8acb1",
       "killed": true
     },
     {
       "name": "public-verification condition removed from win",
       "owner": "checks every acceptance condition fail closed",
-      "mutantArtifactSha256": "c09159c87ebb540203b675e1b2318ba5c0f2ca632ab4f37ddd0c05cd8a7ffeb5",
+      "mutantArtifactSha256": "9624991098bc3e9423122542c46c226bec657b3e7c8bfe45a9c47cc6a28a8dc1",
       "killed": true
     },
     {
       "name": "nonempty info argument accepted",
       "owner": "enforces the public-call budget and strict argument and return schemas",
-      "mutantArtifactSha256": "59b9d53ac4f1fe615d17ff6ad8f91184ea61bc56b04f1b006163f35fa7ba6355",
+      "mutantArtifactSha256": "ead5f7fbfbc1eb350be5f44b550bf88c1203756afb89f963a0ff2e11219ceb65",
       "killed": true
     },
     {
       "name": "short result accepted",
       "owner": "enforces the public-call budget and strict argument and return schemas",
-      "mutantArtifactSha256": "56aa497e713ea995f520989fae4e73b393b09a731d54fd9b45115bbfa8962b15",
+      "mutantArtifactSha256": "a800c0ecd6115e6da80db2d0943692e4b87f2c81d567179009314cb1e3f8f3a3",
+      "killed": true
+    },
+    {
+      "name": "result length not checked by the judge",
+      "owner": "checks every acceptance condition fail closed",
+      "mutantArtifactSha256": "f35c8841fedd1dce575457f5be1a437eeeef0ef1d160408b7e9893632a4b97e9",
+      "killed": true
+    },
+    {
+      "name": "info reports a ciphertext that is not the game's",
+      "owner": "uses the existing key generator, encryptor and public verifier without exposing the trapdoor",
+      "mutantArtifactSha256": "11a7898e8042872f842026b2998d44a5588f0cb184690f75f7e6c7a4549f6af1",
+      "killed": true
+    },
+    {
+      "name": "info reports a wrong constant residue",
+      "owner": "uses the existing key generator, encryptor and public verifier without exposing the trapdoor",
+      "mutantArtifactSha256": "20da201155ccdbc041b8bb19d3a5174bb7c3f67f69ec9e6a99e3f88c0279c80c",
+      "killed": true
+    },
+    {
+      "name": "message drawn as all zeros",
+      "owner": "samples fresh eligible construction state for each game",
+      "mutantArtifactSha256": "3642fe76a01605dd30f8a6503b02231e63b41ee7b4ec033fae309fbd87b3fb8d",
+      "killed": true
+    },
+    {
+      "name": "secrets drawn without crypto randomness",
+      "owner": "samples fresh eligible construction state for each game",
+      "mutantArtifactSha256": "ef9f25915d1b43c07accb84e218d4b996fecb1ec1ddb786425dbe2e45a62c717",
+      "killed": true
+    },
+    {
+      "name": "losing game titled as a win",
+      "owner": "accepts the public congruence recovery and rejects a fixed control",
+      "mutantArtifactSha256": "2eba45c3a070147b055ab36ee36c534ccc455825d21c463e62326b9ef1174732",
+      "killed": true
+    },
+    {
+      "name": "explanation checks the public check before the alphabet",
+      "owner": "explains the first failed condition in plain words",
+      "mutantArtifactSha256": "61152e9180f7a4b8e135678e32e45783f352ba06e788152b767f2f2b225361db",
       "killed": true
     },
     {
       "name": "info charged as a hidden query",
       "owner": "accepts the public congruence recovery and rejects a fixed control",
-      "mutantArtifactSha256": "666b4a23a429fc0dd709097b5a1ef5d5231147313d9bc13faff8f0a6e54601f8",
+      "mutantArtifactSha256": "4477fb7f9e0024ca3a9a53dbc35f13657cdad6d12b28491debb80074e395c714",
       "killed": true
     }
   ],
   "restored": true,
-  "restoredArtifactSha256": "867dbca30e65159bc733f9cc1ba21f7b6e5b14948ee7d1f1115c49add8a0712b",
+  "restoredArtifactSha256": "3b1c26e0a617d15c090dc200a0e0b4fdb050d41899337ed17f85c7f0d9ef0c75",
   "allKilled": true
 }

@@ -27,9 +27,11 @@ const pathOwner = 'uses the existing key generator, encryptor and public verifie
 const recoveryOwner = 'accepts the public congruence recovery and rejects a fixed control';
 const winOwner = 'checks every acceptance condition fail closed';
 const schemaOwner = 'enforces the public-call budget and strict argument and return schemas';
+const freshOwner = 'samples fresh eligible construction state for each game';
+const explainOwner = 'explains the first failed condition in plain words';
 
 const mutations = [
-  ['dimension enlarged', 'export const CHALLENGE_DIMENSION = 8;', 'export const CHALLENGE_DIMENSION = 9;', contractOwner],
+  ['dimension small enough to search every message', 'export const CHALLENGE_DIMENSION = 60;', 'export const CHALLENGE_DIMENSION = 8;', contractOwner],
   ['public-call budget enlarged', 'export const CHALLENGE_PUBLIC_LIMIT = 1;', 'export const CHALLENGE_PUBLIC_LIMIT = 2;', contractOwner],
   ['hidden-query budget enlarged', 'export const CHALLENGE_QUERY_LIMIT = 0;', 'export const CHALLENGE_QUERY_LIMIT = 1;', contractOwner],
   ['congruence modulus changed', 'export const CHALLENGE_MODULUS = 2 * SIGMA;', 'export const CHALLENGE_MODULUS = 2 * SIGMA + 1;', contractOwner],
@@ -92,6 +94,48 @@ const mutations = [
     "readBytes(raw, 'recover(oracle) result', { exact: CHALLENGE_DIMENSION }),",
     "readBytes(raw, 'recover(oracle) result', { min: 1, max: CHALLENGE_DIMENSION }),",
     schemaOwner,
+  ],
+  [
+    'result length not checked by the judge',
+    'const inAlphabet = answer.length === CHALLENGE_DIMENSION',
+    'const inAlphabet = answer.length >= 0',
+    winOwner,
+  ],
+  [
+    'info reports a ciphertext that is not the game\'s',
+    'ciphertext: Array.from(ciphertext),',
+    'ciphertext: Array.from(ciphertext, (value) => value + 6),',
+    pathOwner,
+  ],
+  [
+    'info reports a wrong constant residue',
+    'constant_residue: Array(CHALLENGE_DIMENSION).fill(SIGMA),',
+    'constant_residue: Array(CHALLENGE_DIMENSION).fill(0),',
+    pathOwner,
+  ],
+  [
+    'message drawn as all zeros',
+    '() => rng() < 0.5 ? 0 : 1,',
+    '() => 0,',
+    freshOwner,
+  ],
+  [
+    'secrets drawn without crypto randomness',
+    'randomPool = crypto.getRandomValues(new Uint32Array(1024));',
+    'randomPool = Uint32Array.from({ length: 1024 }, (_, index) => (index * 2654435761) >>> 0);',
+    freshOwner,
+  ],
+  [
+    'losing game titled as a win',
+    "title: result.won ? 'Message recovered' : 'Message not recovered',",
+    "title: 'Message recovered',",
+    recoveryOwner,
+  ],
+  [
+    'explanation checks the public check before the alphabet',
+    '  if (!result.inAlphabet) {',
+    '  if (!result.publicVerification) {',
+    explainOwner,
   ],
   [
     'info charged as a hidden query',

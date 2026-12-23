@@ -788,6 +788,12 @@ details > *:last-child {
   --student-alarm-ink: var(--bad-ink);
   --student-mono: var(--mono);
 }
+/* The page's inline-code chip (#app code) must not box every line of the worked
+   solution or every value of the game record, and a code font must not merge
+   ->, <= or == into one sign that a beginner cannot type. */
+#challenge pre code { padding: 0; border: 0; background: none; border-radius: 0; font-size: inherit; }
+#challenge .student-query code { padding: 0; border: 0; background: none; border-radius: 0; }
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
 
 #act-4 a,
 #act-5 a,

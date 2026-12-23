@@ -1,7 +1,19 @@
 /**
- * Student Challenge: recover an eight-bit GGH plaintext from Nguyen's public
+ * Student Challenge: recover a 60-bit GGH plaintext from Nguyen's public
  * mod-2-sigma congruence. Production instances use the lab's existing keygen
  * and encryptor; the adapter never reimplements the construction.
+ *
+ * Why 60 and not 8: with binary messages a program can simply try every
+ * message and keep the one that passes the public re-encryption check. At
+ * n = 8 that is 256 tries and wins every game without the congruence, and
+ * plain Babai round-off with the public basis already wins about one game in
+ * eight. At n = 60 a full search is 2^60 tries and a meet-in-the-middle search
+ * needs about 2^30 stored sums on each side, far beyond the 4-second limit even
+ * at JavaScript speed (`import js`), and round-off with the public basis won
+ * 0 of 200 measured games. 60 is the largest dimension the lab's own slider
+ * offers, and the info() payload stays inside the shared runner's wire limits.
+ * Ordinary lattice reduction still decrypts at this size (the Baseline
+ * exhibit); the card says so.
  */
 import {
   createBudgetedGame,
@@ -15,10 +27,12 @@ import { gghKeygen, SIGMA } from '../lattice/keygen';
 import { encrypt, reEncryptionCheck } from '../lattice/roundoff';
 import type { Mat, Rng, Vec } from '../lattice/types';
 
-export const CHALLENGE_DIMENSION = 8;
+export const CHALLENGE_DIMENSION = 60;
 export const CHALLENGE_PUBLIC_LIMIT = 1;
 export const CHALLENGE_QUERY_LIMIT = 0;
 export const CHALLENGE_MODULUS = 2 * SIGMA;
+export const CHALLENGE_RESULT_ENCODING =
+  `return exactly ${CHALLENGE_DIMENSION} bytes, one per message coordinate in order; each byte is 0 or 1`;
 
 export interface RecoveryInfo {
   readonly n: number;
@@ -88,8 +102,7 @@ export function buildRecoveryInstance(rng: Rng = webRng): RecoveryInstance {
       modulus: CHALLENGE_MODULUS,
       constant_residue: Array(CHALLENGE_DIMENSION).fill(SIGMA),
       message_alphabet: [0, 1],
-      result_encoding:
-        'return exactly eight signed one-byte coordinates in two-complement order; this game samples only 0 and 1',
+      result_encoding: CHALLENGE_RESULT_ENCODING,
     },
   };
 }
@@ -122,6 +135,20 @@ export function evaluateRecovery(
   };
 }
 
+/** The result line for one game: the first failed condition, in plain words. */
+export function explainRecovery(result: RecoveryEvaluation): string {
+  if (result.won) {
+    return 'Your answer is the encrypted message: the ciphertext minus your answer times the public basis is +3 or -3 in every coordinate.';
+  }
+  if (!result.inAlphabet) {
+    return 'Every byte of your answer must be 0 or 1, because every message coordinate in this game is 0 or 1.';
+  }
+  if (!result.publicVerification) {
+    return 'Your answer fails the public re-encryption check: the ciphertext minus your answer times the public basis is not +3 or -3 in every coordinate.';
+  }
+  return 'Your answer passes the public re-encryption check, but it is not the message that was encrypted.';
+}
+
 export function createGghMessageRecoveryChallenge(rng: Rng = webRng): StudentGame<number[]> {
   const instance = buildRecoveryInstance(rng);
   return createBudgetedGame<number[]>({
@@ -145,14 +172,8 @@ export function createGghMessageRecoveryChallenge(rng: Rng = webRng): StudentGam
       const result = evaluateRecovery(answer, instance);
       return {
         won: result.won,
-        title: result.won ? 'Binary GGH message recovered' : 'Recovery rejected',
-        detail: result.won
-          ? 'The public congruence exposed every binary message coordinate, and re-encryption left only legal plus-or-minus-sigma error coordinates.'
-          : !result.inAlphabet
-            ? 'Return exactly eight bytes whose signed values are each 0 or 1.'
-            : !result.publicVerification
-              ? 'The candidate does not reproduce the ciphertext with the declared plus-or-minus-sigma error distribution.'
-              : 'The candidate does not equal the fresh hidden binary message.',
+        title: result.won ? 'Message recovered' : 'Message not recovered',
+        detail: explainRecovery(result),
         record: {
           coordinates_in_alphabet: result.inAlphabet,
           public_re_encryption_check: result.publicVerification,

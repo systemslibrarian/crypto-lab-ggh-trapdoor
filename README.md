@@ -18,10 +18,10 @@ a real LLL reduction, a real fourth-moment gradient descent, and a real Hermite 
 public key (Micciancio, CaLC 2001). Nothing is simulated and no result is hardcoded.
 
 The final **Challenge** lets students write `recover(oracle) -> bytes` in Python and run it
-against fresh eight-dimensional keys and ciphertexts. Its public transcript contains only the
-bad basis, ciphertext and declared parameters. A correct submission exploits Nguyen's
-constant residue modulo six to recover the fresh binary message, then passes the same public
-re-encryption check used by the lab. The downloadable `python/` kit mirrors that experiment.
+against fresh 60-dimensional keys and ciphertexts. The program sees only the public basis,
+the ciphertext and the public parameters. A correct program uses Nguyen's constant residue
+modulo 6 to recover the fresh message of 0s and 1s, which then passes the same public
+re-encryption check the lab uses. The downloadable `python/` kit plays the same game.
 
 **The idea it teaches.** A lattice trapdoor is a *good basis*. Encryption puts the message on
 a lattice point and adds a small error. Babai round-off recovers the original point if every
@@ -155,11 +155,42 @@ apply. Both choices are stated on the page.
    Ducas–Prest) and its spherical Gaussian output; ML-KEM's centered binomial with η₁/η₂; and
    a note that "GGH" names three different constructions, two of which are multilinear maps —
    Shai Halevi is an author of all three.
-8. **Challenge — recover the binary message in Python.** Receives a fresh public basis and
-   ciphertext from the existing GGH implementation, solves the public row congruence modulo
-   two and three, combines the residues modulo six, and returns eight signed bytes. The checker
-   requires binary coordinates, exact plaintext recovery and a legal public re-encryption
-   residual. A blind binary vector succeeds with probability `2^-8`.
+8. **Challenge — recover the binary message in Python.** Receives a fresh 60-dimensional
+   public basis and ciphertext from the lab's own GGH key generator and encryptor, solves the
+   public row congruence modulo 2 and modulo 3, combines the residues modulo 6, and returns
+   60 bytes, each 0 or 1. See [Challenge](#challenge-recover-the-ggh-message-in-python).
+
+## Challenge: recover the GGH message in Python
+
+The panel at the end of the page (and the `python/` kit) runs a student's
+`def recover(oracle) -> bytes:` against fresh games.
+
+- **Each game:** the lab's own `gghKeygen` makes a fresh 60-dimensional key, and its own
+  `encrypt` encrypts a fresh message `m` in `{0, 1}^60` as `c = m·B + e` with every error
+  entry +3 or −3. Every secret comes from `crypto.getRandomValues` (the kit uses
+  `random.SystemRandom`).
+- **What the program receives:** one call to `oracle.info()`, with no argument, returning
+  `n`, `public_basis`, `ciphertext`, `sigma` (3), `modulus` (6), `constant_residue`
+  (60 times 3), `message_alphabet` (`[0, 1]`) and `result_encoding`. There is no other
+  oracle. A second call or an argument ends the game as an error.
+- **What it returns:** exactly 60 bytes, byte i = message coordinate i, each 0 or 1.
+- **Win rule:** every byte is 0 or 1, the answer equals the encrypted message, and
+  `c − answer·B` is ±3 in every coordinate (the public re-encryption check). Wrong types,
+  wrong lengths, exceptions and more than 4 seconds end the game as an error, never a win.
+- **Expected results:** the worked solution (`python/solutions/mod6_recovery.py`) wins 10 of
+  10; the starter, the solution without the constant residue, and Babai round-off with the
+  public basis win none. A random guess wins with probability 2^−60, and trying all 2^60
+  messages does not fit in 4 seconds. The game was 8-dimensional at first; there a search
+  over all 256 messages won every game and round-off with the public basis won about one
+  game in eight, so the size was raised to 60, the largest dimension on the page.
+- **Limits of the lesson:** ordinary lattice reduction also decrypts keys of this size (the
+  Baseline exhibit), and the game counts any exact recovery. The congruence is the route the
+  exercise teaches, because it needs only linear algebra modulo 2 and modulo 3. With the
+  uniform error from Act 2's menu the congruence no longer holds; a unit test shows the same
+  attack failing there.
+- **The kit:** `python/run_game.py` runs the program in a separate Python process that sees
+  only `oracle.info()`, with the page's rules, limits and messages. `python/README.md`
+  explains it; `python3 -B -m unittest discover -s python/tests` tests it.
 
 ## When to Use It
 
@@ -298,11 +329,11 @@ Or individually:
 
 ```sh
 npm run build        # tsc --noEmit && vite build
-npm test             # Vitest unit + KAT suite
-npm run test:python  # native Python kit and shared fixture
-npm run test:challenge # Python runtime, lifecycle, reading, and one axe configuration
+npm test             # Vitest unit + KAT suite, then the Python kit's tests
+npm run test:python  # only the Python kit and its shared fixtures
+npm run test:challenge # only the Challenge and reading browser tests
 npm run test:a11y    # axe-core WCAG 2.1 A/AA gate against the production build
-npm run test:claims  # the claims suite: does the page tell the truth?
+npm run test:claims  # the claims suite (does the page tell the truth?) and the Challenge browser tests
 npm run evidence     # regenerate evidence/baseline.json from the real modules
 npm run mutate       # prove the trust-boundary tests bite; non-zero if one survives
 npm run test:challenge-mutations # Tier-A Challenge condition mutations
@@ -323,8 +354,8 @@ npm run test:challenge-mutations # Tier-A Challenge condition mutations
 
 Run `npm run check` for the production build, Vitest unit tests, Playwright claims tests,
 native Python kit, shared Challenge/reading browser tests, and Playwright accessibility scans.
-The accepted rollout run contains **241 Vitest checks, 6 native-Python checks, 40 claims
-browser checks, 4 Challenge/reading browser checks, and 3 full accessibility drives**
+The current run contains **246 Vitest checks, 18 Python kit checks, 41 claims
+browser checks, 6 Challenge/reading browser checks, and 3 full accessibility drives**
 (desktop, 380 pixels, and the normative 320-pixel reflow width).
 
 Every number quoted in this README is regenerated by `npm run evidence`, which recomputes it
@@ -377,9 +408,11 @@ survives.
 | score the fourth moment on training data | `break2.test.ts` | killed |
 
 The Tier-A Python Challenge has a separate executable harness,
-`npm run test:challenge-mutations`. It mutates all 15 contract and acceptance conditions,
-including the public/private basis boundary, real encryptor path, binary alphabet, exact
-message equality, public re-encryption check, budgets and return schema. Every mutant must
+`npm run test:challenge-mutations`. It applies 22 deliberate mistakes to the game,
+including a dimension small enough to search, the public/private basis boundary, the real
+encryptor path, what info() reports, the binary alphabet and the answer length, exact message
+equality, the public re-encryption check, budgets, the return schema, fresh crypto randomness
+and the result titles and explanations. Every mutant must
 change the production artifact and fail its named owning assertion; the machine receipt is
 `mutation-evidence-challenge.json`.
 
