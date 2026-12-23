@@ -25,6 +25,7 @@ import { renderAct5 } from './ui/act5';
 import { clearHnfPanel, renderHnfPanel } from './ui/hnf-panel';
 import { clearBaselinePanel, renderBaselinePanel } from './ui/baseline-panel';
 import { mountGghChallenge } from './student-challenge';
+import { mountExhibitStrip } from './ui/exhibit-strip';
 
 /** Which error distribution the encryptor draws from. */
 type ErrorMode = 'pm3' | 'one-bad' | 'uniform';
@@ -224,6 +225,7 @@ function boot(): void {
   wire();
   renderAct5();
   keygen();
+  mountExhibitStrip();
 }
 
 if (document.readyState === 'loading') {

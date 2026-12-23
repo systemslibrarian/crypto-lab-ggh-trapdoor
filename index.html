@@ -195,6 +195,21 @@
         <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
       </aside>
 
+      <!-- The exhibit strip: one jump link per exhibit, in page order, Challenge last.
+           It replaces the old three-step core-path menu. src/ui/exhibit-strip.ts marks
+           the link of the exhibit being read with aria-current. -->
+      <nav class="exhibit-strip" aria-label="Exhibits">
+        <ol role="list">
+          <li><a class="exhibit-strip-item" href="#act-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> Two bases, one lattice</a></li>
+          <li><a class="exhibit-strip-item" href="#act-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> Encrypt, then decrypt twice</a></li>
+          <li><a class="exhibit-strip-item" href="#act-2b"><span class="exhibit-strip-num" aria-hidden="true">03</span> What ordinary reduction already does</a></li>
+          <li><a class="exhibit-strip-item" href="#act-3"><span class="exhibit-strip-num" aria-hidden="true">04</span> Break 1 &mdash; Nguyen 1999</a></li>
+          <li><a class="exhibit-strip-item" href="#act-4"><span class="exhibit-strip-num" aria-hidden="true">05</span> Break 2 &mdash; Nguyen&ndash;Regev 2006</a></li>
+          <li><a class="exhibit-strip-item" href="#act-5"><span class="exhibit-strip-num" aria-hidden="true">06</span> Why modern schemes look different</a></li>
+          <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">07</span> Challenge</a></li>
+        </ol>
+      </nav>
+
       <section class="intro" aria-labelledby="intro-h">
         <h2 id="intro-h">What is a lattice trapdoor?</h2>
         <p>
@@ -221,19 +236,6 @@
           construction at toy scale and discuss the historical results separately.
         </p>
       </section>
-
-      <nav class="core-path" aria-label="The three steps of this lab">
-        <p class="core-path-lede">Three steps. Everything else is optional depth.</p>
-        <ol>
-          <li><a href="#act-1">Compare the two bases</a></li>
-          <li><a href="#act-2">Encrypt once, decrypt with each</a></li>
-          <li><a href="#act-3">Break it &mdash; then take the weakness away</a></li>
-        </ol>
-        <p class="core-path-note">
-          The <a href="#act-2b">baseline</a> shows what ordinary basis reduction recovered in
-          the sampled classroom examples. The published GGH Internet challenges used dimensions 200&ndash;400.
-        </p>
-      </nav>
 
       <section class="controls" aria-labelledby="controls-h">
         <h2 id="controls-h">Parameters</h2>

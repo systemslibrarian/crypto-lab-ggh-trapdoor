@@ -144,45 +144,60 @@ body {
   margin-bottom: 0;
 }
 
-/* The three-step core path. A signpost, not a wizard: every act stays rendered
-   and reachable, and an expert can ignore this entirely. */
-.core-path {
-  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
-  border-radius: var(--radius);
-  background: color-mix(in oklab, var(--accent) 5%, transparent);
-  padding: 0.8rem 1.05rem;
-  margin-bottom: 1.5rem;
-}
-.core-path-lede {
-  margin: 0 0 0.5rem;
-  font-size: 0.9rem;
-  color: var(--text) !important;
-  font-weight: 600;
-}
-.core-path ol {
+/* ---------- exhibit strip ----------
+   One jump link per exhibit, numbered, Challenge last (the shared layout every lab
+   uses). --strip-line is the cell boundary: --control-border reaches 5.8:1 on
+   --surface, so every cell keeps a 3:1 edge, hovered or not. Each cell draws its own
+   top and left line; the list draws the right and bottom edge. The item rules carry
+   #app so the underlined #app a rule does not restyle the cells. */
+.exhibit-strip { --strip-line: var(--control-border, var(--border-strong, var(--border))); margin: 1.25rem 0; }
+.exhibit-strip > ol {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
   margin: 0;
-  padding-left: 1.2rem;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip > ol > li { display: flex; }
+#app .exhibit-strip-item {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
-  gap: 0.25rem;
-  font-size: 0.9rem;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
 }
-/* These are standalone navigation links in a list, not links inside a sentence,
-   so the inline exception to WCAG 2.5.8 does not cover them. Padding takes each
-   from 17px to over 24px without changing the layout. */
-.core-path a {
-  color: var(--accent-text);
-  display: inline-block;
-  padding: 0.22rem 0;
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
+#app .exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+#app .exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+#app .exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
-.core-path-note {
-  margin: 0.5rem 0 0;
-  font-size: 0.85rem;
-  color: var(--text-dim) !important;
-}
-.core-path-note a {
-  color: var(--accent-text);
-}
+/* A strip link lands its exhibit just under the sticky top bar. */
+.act { scroll-margin-top: 5rem; }
 
 .intro-more {
   border: none;
