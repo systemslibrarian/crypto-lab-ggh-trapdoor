@@ -1,0 +1,69 @@
+[
+  {
+    "label": "Acts 1 and 2 — the original construction",
+    "citation": "Oded Goldreich, Shafi Goldwasser and Shai Halevi, “Public-Key Cryptosystems from Lattice Reduction Problems,” Lecture Notes in Computer Science (CRYPTO ’97), 1997, pp. 112–131.",
+    "doi": "10.1007/bfb0052231",
+    "catalogId": "CL10120",
+    "checkedUtc": "2026-12-23",
+    "note": "The paper that proposed GGH, in which a short, nearly orthogonal private basis and a skewed public basis of one lattice form the trapdoor for encryption and signatures; Acts 1 and 2 rebuild its key pair, encryption and round-off decryption at classroom size, and Act 4 signs the same way."
+  },
+  {
+    "label": "Baseline — lattice reduction",
+    "citation": "Arjen K. Lenstra, Hendrik W. Lenstra Jr. and László Lovász, “Factoring Polynomials with Rational Coefficients,” Mathematische Annalen 261(4), 1982, pp. 515–534.",
+    "doi": "10.1007/bf01457454",
+    "catalogId": "CL18637",
+    "checkedUtc": "2026-12-23",
+    "note": "The paper that introduced the LLL basis-reduction algorithm, as a step towards factoring polynomials: the Baseline runs this reduction on the public basis alone, and Act 3 runs it on the embedded residual problem."
+  },
+  {
+    "label": "Act 3 — Nguyen encryption break, Challenge",
+    "citation": "Phong Nguyen, “Cryptanalysis of the Goldreich-Goldwasser-Halevi Cryptosystem from Crypto ’97,” Lecture Notes in Computer Science, 1999, pp. 288–304.",
+    "doi": "10.1007/3-540-48405-1_18",
+    "catalogId": "CL14792",
+    "checkedUtc": "2026-12-14",
+    "note": "Act 3 — Nguyen encryption break: Section 3 derives the constant residue modulo twice sigma and the reduced-error problem used by the six-step encryption attack. Challenge: The challenge isolates the paper’s public congruence on fresh binary messages and verifies candidates by public re-encryption."
+  },
+  {
+    "label": "Act 4 — signature leakage",
+    "citation": "Phong Q. Nguyen and Oded Regev, “Learning a Parallelepiped: Cryptanalysis of GGH and NTRU Signatures,” Lecture Notes in Computer Science, 2006, pp. 271–288.",
+    "doi": "10.1007/11761679_17",
+    "catalogId": "CL15464",
+    "checkedUtc": "2026-12-14",
+    "note": "Act 4 — signature leakage: The signature attack learns the parallelepiped distribution and separates a forgery-capable basis from an exact copy of the original basis."
+  },
+  {
+    "label": "Act 4 — signature leakage",
+    "citation": "Phong Q. Nguyen, “A Note on the Security of NTRUSign,” IACR ePrint 2006/387, 2006.",
+    "doi": null,
+    "officialSource": "https://eprint.iacr.org/2006/387",
+    "linkLabel": "Official source (no DOI)",
+    "noDoiReason": "An IACR ePrint report with no DOI of its own; the official ePrint page is linked, as before.",
+    "catalogId": "EP2006-0387",
+    "checkedUtc": "2026-12-14",
+    "note": "Act 4 — signature leakage: The note records the NTRUSign security boundary that the exhibit discusses separately from GGH encryption."
+  },
+  {
+    "label": "Act 4 — Gaussian signatures",
+    "citation": "Craig Gentry, Chris Peikert and Vinod Vaikuntanathan, “Trapdoors for Hard Lattices and New Cryptographic Constructions,” Proceedings of the 40th Annual ACM Symposium on Theory of Computing (STOC 2008), 2008, pp. 197–206.",
+    "doi": "10.1145/1374376.1374407",
+    "catalogId": "CL10320",
+    "checkedUtc": "2026-12-23",
+    "note": "Hash-and-sign signatures that sample lattice points from a discrete Gaussian whose output distribution does not depend on the geometry of the secret basis: the property that Act 4’s Gaussian signatures test against the same parallelepiped attack, and the framework that Act 5 traces to Falcon."
+  },
+  {
+    "label": "Advanced reading — DRS",
+    "citation": "Léo Ducas and Yang Yu, “Learning Strikes Again: The Case of the DRS Signature Scheme,” Journal of Cryptology 34(1), 2021, Article 1.",
+    "doi": "10.1007/s00145-020-09366-9",
+    "catalogId": "EP2018-0294",
+    "checkedUtc": "2026-12-14",
+    "note": "Advanced reading — DRS: The later DRS result shows that sharing a public output region does not by itself remove secret-dependent output probabilities."
+  },
+  {
+    "label": "Advanced reading — shared trapdoors",
+    "citation": "Rikke Bendlin, Sara Krehbiel and Chris Peikert, “How to Share a Lattice Trapdoor: Threshold Protocols for Signatures and (H)IBE,” Lecture Notes in Computer Science, 2013, pp. 218–236.",
+    "doi": "10.1007/978-3-642-38980-1_14",
+    "catalogId": "CL9740",
+    "checkedUtc": "2026-12-14",
+    "note": "Advanced reading — shared trapdoors: Sections 1, 3 and 4 describe threshold trapdoor generation and sampling, including the setup and precomputation assumptions named here."
+  }
+]

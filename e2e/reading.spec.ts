@@ -2,20 +2,23 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 const EXPECTED = [
+  'https://doi.org/10.1007/bfb0052231',
+  'https://doi.org/10.1007/bf01457454',
   'https://doi.org/10.1007/3-540-48405-1_18',
   'https://doi.org/10.1007/11761679_17',
   'https://eprint.iacr.org/2006/387',
+  'https://doi.org/10.1145/1374376.1374407',
   'https://doi.org/10.1007/s00145-020-09366-9',
   'https://doi.org/10.1007/978-3-642-38980-1_14',
 ] as const;
 
 test('Further reading is initially visible outside main with pinned sources and matching DOI text', async ({ page }) => {
   await page.goto('.');
-  const section = page.locator('#lecture-reading');
+  const section = page.locator('#further-reading');
   await expect(section).toBeVisible();
-  await expect(page.locator('main #lecture-reading')).toHaveCount(0);
+  await expect(page.locator('main #further-reading')).toHaveCount(0);
   await expect(section.getByRole('heading', { name: 'Further reading' })).toBeVisible();
-  await expect(section.locator('li')).toHaveCount(5);
+  await expect(section.locator('li')).toHaveCount(8);
   expect(await section.locator('li > a').evaluateAll(
     (links) => links.map((link) => (link as HTMLAnchorElement).href),
   )).toEqual(EXPECTED);

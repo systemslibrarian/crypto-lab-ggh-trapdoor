@@ -1,0 +1,125 @@
+{
+  "checkedUtc": "2026-12-23",
+  "scope": "One record per DOI entry in src/reading.json. Metadata from OpenAlex (Crossref and doi.org cannot be fetched from the checking machine); title, year and first author compared with the Master Catalog row named by catalogId.",
+  "records": [
+    {
+      "doi": "10.1007/bfb0052231",
+      "title": "Public-key cryptosystems from lattice reduction problems",
+      "authors": [
+        "Oded Goldreich",
+        "Shafi Goldwasser",
+        "Shai Halevi"
+      ],
+      "year": 1997,
+      "venue": "Lecture notes in computer science",
+      "pages": "112–131",
+      "catalogId": "CL10120",
+      "citation": "Oded Goldreich, Shafi Goldwasser and Shai Halevi, “Public-Key Cryptosystems from Lattice Reduction Problems,” Lecture Notes in Computer Science (CRYPTO ’97), 1997, pp. 112–131.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/bfb0052231",
+      "catalogIdentityStatus": "DOI, title and first author Oded Goldreich matched the Master Catalog row CL10120 (venue Advances in Cryptology — CRYPTO ’97). The catalog row gives 1996; OpenAlex gives 1997, the year of the CRYPTO ’97 proceedings, which the citation uses. OpenAlex has no abstract, so the note keeps to the title and to what the lab already states about the paper."
+    },
+    {
+      "doi": "10.1007/bf01457454",
+      "title": "Factoring polynomials with rational coefficients",
+      "authors": [
+        "A. K. Lenstra",
+        "Hendrik W. Lenstra Jr.",
+        "László Lovász"
+      ],
+      "year": 1982,
+      "venue": "Mathematische Annalen",
+      "pages": "515–534",
+      "volume": "261",
+      "issue": "4",
+      "catalogId": "CL18637",
+      "citation": "Arjen K. Lenstra, Hendrik W. Lenstra Jr. and László Lovász, “Factoring Polynomials with Rational Coefficients,” Mathematische Annalen 261(4), 1982, pp. 515–534.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/bf01457454",
+      "catalogIdentityStatus": "DOI, title, year and first author Arjen K. Lenstra matched the Master Catalog row CL18637. OpenAlex has no abstract, so the note keeps to the title and to the algorithm the paper is known for, which the lab runs."
+    },
+    {
+      "doi": "10.1007/3-540-48405-1_18",
+      "title": "Cryptanalysis of the Goldreich-Goldwasser-Halevi Cryptosystem from Crypto ’97",
+      "authors": [
+        "Phong Q. Nguyễn"
+      ],
+      "year": 1999,
+      "venue": "Lecture notes in computer science",
+      "pages": "288–304",
+      "catalogId": "CL14792",
+      "citation": "Phong Nguyen, “Cryptanalysis of the Goldreich-Goldwasser-Halevi Cryptosystem from Crypto ’97,” Lecture Notes in Computer Science, 1999, pp. 288–304.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-48405-1_18",
+      "catalogIdentityStatus": "DOI and title matched the Master Catalog row CL14792, which records no year or authors; OpenAlex gives Phong Q. Nguyen, 1999. Existing entry, text unchanged; first checked 2026-12-14."
+    },
+    {
+      "doi": "10.1007/11761679_17",
+      "title": "Learning a Parallelepiped: Cryptanalysis of GGH and NTRU Signatures",
+      "authors": [
+        "Phong Q. Nguyễn",
+        "Oded Regev"
+      ],
+      "year": 2006,
+      "venue": "Lecture notes in computer science",
+      "pages": "271–288",
+      "catalogId": "CL15464",
+      "citation": "Phong Q. Nguyen and Oded Regev, “Learning a Parallelepiped: Cryptanalysis of GGH and NTRU Signatures,” Lecture Notes in Computer Science, 2006, pp. 271–288.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/11761679_17",
+      "catalogIdentityStatus": "DOI and title matched the Master Catalog row CL15464, which records no year or authors; OpenAlex gives Phong Q. Nguyen and Oded Regev, 2006. Existing entry, text unchanged; first checked 2026-12-14."
+    },
+    {
+      "doi": "10.1145/1374376.1374407",
+      "title": "Trapdoors for hard lattices and new cryptographic constructions",
+      "authors": [
+        "Craig Gentry",
+        "Chris Peikert",
+        "Vinod Vaikuntanathan"
+      ],
+      "year": 2008,
+      "venue": "ACM Symposium on Theory of Computing (STOC)",
+      "pages": "197–206",
+      "catalogId": "CL10320",
+      "citation": "Craig Gentry, Chris Peikert and Vinod Vaikuntanathan, “Trapdoors for Hard Lattices and New Cryptographic Constructions,” Proceedings of the 40th Annual ACM Symposium on Theory of Computing (STOC 2008), 2008, pp. 197–206.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1374376.1374407",
+      "catalogIdentityStatus": "DOI, title, year and first author Craig Gentry matched the Master Catalog row CL10320. The note was checked against the OpenAlex abstract (discrete Gaussian sampling whose output is oblivious to the geometry of the basis; hash-and-sign signatures)."
+    },
+    {
+      "doi": "10.1007/s00145-020-09366-9",
+      "title": "Learning Strikes Again: The Case of the DRS Signature Scheme",
+      "authors": [
+        "Léo Ducas",
+        "Yang Yu"
+      ],
+      "year": 2020,
+      "venue": "Journal of Cryptology",
+      "pages": "1",
+      "volume": "34",
+      "issue": "1",
+      "catalogId": "EP2018-0294",
+      "citation": "Léo Ducas and Yang Yu, “Learning Strikes Again: The Case of the DRS Signature Scheme,” Journal of Cryptology 34(1), 2021, Article 1.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s00145-020-09366-9",
+      "catalogIdentityStatus": "DOI, title and first author Léo Ducas matched the Master Catalog row EP2018-0294 (2018, the ePrint year); OpenAlex gives 2020-11-25 for the Journal of Cryptology article, volume 34, issue 1. Existing entry, text unchanged; first checked 2026-12-14."
+    },
+    {
+      "doi": "10.1007/978-3-642-38980-1_14",
+      "title": "How to Share a Lattice Trapdoor: Threshold Protocols for Signatures and (H)IBE",
+      "authors": [
+        "Rikke Bendlin",
+        "Sara Krehbiel",
+        "Chris Peikert"
+      ],
+      "year": 2013,
+      "venue": "Lecture notes in computer science",
+      "pages": "218–236",
+      "catalogId": "CL9740",
+      "citation": "Rikke Bendlin, Sara Krehbiel and Chris Peikert, “How to Share a Lattice Trapdoor: Threshold Protocols for Signatures and (H)IBE,” Lecture Notes in Computer Science, 2013, pp. 218–236.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-38980-1_14",
+      "catalogIdentityStatus": "DOI, title, year and first author Rikke Bendlin matched the Master Catalog row CL9740. Existing entry, text unchanged; first checked 2026-12-14."
+    }
+  ]
+}

@@ -918,30 +918,26 @@ test('mobile: every non-inline target meets the 24px floor', async ({ page }) =>
   await page.click(SELECTORS.encrypt);
 
   const small = await page.evaluate(() => {
-    const out: Array<{ what: string; w: number; h: number; inline: boolean }> = [];
+    const out: Array<{ what: string; w: number; h: number }> = [];
     document.querySelectorAll('a,button,select,input,summary,[tabindex]').forEach((el) => {
       const b = el.getBoundingClientRect();
       if (b.width === 0 && b.height === 0) return;
       if (b.width >= 24 && b.height >= 24) return;
       // WCAG 2.5.8 exempts a target "in a sentence or whose size is otherwise
-      // constrained by the line-height of non-target text". The related-demos
-      // line is exactly that: prose with links in it.
-      const inline = el.closest('p.footer-links') !== null;
+      // constrained by the line-height of non-target text". The one line that
+      // relied on it, the footer's sentence of related-demo links, is now the
+      // generated Related demos list, whose links are pills taller than 24px,
+      // so no target on the page is exempt.
       out.push({
         what: `${el.tagName.toLowerCase()}#${(el as HTMLElement).id} "${(el.textContent || '').trim().slice(0, 20)}"`,
         w: Math.round(b.width),
         h: Math.round(b.height),
-        inline,
       });
     });
     return out;
   });
 
-  const violations = small.filter((t) => !t.inline);
-  expect(
-    violations,
-    `targets under 24px that are not inline-in-a-sentence: ${JSON.stringify(violations)}`,
-  ).toEqual([]);
+  expect(small, `targets under 24px: ${JSON.stringify(small)}`).toEqual([]);
 });
 
 test('mobile: the canvas backing store matches the device pixel ratio', async ({ page }) => {

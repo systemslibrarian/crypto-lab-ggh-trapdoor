@@ -266,26 +266,22 @@ prepared randomness for a bounded number of operations, obtained through
 trusted setup or interactive offline precomputation. This browser's
 single-party GGH exercises do not implement those protocols.
 
-## Primary Sources
+## Further Reading
 
-The live **Further reading** section renders these same reviewed sources from
-`src/reading.ts`, grouped by the exhibit they support.
+<!-- BEGIN GENERATED FURTHER READING -->
 
-- **Act 3 and Challenge — encryption recovery:** Phong Nguyen, “Cryptanalysis of the
-  Goldreich-Goldwasser-Halevi Cryptosystem from Crypto ’97,” *Lecture Notes in Computer
-  Science*, 1999, pp. 288–304. [doi:10.1007/3-540-48405-1_18](https://doi.org/10.1007/3-540-48405-1_18)
-- **Act 4 — signature leakage:** Phong Q. Nguyen and Oded Regev, “Learning a
-  Parallelepiped: Cryptanalysis of GGH and NTRU Signatures,” *Lecture Notes in Computer
-  Science*, 2006, pp. 271–288. [doi:10.1007/11761679_17](https://doi.org/10.1007/11761679_17)
-- **Act 4 — NTRUSign boundary:** Phong Q. Nguyen, “A Note on the Security of NTRUSign,”
-  IACR ePrint 2006/387, 2006. [Official ePrint; no DOI](https://eprint.iacr.org/2006/387)
-- **Advanced DRS reading:** Léo Ducas and Yang Yu, “Learning Strikes Again: The Case of
-  the DRS Signature Scheme,” *Journal of Cryptology* 34(1), 2021, Article 1.
-  [doi:10.1007/s00145-020-09366-9](https://doi.org/10.1007/s00145-020-09366-9)
-- **Advanced shared-trapdoor reading:** Rikke Bendlin, Sara Krehbiel and Chris Peikert,
-  “How to Share a Lattice Trapdoor: Threshold Protocols for Signatures and (H)IBE,”
-  *Lecture Notes in Computer Science*, 2013, pp. 218–236.
-  [doi:10.1007/978-3-642-38980-1_14](https://doi.org/10.1007/978-3-642-38980-1_14)
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Acts 1 and 2 — the original construction.** Oded Goldreich, Shafi Goldwasser and Shai Halevi, “Public-Key Cryptosystems from Lattice Reduction Problems,” Lecture Notes in Computer Science (CRYPTO ’97), 1997, pp. 112–131. [doi:10.1007/bfb0052231](https://doi.org/10.1007/bfb0052231). The paper that proposed GGH, in which a short, nearly orthogonal private basis and a skewed public basis of one lattice form the trapdoor for encryption and signatures; Acts 1 and 2 rebuild its key pair, encryption and round-off decryption at classroom size, and Act 4 signs the same way.
+- **Baseline — lattice reduction.** Arjen K. Lenstra, Hendrik W. Lenstra Jr. and László Lovász, “Factoring Polynomials with Rational Coefficients,” Mathematische Annalen 261(4), 1982, pp. 515–534. [doi:10.1007/bf01457454](https://doi.org/10.1007/bf01457454). The paper that introduced the LLL basis-reduction algorithm, as a step towards factoring polynomials: the Baseline runs this reduction on the public basis alone, and Act 3 runs it on the embedded residual problem.
+- **Act 3 — Nguyen encryption break, Challenge.** Phong Nguyen, “Cryptanalysis of the Goldreich-Goldwasser-Halevi Cryptosystem from Crypto ’97,” Lecture Notes in Computer Science, 1999, pp. 288–304. [doi:10.1007/3-540-48405-1_18](https://doi.org/10.1007/3-540-48405-1_18). Act 3 — Nguyen encryption break: Section 3 derives the constant residue modulo twice sigma and the reduced-error problem used by the six-step encryption attack. Challenge: The challenge isolates the paper’s public congruence on fresh binary messages and verifies candidates by public re-encryption.
+- **Act 4 — signature leakage.** Phong Q. Nguyen and Oded Regev, “Learning a Parallelepiped: Cryptanalysis of GGH and NTRU Signatures,” Lecture Notes in Computer Science, 2006, pp. 271–288. [doi:10.1007/11761679_17](https://doi.org/10.1007/11761679_17). Act 4 — signature leakage: The signature attack learns the parallelepiped distribution and separates a forgery-capable basis from an exact copy of the original basis.
+- **Act 4 — signature leakage.** Phong Q. Nguyen, “A Note on the Security of NTRUSign,” IACR ePrint 2006/387, 2006. [Official source (no DOI)](https://eprint.iacr.org/2006/387). Act 4 — signature leakage: The note records the NTRUSign security boundary that the exhibit discusses separately from GGH encryption.
+- **Act 4 — Gaussian signatures.** Craig Gentry, Chris Peikert and Vinod Vaikuntanathan, “Trapdoors for Hard Lattices and New Cryptographic Constructions,” Proceedings of the 40th Annual ACM Symposium on Theory of Computing (STOC 2008), 2008, pp. 197–206. [doi:10.1145/1374376.1374407](https://doi.org/10.1145/1374376.1374407). Hash-and-sign signatures that sample lattice points from a discrete Gaussian whose output distribution does not depend on the geometry of the secret basis: the property that Act 4’s Gaussian signatures test against the same parallelepiped attack, and the framework that Act 5 traces to Falcon.
+- **Advanced reading — DRS.** Léo Ducas and Yang Yu, “Learning Strikes Again: The Case of the DRS Signature Scheme,” Journal of Cryptology 34(1), 2021, Article 1. [doi:10.1007/s00145-020-09366-9](https://doi.org/10.1007/s00145-020-09366-9). Advanced reading — DRS: The later DRS result shows that sharing a public output region does not by itself remove secret-dependent output probabilities.
+- **Advanced reading — shared trapdoors.** Rikke Bendlin, Sara Krehbiel and Chris Peikert, “How to Share a Lattice Trapdoor: Threshold Protocols for Signatures and (H)IBE,” Lecture Notes in Computer Science, 2013, pp. 218–236. [doi:10.1007/978-3-642-38980-1_14](https://doi.org/10.1007/978-3-642-38980-1_14). Advanced reading — shared trapdoors: Sections 1, 3 and 4 describe threshold trapdoor generation and sampling, including the setup and precomputation assumptions named here.
+
+<!-- END GENERATED FURTHER READING -->
 
 ## How to Run Locally
 
@@ -314,14 +310,14 @@ npm run test:challenge-mutations # Tier-A Challenge condition mutations
 
 ## Related Demos
 
-- [Lattice Gentle](https://systemslibrarian.github.io/crypto-lab-lattice-gentle/) — lattices,
-  SVP and CVP from zero. Start there if the words are new.
-- [LLL Break](https://systemslibrarian.github.io/crypto-lab-lll-break/) — LLL itself, as the
-  subject rather than as a step.
-- [Falcon Seal](https://systemslibrarian.github.io/crypto-lab-falcon-seal/) — the Gaussian
-  sampler that Act 5 contrasts against round-off signing.
-- [NTRU Classic](https://systemslibrarian.github.io/crypto-lab-ntru-classic/) — the lattice
-  scheme that survived, next to the one that did not.
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Lattice Gentle](https://systemslibrarian.github.io/crypto-lab-lattice-gentle/)
+- [LLL Break](https://systemslibrarian.github.io/crypto-lab-lll-break/)
+- [Falcon Seal](https://systemslibrarian.github.io/crypto-lab-falcon-seal/)
+- [NTRU Classic](https://systemslibrarian.github.io/crypto-lab-ntru-classic/)
+
+<!-- END GENERATED RELATED DEMOS -->
 
 ## Build & Verify
 

@@ -13,7 +13,6 @@ import {
   CHALLENGE_PUBLIC_LIMIT,
   createGghMessageRecoveryChallenge,
 } from './challenge/message-recovery';
-import { withReading } from './reading';
 
 export const PYTHON_STARTER = starter;
 export const PYTHON_MOD6_RECOVERY = solution;
@@ -32,7 +31,7 @@ const exercise: StudentExercise<number[]> = {
     explanation:
       `Recovery success is the fraction of fresh ${CHALLENGE_DIMENSION}-coordinate GGH ciphertexts for which the returned binary vector equals the encrypted message and passes public re-encryption. A blind binary vector succeeds with probability 2⁻⁸.`,
   },
-  card: withReading('challenge', {
+  card: {
     construction:
       'A fresh eight-dimensional key from the lab’s real GGH key generator, a fresh binary message and a fresh error whose coordinates are independently plus or minus sigma.',
     game:
@@ -41,7 +40,14 @@ const exercise: StudentExercise<number[]> = {
       `${CHALLENGE_PUBLIC_LIMIT} free info call and no hidden-oracle queries. A malformed or repeated info call consumes the public-call allowance before failure.`,
     predict:
       'Solving the row congruence modulo two and modulo three, then combining the residues modulo six, should recover every eligible binary coordinate exactly.',
-  }),
+    // The card's reading note and link, as the shared withReadingNotes helper wrote them
+    // before the Further reading list moved to src/reading.json (the same paper is listed
+    // there for the Challenge).
+    notes: [
+      'Read: Phong Nguyen, “Cryptanalysis of the Goldreich-Goldwasser-Halevi Cryptosystem from Crypto ’97,” Lecture Notes in Computer Science, 1999, pp. 288–304. The challenge isolates the paper’s public congruence on fresh binary messages and verifies candidates by public re-encryption.',
+    ],
+    links: [{ href: 'https://doi.org/10.1007/3-540-48405-1_18', label: 'Nguyen (1999), via its DOI' }],
+  },
   starter: 'async function attack(_oracle) { return new Uint8Array(8); }',
   python: {
     starter,

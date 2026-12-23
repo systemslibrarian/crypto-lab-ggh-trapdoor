@@ -511,16 +511,39 @@
         <section id="challenge" class="act challenge-shell" aria-label="Challenge"></section>
       </main>
 
-      <section id="lecture-reading" class="reading-shell reading-section" aria-labelledby="lecture-reading-title"></section>
+      <!-- BEGIN GENERATED FURTHER READING -->
 
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Acts 1 and 2 — the original construction.</strong> Oded Goldreich, Shafi Goldwasser and Shai Halevi, “Public-Key Cryptosystems from Lattice Reduction Problems,” Lecture Notes in Computer Science (CRYPTO ’97), 1997, pp. 112–131. <a href="https://doi.org/10.1007/bfb0052231" target="_blank" rel="noopener noreferrer">doi:10.1007/bfb0052231</a>. The paper that proposed GGH, in which a short, nearly orthogonal private basis and a skewed public basis of one lattice form the trapdoor for encryption and signatures; Acts 1 and 2 rebuild its key pair, encryption and round-off decryption at classroom size, and Act 4 signs the same way.</li>
+      <li><strong>Baseline — lattice reduction.</strong> Arjen K. Lenstra, Hendrik W. Lenstra Jr. and László Lovász, “Factoring Polynomials with Rational Coefficients,” Mathematische Annalen 261(4), 1982, pp. 515–534. <a href="https://doi.org/10.1007/bf01457454" target="_blank" rel="noopener noreferrer">doi:10.1007/bf01457454</a>. The paper that introduced the LLL basis-reduction algorithm, as a step towards factoring polynomials: the Baseline runs this reduction on the public basis alone, and Act 3 runs it on the embedded residual problem.</li>
+      <li><strong>Act 3 — Nguyen encryption break, Challenge.</strong> Phong Nguyen, “Cryptanalysis of the Goldreich-Goldwasser-Halevi Cryptosystem from Crypto ’97,” Lecture Notes in Computer Science, 1999, pp. 288–304. <a href="https://doi.org/10.1007/3-540-48405-1_18" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-48405-1_18</a>. Act 3 — Nguyen encryption break: Section 3 derives the constant residue modulo twice sigma and the reduced-error problem used by the six-step encryption attack. Challenge: The challenge isolates the paper’s public congruence on fresh binary messages and verifies candidates by public re-encryption.</li>
+      <li><strong>Act 4 — signature leakage.</strong> Phong Q. Nguyen and Oded Regev, “Learning a Parallelepiped: Cryptanalysis of GGH and NTRU Signatures,” Lecture Notes in Computer Science, 2006, pp. 271–288. <a href="https://doi.org/10.1007/11761679_17" target="_blank" rel="noopener noreferrer">doi:10.1007/11761679_17</a>. Act 4 — signature leakage: The signature attack learns the parallelepiped distribution and separates a forgery-capable basis from an exact copy of the original basis.</li>
+      <li><strong>Act 4 — signature leakage.</strong> Phong Q. Nguyen, “A Note on the Security of NTRUSign,” IACR ePrint 2006/387, 2006. <a href="https://eprint.iacr.org/2006/387" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Act 4 — signature leakage: The note records the NTRUSign security boundary that the exhibit discusses separately from GGH encryption.</li>
+      <li><strong>Act 4 — Gaussian signatures.</strong> Craig Gentry, Chris Peikert and Vinod Vaikuntanathan, “Trapdoors for Hard Lattices and New Cryptographic Constructions,” Proceedings of the 40th Annual ACM Symposium on Theory of Computing (STOC 2008), 2008, pp. 197–206. <a href="https://doi.org/10.1145/1374376.1374407" target="_blank" rel="noopener noreferrer">doi:10.1145/1374376.1374407</a>. Hash-and-sign signatures that sample lattice points from a discrete Gaussian whose output distribution does not depend on the geometry of the secret basis: the property that Act 4’s Gaussian signatures test against the same parallelepiped attack, and the framework that Act 5 traces to Falcon.</li>
+      <li><strong>Advanced reading — DRS.</strong> Léo Ducas and Yang Yu, “Learning Strikes Again: The Case of the DRS Signature Scheme,” Journal of Cryptology 34(1), 2021, Article 1. <a href="https://doi.org/10.1007/s00145-020-09366-9" target="_blank" rel="noopener noreferrer">doi:10.1007/s00145-020-09366-9</a>. Advanced reading — DRS: The later DRS result shows that sharing a public output region does not by itself remove secret-dependent output probabilities.</li>
+      <li><strong>Advanced reading — shared trapdoors.</strong> Rikke Bendlin, Sara Krehbiel and Chris Peikert, “How to Share a Lattice Trapdoor: Threshold Protocols for Signatures and (H)IBE,” Lecture Notes in Computer Science, 2013, pp. 218–236. <a href="https://doi.org/10.1007/978-3-642-38980-1_14" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-38980-1_14</a>. Advanced reading — shared trapdoors: Sections 1, 3 and 4 describe threshold trapdoor generation and sampling, including the setup and precomputation assumptions named here.</li>
+    </ul>
+  </section>
+
+<!-- END GENERATED FURTHER READING -->
+      <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-lattice-gentle/">Lattice Gentle</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-lll-break/">LLL Break</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-falcon-seal/">Falcon Seal</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-ntru-classic/">NTRU Classic</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
       <footer class="scripture-footer">
-        <p class="footer-links">
-          Related: <a href="https://systemslibrarian.github.io/crypto-lab-lattice-gentle/">Lattice Gentle</a>,
-          <a href="https://systemslibrarian.github.io/crypto-lab-lll-break/">LLL Break</a>,
-          <a href="https://systemslibrarian.github.io/crypto-lab-falcon-seal/">Falcon Seal</a>,
-          <a href="https://systemslibrarian.github.io/crypto-lab-ntru-classic/">NTRU Classic</a>
-        </p>
-        <p>So whether you eat or drink or whatever you do, do it all for the glory of God. &mdash; 1 Corinthians 10:31</p>
+        <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
       </footer>
     </div>
 
