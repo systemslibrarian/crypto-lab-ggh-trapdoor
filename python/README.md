@@ -1,5 +1,9 @@
 # GGH Trapdoor Python kit
 
+Run only your own or trusted Python files. The native runner loads the selected file as a Python
+module with your local account’s permissions, including access to files and the network available
+to that account.
+
 Implement `def recover(oracle) -> bytes:` in `starters/recover.py`, then run:
 
 ```sh

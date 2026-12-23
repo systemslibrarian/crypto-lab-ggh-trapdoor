@@ -189,7 +189,8 @@ The one-changed-coordinate mode guarantees an entry outside ±3. A uniform draw 
 GGH’s original congruence condition holds for this ciphertext. Act 4 uses a separate
 signing experiment with round-off and Gaussian sampling.
 Use the callout directly below the hero to open the Python Challenge. The Python runtime and
-self-hosted assets are loaded only after the first Run.
+self-hosted assets are loaded only after the first Run. The downloadable Python kit runs selected code
+with your local account’s permissions. Run only your own or trusted Python files.
 
 ## What Can Go Wrong
 

@@ -1,3 +1,4 @@
+import { addNativeKitNotice } from './native-kit-notice';
 import 'crypto-lab-hidden-bit/experiments/style.css';
 import {
   mountStudentWorkspace,
@@ -94,5 +95,6 @@ export function mountGghChallenge(panel: HTMLElement): StudentWorkspace {
       label: 'Download the Python kit',
     },
     exportFilename: 'ggh-mod6-message-recovery.json',
+    onMount: addNativeKitNotice,
   });
 }
