@@ -119,7 +119,7 @@
     .cl-btn,.cl-icon{min-width:44px}
   }
 </style>
-<a class="cl-skip-link" href="#app">Skip to content</a>
+<a class="cl-skip-link" href="#lesson">Skip to content</a>
 <header class="cl-topbar" role="banner" aria-label="Crypto Lab">
   <a class="cl-brand" href="https://crypto-lab.systemslibrarian.dev/">
     <span class="cl-badge">CL</span>
@@ -163,7 +163,7 @@
   })();
 </script>
 
-    <div id="app" tabindex="-1">
+    <div id="app">
       <div class="cl-hero" role="region" aria-labelledby="ggh-title">
         <div class="cl-hero-main">
           <h1 class="cl-hero-title" id="ggh-title">GGH Trapdoor</h1>
@@ -210,6 +210,7 @@
         </ol>
       </nav>
 
+      <main id="lesson" tabindex="-1">
       <section class="intro" aria-labelledby="intro-h">
         <h2 id="intro-h">What is a lattice trapdoor?</h2>
         <p>
@@ -261,7 +262,6 @@
         </div>
       </section>
 
-      <main>
         <section id="act-1" class="act" aria-labelledby="act-1-h" tabindex="-1">
           <h2 id="act-1-h"><span class="act-num">Act 1</span> Two bases, one lattice</h2>
           <p class="act-lede">
@@ -286,8 +286,9 @@
             <p class="panel-hint">
               <code>B = U&middot;R</code> is one of infinitely many bases of this lattice, and it
               carries traces of how it was built. Micciancio's fix is to publish the
-              <em>canonical</em> one instead: every lattice has exactly one basis in Hermite
-              normal form, so the encoding is the same whichever basis you start from.
+              <em>canonical</em> one instead. A full-rank integer lattice has one Hermite-normal-form basis
+              in the same coordinates and under the same normal-form convention, whichever basis
+              you start from.
               The public form still reveals the lattice itself. Canonicity alone does not
               establish that a short basis is hard to find.
             </p>
