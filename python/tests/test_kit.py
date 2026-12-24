@@ -186,6 +186,7 @@ class WinConditionTests(unittest.TestCase):
         self.assertFalse(outcome.won)
         self.assertEqual(outcome.title, "Message not recovered")
         self.assertEqual(outcome.record["coordinates_in_alphabet"], False)
+        self.assertEqual(outcome.record["public_re_encryption_check"], False)
         self.assertEqual(outcome.record["exact_hidden_message"], False)
 
 

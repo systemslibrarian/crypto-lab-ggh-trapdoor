@@ -167,8 +167,10 @@ describe('GGH mod-six message-recovery Challenge contract', { timeout: 60_000 },
       publicVerification: true,
       won: true,
     });
-    expect(evaluateRecovery([2, ...fixture60.hidden.slice(1)], instance60)).toMatchObject({
+    expect(evaluateRecovery([2, ...fixture60.hidden.slice(1)], instance60)).toEqual({
       inAlphabet: false,
+      exact: false,
+      publicVerification: false,
       won: false,
     });
     expect(evaluateRecovery(fixture60.hidden.slice(1), instance60)).toMatchObject({

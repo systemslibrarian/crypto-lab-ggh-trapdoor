@@ -26,6 +26,19 @@ test('Further reading is initially visible outside main with pinned sources and 
     const href = await link.getAttribute('href');
     await expect(link).toHaveText(`doi:${href!.replace('https://doi.org/', '')}`);
   }
+
+  // The section's old address still lands on it, clear of the sticky top bar: first as a
+  // link followed on the open page, then as a fresh visit.
+  for (const start of ['.', 'about:blank']) {
+    await page.goto(start);
+    await page.goto('./#lecture-reading');
+    await expect(page).toHaveURL(/#further-reading$/);
+    await expect(section.getByRole('heading', { name: 'Further reading' })).toBeInViewport();
+    const gap = await page.evaluate(() =>
+      document.querySelector('#further-reading')!.getBoundingClientRect().top
+        - document.querySelector('.cl-topbar')!.getBoundingClientRect().bottom);
+    expect(gap).toBeGreaterThanOrEqual(0);
+  }
 });
 
 

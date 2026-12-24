@@ -196,8 +196,10 @@ body {
   /* An odd last cell takes the whole row. */
   .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
-/* A strip link lands its exhibit just under the sticky top bar. */
-.act { scroll-margin-top: 5rem; }
+/* A strip link lands its exhibit just under the sticky top bar, and so does a link
+   to Further reading. */
+.act,
+#further-reading { scroll-margin-top: 5rem; }
 
 .intro-more {
   border: none;

@@ -226,6 +226,16 @@ function boot(): void {
   renderAct5();
   keygen();
   mountExhibitStrip();
+
+  // #lecture-reading is the address Further reading had before it moved to #further-reading.
+  // This runs once the acts above are drawn, so they cannot push the section away again.
+  const landOnFurtherReading = (): void => {
+    if (location.hash !== '#lecture-reading') return;
+    history.replaceState(null, '', `${location.pathname}${location.search}#further-reading`);
+    document.getElementById('further-reading')?.scrollIntoView({ block: 'start' });
+  };
+  landOnFurtherReading();
+  window.addEventListener('hashchange', landOnFurtherReading);
 }
 
 if (document.readyState === 'loading') {

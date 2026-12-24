@@ -350,6 +350,17 @@ npm run test:challenge-mutations # Tier-A Challenge condition mutations
 
 <!-- END GENERATED RELATED DEMOS -->
 
+### How the related labs connect to this one
+
+- [Lattice Gentle](https://systemslibrarian.github.io/crypto-lab-lattice-gentle/) — lattices,
+  SVP and CVP from zero. Start there if the words are new.
+- [LLL Break](https://systemslibrarian.github.io/crypto-lab-lll-break/) — LLL itself, as the
+  subject rather than as a step.
+- [Falcon Seal](https://systemslibrarian.github.io/crypto-lab-falcon-seal/) — the Gaussian
+  sampler that Act 5 contrasts against round-off signing.
+- [NTRU Classic](https://systemslibrarian.github.io/crypto-lab-ntru-classic/) — the lattice
+  scheme that survived, next to the one that did not.
+
 ## Build & Verify
 
 Run `npm run check` for the production build, Vitest unit tests, Playwright claims tests,
