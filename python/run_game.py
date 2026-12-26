@@ -4,9 +4,10 @@
     python3 run_game.py starters/recover.py
     python3 run_game.py solutions/mod6_recovery.py --trials 20
 
-As on the page, your program runs in a separate Python process. It gets an
-`oracle` with one method, info, and nothing else: the key, the error and the
-message stay in this process. Each game may take at most 4 seconds. The first
+Your program runs in a separate Python process. The runner holds the game
+state and exposes the info method through the classroom interface. The Python
+file you select retains your local account's file and network permissions.
+Run only your own or trusted Python files. Each game may take at most 4 seconds. The first
 broken rule ends the game and the whole batch, even when your program catches
 the error, and it is never counted as a loss.
 """
