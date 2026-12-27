@@ -70,23 +70,22 @@ body {
   line-height: 1.55;
 }
 
-/* Base element rules are scoped to #app, never global, so they cannot fight the
-   always-dark shared top bar (which is self-contained). */
-#app {
+/* Base element rules are scoped to the page column #lab, never global, so they
+   cannot fight the always-dark shared top bar (which is self-contained). The
+   skip-link target #app is the lesson <main> inside it, and it keeps the
+   keyboard focus ring below when the skip link moves focus there. */
+#lab {
   max-width: 1100px;
   margin: 0 auto;
   padding: 0 clamp(0.9rem, 3vw, 2rem) 3rem;
 }
-#app:focus {
-  outline: none;
-}
-#app :is(h2, h3, h4) {
+#lab :is(h2, h3, h4) {
   line-height: 1.25;
 }
-#app p {
+#lab p {
   color: var(--text-dim);
 }
-#app code {
+#lab code {
   font-family: var(--mono);
   background: var(--surface-2);
   padding: 0.05em 0.35em;
@@ -94,15 +93,15 @@ body {
   color: var(--text);
 }
 /* Inline links carry a persistent underline: colour alone is not a distinction. */
-#app a {
+#lab a {
   color: var(--accent-text);
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
-#app a:hover {
+#lab a:hover {
   text-decoration-thickness: 2px;
 }
-#app :is(a, button, input, select, canvas, [tabindex]):focus-visible {
+#lab :is(a, button, input, select, canvas, [tabindex]):focus-visible {
   outline: 2px solid var(--accent-text);
   outline-offset: 2px;
 }
@@ -149,7 +148,7 @@ body {
    uses). --strip-line is the cell boundary: --control-border reaches 5.8:1 on
    --surface, so every cell keeps a 3:1 edge, hovered or not. Each cell draws its own
    top and left line; the list draws the right and bottom edge. The item rules carry
-   #app so the underlined #app a rule does not restyle the cells. */
+   #lab so the underlined #lab a rule does not restyle the cells. */
 .exhibit-strip { --strip-line: var(--control-border, var(--border-strong, var(--border))); margin: 1.25rem 0; }
 .exhibit-strip > ol {
   display: grid;
@@ -165,7 +164,7 @@ body {
   overflow: hidden;
 }
 .exhibit-strip > ol > li { display: flex; }
-#app .exhibit-strip-item {
+#lab .exhibit-strip-item {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
@@ -188,9 +187,9 @@ body {
   cursor: pointer;
 }
 .exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
-#app .exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
-#app .exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-#app .exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
+#lab .exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+#lab .exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+#lab .exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
 @media (max-width: 760px) {
   .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* An odd last cell takes the whole row. */
@@ -790,7 +789,7 @@ details > *:last-child {
   --student-alarm-ink: var(--bad-ink);
   --student-mono: var(--mono);
 }
-/* The page's inline-code chip (#app code) must not box every line of the worked
+/* The page's inline-code chip (#lab code) must not box every line of the worked
    solution or every value of the game record, and a code font must not merge
    ->, <= or == into one sign that a beginner cannot type. */
 #challenge pre code { padding: 0; border: 0; background: none; border-radius: 0; font-size: inherit; }
@@ -810,8 +809,8 @@ details > *:last-child {
 /* ---------- the end of the page ----------
    Further reading and Related demos are written by scripts/reading-sync.mjs from
    src/reading.json and src/related.json; the scripture footer follows them. All
-   three sit inside #app, after <main>, so they share its column. The #app prefix
-   on the link rules outranks the underlined #app a rule, so the pills keep their
+   three sit inside #lab, after <main>, so they share its column. The #lab prefix
+   on the link rules outranks the underlined #lab a rule, so the pills keep their
    look. */
 #further-reading,
 .related-demos,
@@ -825,12 +824,12 @@ details > *:last-child {
 }
 #further-reading h2,
 .related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
-#app #further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
+#lab #further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
 #further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
 #further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
 .related-demos { margin: 0 0 1.5rem; }
 .related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
-#app .related-demos a {
+#lab .related-demos a {
   display: inline-block;
   padding: .4rem .75rem;
   border: 1px solid var(--border);
@@ -838,10 +837,10 @@ details > *:last-child {
   color: var(--accent-text);
   text-decoration: none;
 }
-#app .related-demos a:hover,
-#app .related-demos a:focus-visible { border-color: var(--accent-text); text-decoration: underline; }
+#lab .related-demos a:hover,
+#lab .related-demos a:focus-visible { border-color: var(--accent-text); text-decoration: underline; }
 .scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
-#app .scripture-footer p { margin: .35rem 0; line-height: 1.55; color: var(--text-dim); }
+#lab .scripture-footer p { margin: .35rem 0; line-height: 1.55; color: var(--text-dim); }
 @media (max-width: 480px) {
   #further-reading { padding: 1rem .9rem .85rem; }
 }

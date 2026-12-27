@@ -119,7 +119,7 @@
     .cl-btn,.cl-icon{min-width:44px}
   }
 </style>
-<a class="cl-skip-link" href="#lesson">Skip to content</a>
+<a class="cl-skip-link" href="#app">Skip to content</a>
 <header class="cl-topbar" role="banner" aria-label="Crypto Lab">
   <a class="cl-brand" href="https://crypto-lab.systemslibrarian.dev/">
     <span class="cl-badge">CL</span>
@@ -163,7 +163,9 @@
   })();
 </script>
 
-    <div id="app">
+    <!-- The page column. The shared skip link targets #app, which is the lesson
+         <main> below, so a keyboard user skips the hero and the exhibit strip. -->
+    <div id="lab">
       <div class="cl-hero" role="region" aria-labelledby="ggh-title">
         <div class="cl-hero-main">
           <h1 class="cl-hero-title" id="ggh-title">GGH Trapdoor</h1>
@@ -210,7 +212,7 @@
         </ol>
       </nav>
 
-      <main id="lesson" tabindex="-1">
+      <main id="app" tabindex="-1">
       <section class="intro" aria-labelledby="intro-h">
         <h2 id="intro-h">What is a lattice trapdoor?</h2>
         <p>
